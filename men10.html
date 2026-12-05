@@ -32,6 +32,9 @@
     .mic-recording {
       animation: micPulse 1.5s infinite;
     }
+  #interviewerMouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.2)}
+    .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+    @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
@@ -51,6 +54,13 @@
           <option value="0.75" class="bg-slate-800">0.75x (ゆっくり)</option>
           <option value="0.9" selected class="bg-slate-800">0.9x (標準)</option>
           <option value="1.0" class="bg-slate-800">1.0x (本番目安)</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
+        <span class="text-slate-300">モード:</span>
+        <select id="modeSelect" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
+          <option value="practice" class="bg-slate-800">練習（ヒントあり）</option>
+          <option value="test" class="bg-slate-800">本番（自動進行）</option>
         </select>
       </div>
       <button id="quitBtn" class="hidden bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1 rounded-lg transition">
@@ -149,29 +159,22 @@
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
           <div class="flex items-center gap-4">
             <!-- 面接官SVGアバター -->
-            <div id="avatarWrapper" class="w-20 h-20 rounded-2xl bg-gradient-to-b from-blue-100 to-indigo-100 border border-blue-200 flex items-center justify-center shrink-0 overflow-hidden">
+            <div id="avatarWrapper" class="w-28 h-28 rounded-2xl bg-gradient-to-b from-blue-100 to-indigo-100 border border-blue-200 flex items-center justify-center shrink-0 overflow-hidden">
               <svg viewBox="0 0 120 120" class="w-full h-full">
-                <!-- 背景円 -->
-                <circle cx="60" cy="60" r="56" fill="#E0E7FF"/>
-                <!-- 胴体・ジャケット -->
-                <path d="M22 120 C22 92, 98 92, 98 120 Z" fill="#1E3A8A"/>
-                <path d="M48 94 L60 116 L72 94 Z" fill="#FFFFFF"/>
-                <path d="M57 98 L63 98 L61 115 L59 115 Z" fill="#DC2626"/>
-                <!-- 首 -->
-                <rect x="52" y="76" width="16" height="20" rx="6" fill="#FDBA74"/>
-                <!-- 顔 -->
-                <path d="M38 52 C38 34, 82 34, 82 52 C82 72, 72 84, 60 84 C48 84, 38 72, 38 52 Z" fill="#FED7AA"/>
-                <!-- 髪 -->
-                <path d="M36 52 C36 28, 84 28, 84 52 C84 42, 76 36, 60 36 C44 36, 36 42, 36 52 Z" fill="#334155"/>
-                <!-- メガネ・目 -->
-                <circle cx="50" cy="54" r="7" fill="none" stroke="#1E293B" stroke-width="2"/>
-                <circle cx="70" cy="54" r="7" fill="none" stroke="#1E293B" stroke-width="2"/>
-                <line x1="57" y1="54" x2="63" y2="54" stroke="#1E293B" stroke-width="2"/>
-                <circle cx="50" cy="54" r="2.5" fill="#1E293B"/>
-                <circle cx="70" cy="54" r="2.5" fill="#1E293B"/>
-                <!-- 口（発話時にアニメーション） -->
-                <ellipse id="interviewerMouth" cx="60" cy="70" rx="6" ry="3.5" fill="#991B1B"/>
-              </svg>
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8D9C0"/><stop offset="1" stop-color="#EBBF9E"/></linearGradient></defs>
+<rect width="120" height="120" fill="#DCE6F5"/>
+<path d="M14 120 C14 90 40 88 60 92 C80 88 106 90 106 120Z" fill="#26324D"/>
+<path d="M46 91 L60 112 L74 91Z" fill="#fff"/><path d="M57 95h6l2 17-5 4-5-4z" fill="#B3262E"/>
+<rect x="52" y="74" width="16" height="20" rx="6" fill="#E3B08C"/>
+<ellipse cx="37" cy="56" rx="4" ry="7" fill="#EBBF9E"/><ellipse cx="83" cy="56" rx="4" ry="7" fill="#EBBF9E"/>
+<path d="M39 50 C39 30 81 30 81 50 C81 70 73 84 60 84 C47 84 39 70 39 50Z" fill="url(#sk)"/>
+<path d="M37 52 C33 26 58 20 74 26 C86 31 86 44 83 53 C81 44 77 38 70 36 C60 40 46 38 40 44 C38 46 38 49 37 52Z" fill="#6B4423"/>
+<path d="M44 49 q6-4 12-1M64 48 q6-3 12 1" stroke="#5A3A1C" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<g class="eye"><ellipse cx="50" cy="55" rx="4.2" ry="3.6" fill="#fff"/><circle cx="50.5" cy="55" r="2.4" fill="#3B6FA8"/><circle cx="50.5" cy="55" r="1" fill="#111"/></g><g class="eye"><ellipse cx="70" cy="55" rx="4.2" ry="3.6" fill="#fff"/><circle cx="70.5" cy="55" r="2.4" fill="#3B6FA8"/><circle cx="70.5" cy="55" r="1" fill="#111"/></g>
+<path d="M60 56 q-3 8 0 10 q2 1 4 0" stroke="#C99572" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="45" cy="66" rx="4" ry="2.5" fill="#F4A9A0" opacity=".45"/><ellipse cx="75" cy="66" rx="4" ry="2.5" fill="#F4A9A0" opacity=".45"/>
+<ellipse id="interviewerMouth" cx="60" cy="74" rx="6" ry="4.5" fill="#A8433F"/>
+</svg>
             </div>
 
             <div class="flex-1 min-w-0">
@@ -215,6 +218,8 @@
             <span id="micStatusLabel" class="text-xs font-medium text-slate-400">待機中</span>
           </div>
 
+          <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div id="volBar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+          <p class="text-[11px] text-slate-400 -mt-1">🎙 声量メーター（右の方まで届く大きな声で）</p>
           <!-- マイク録音ボタン -->
           <div class="flex items-center gap-3">
             <button id="micBtn" class="flex-1 py-3 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
@@ -1014,16 +1019,18 @@
       recognition.continuous = true;
 
       recognition.onstart = () => {
+        if (recognition !== state.recognition || recognition._dead) return;
         state.isRecording = true;
         state.finalTranscript = els.userAnswerInput.value ? els.userAnswerInput.value.trim() + ' ' : '';
         els.micBtn.classList.add('mic-recording', 'bg-red-600');
         els.micBtn.classList.remove('bg-rose-500');
         els.micBtnText.textContent = '録音中...（タップで停止）';
-        els.micStatusLabel.textContent = '🔴 聞き取り中...';
+        els.micStatusLabel.textContent = '🔴 聞き取り中...'; startMeter();
         els.micStatusLabel.className = 'text-xs font-bold text-red-600';
       };
 
       recognition.onresult = (event) => {
+        if (recognition !== state.recognition || recognition._dead) return;
         let interim = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const transcript = event.results[i][0].transcript;
@@ -1034,9 +1041,12 @@
           }
         }
         els.userAnswerInput.value = (state.finalTranscript + interim).trim();
+        clearTimeout(state.silTimer); const k=state.stepIndex;
+        if(state.mode==='test') state.silTimer=setTimeout(()=>{ if(k===state.stepIndex && els.userAnswerInput.value.trim()) advanceStep(); },4000);
       };
 
       recognition.onerror = (event) => {
+        if (recognition !== state.recognition || recognition._dead) return;
         stopRecording();
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
           els.micFallbackMsg.textContent = 'マイクの使用が許可されていません。ブラウザの設定で許可するか、下の枠に直接入力してください。';
@@ -1045,6 +1055,7 @@
       };
 
       recognition.onend = () => {
+        if (recognition !== state.recognition || recognition._dead) return;
         if (state.isRecording) {
           stopRecording();
         }
@@ -1056,6 +1067,8 @@
     function startRecording() {
       if (!state.recognition) return;
       stopSpeechSynthesis();
+      try { state.recognition._dead = true; state.recognition.abort(); } catch (e) {}
+      setupSpeechRecognition();
       try {
         state.recognition.start();
       } catch (e) {
@@ -1121,6 +1134,7 @@
         };
 
         utterance.onend = () => {
+          if (window._currentUtterance !== utterance) return;
           els.avatarWrapper.classList.remove('avatar-glow');
           els.interviewerMouth.classList.remove('mouth-speaking');
           els.speakingStatus.classList.add('hidden');
@@ -1167,8 +1181,67 @@
     /**
      * 試験ステップの構築と開始
      */
+    const PIC_Q = {
+      1:["What color is the book in the middle?","It is blue.","色を聞かれたら 'It is + 色.' で答えます。"],
+      2:["Where is the boy?","He is in the park.","場所は 'in the park' などで答えます。"],
+      3:["What number is at the top of the clock?","It is twelve.","数字を聞かれたら 'It is + 数字.' で答えます。"],
+      4:["What is the weather like?","It is rainy.","天気は 'It is + 天気の形容詞.' で答えます。"],
+      5:["What color are the apples?","They are red.","複数のものは 'They are + 色.' で答えます。"],
+      6:["What color is the cat?","It is orange.","動物の色は 'It is + 色.' で答えます。"],
+      7:["What color is the bicycle?","It is blue.","色を聞かれたら 'It is + 色.' で答えます。"],
+      8:["What color is the table?","It is brown.","色を聞かれたら 'It is + 色.' で答えます。"],
+      9:["What color is the piano?","It is black.","色を聞かれたら 'It is + 色.' で答えます。"],
+      10:["What is in the sky?","The sun is in the sky.","'There is ～ in the sky.' でも答えられます。"]
+    };
+    let _ac, _an, _buf;
+    function beep(){ try{ _ac=_ac||new AudioContext(); const o=_ac.createOscillator(),g=_ac.createGain(); o.frequency.value=880; g.gain.value=.15; o.connect(g); g.connect(_ac.destination); o.start(); o.stop(_ac.currentTime+.15);}catch(e){} }
+    async function startMeter(){
+      try{
+        if(!_an){ const st=await navigator.mediaDevices.getUserMedia({audio:true}); _ac=_ac||new AudioContext(); _an=_ac.createAnalyser(); _an.fftSize=1024; _ac.createMediaStreamSource(st).connect(_an); _buf=new Uint8Array(_an.fftSize); }
+        const bar=document.getElementById('volBar');
+        (function loop(){
+          if(!state.isRecording){ bar.style.width='0%'; return; }
+          _an.getByteTimeDomainData(_buf); let m=0; _buf.forEach(v=>m+=(v-128)**2);
+          const r=Math.sqrt(m/_buf.length)/128; bar.style.width=Math.min(100,r*400)+'%';
+          if(r>0.03){ state.volSum+=r; state.volN++; }
+          requestAnimationFrame(loop);
+        })();
+      }catch(e){}
+    }
+    function startAnswerTimer(step, ok){
+      let t = step.key==='read_aloud'?30 : step.key==='warmup'?10 : 15;
+      clearInterval(state.timerId);
+      state.timerId=setInterval(()=>{
+        if(!ok()){ clearInterval(state.timerId); return; }
+        t--; els.micStatusLabel.textContent=`🔴 残り${t}秒`;
+        if(t<=0) advanceStep();
+      },1000);
+    }
+    function playStep(step){
+      const idx=state.stepIndex, test=state.mode==='test';
+      const ok=()=>idx===state.stepIndex && state.steps[idx]===step;
+      state.replayCount=0;
+      if(test){
+        els.examinerText.classList.add('hidden');
+        els.examinerHiddenHint.textContent='（本番モード：質問は音声のみ。1回だけ聞き直せます）';
+        els.examinerHiddenHint.classList.remove('hidden');
+        els.toggleSubtitleBtn.classList.add('hidden');
+        const auto=!!state.recognition;
+        els.micBtn.parentElement.classList.toggle('hidden', auto);
+        els.userAnswerInput.classList.toggle('hidden', auto);
+      } else {
+        els.micBtn.parentElement.classList.remove('hidden');
+        els.userAnswerInput.classList.remove('hidden');
+      }
+      speakText(step.examinerSpeech, ()=>{
+        if(!test || !ok() || step.isSilentRead || !state.recognition) return;
+        beep(); startRecording(); startAnswerTimer(step, ok);
+      });
+    }
     function startExam() {
+      state.mode=document.getElementById('modeSelect').value; state.volSum=0; state.volN=0;
       state.currentSet = EXAM_SETS.find(s => s.id === state.selectedSetId);
+      { const p=PIC_Q[state.currentSet.id]; state.currentSet.no2b={question:p[0],modelAnswer:p[1],tip:p[2]}; }
       state.answers = {};
       state.stepIndex = 0;
 
@@ -1235,11 +1308,23 @@
           isSilentRead: false
         },
         {
-          key: 'no3',
+          key: 'no2b',
           badge: 'Question No.3',
+          shortTitle: 'イラスト質問②',
+          instruction: '同じイラストについての2つ目の質問に答えましょう',
+          examinerSpeech: state.currentSet.no2b.question,
+          hideQuestionText: true,
+          showPassage: true,
+          showIllustration: true,
+          showNoCard: false,
+          isSilentRead: false
+        },
+        {
+          key: 'no3',
+          badge: 'Question No.4',
           shortTitle: 'あなたの意見①',
           instruction: '質問を聞いて、あなた自身のことを答えましょう',
-          examinerSpeech: state.currentSet.no3.question,
+          examinerSpeech: 'Now, please turn over the card. ' + state.currentSet.no3.question,
           hideQuestionText: true,
           showPassage: false,
           showIllustration: false,
@@ -1248,7 +1333,7 @@
         },
         {
           key: 'no4',
-          badge: 'Question No.4',
+          badge: 'Question No.5',
           shortTitle: 'あなたの意見②',
           instruction: '最後の質問です。あなた自身のことを答えましょう',
           examinerSpeech: state.currentSet.no4.question,
@@ -1273,6 +1358,8 @@
      * 現在のステップを画面に反映
      */
     function renderCurrentStep() {
+      if (state.recognition) { state.recognition._dead = true; try { state.recognition.abort(); } catch (e) {} }
+      clearTimeout(state.silTimer);
       clearInterval(state.timerId);
       stopRecording();
       state.finalTranscript = '';
@@ -1334,7 +1421,7 @@
       }
 
       // 面接官の音声読み上げ
-      speakText(step.examinerSpeech);
+      playStep(step);
     }
 
     /**
@@ -1359,6 +1446,7 @@
      * 回答保存と次ステップへの遷移（No.3のYes/No追加質問分岐を含む）
      */
     function advanceStep() {
+      clearTimeout(state.silTimer);
       clearInterval(state.timerId);
       stopRecording();
       stopSpeechSynthesis();
@@ -1381,7 +1469,7 @@
           const followUpQ = lower.startsWith('yes') ? state.currentSet.no3.followUpYes : state.currentSet.no3.followUpNo;
           state.steps.splice(state.stepIndex + 1, 0, {
             key: 'no3_followup',
-            badge: 'Question No.3 (追加質問)',
+            badge: 'Question No.4 (追加質問)',
             shortTitle: '追加質問 (Why?)',
             instruction: '理由や詳しい内容を英語で答えましょう',
             examinerSpeech: followUpQ,
@@ -1411,29 +1499,6 @@
       els.resultScreen.classList.remove('hidden');
       els.resultSetTitle.textContent = `${state.currentSet.title}（${state.currentSet.subtitle}）`;
 
-      // 簡易スコア算出（回答した設問数と語数ベース）
-      const targetKeys = ['read_aloud', 'no1', 'no2', 'no3', 'no4'];
-      let answeredCount = 0;
-      targetKeys.forEach(k => {
-        if (state.answers[k] && state.answers[k].userAnswer.length > 1) {
-          answeredCount++;
-        }
-      });
-
-      if (answeredCount >= 5) {
-        els.overallGrade.textContent = 'Rank A (合格圏内！)';
-        els.overallGrade.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-600';
-        els.overallComment.textContent = 'すべてのパートにしっかり英語で応答できました！この調子で模範解答の表現も取り入れていきましょう。';
-      } else if (answeredCount >= 3) {
-        els.overallGrade.textContent = 'Rank B (あと少し！)';
-        els.overallGrade.className = 'text-2xl sm:text-3xl font-extrabold text-blue-600';
-        els.overallComment.textContent = 'よく頑張りました！答えられなかった質問は、下の「模範解答」を声に出して練習してみましょう。';
-      } else {
-        els.overallGrade.textContent = 'Rank C (練習しよう)';
-        els.overallGrade.className = 'text-2xl sm:text-3xl font-extrabold text-amber-600';
-        els.overallComment.textContent = 'まずは模範解答を見ながら声に出す練習から始めてみましょう。短い文でも大丈夫です！';
-      }
-
       // 各設問の振り返りカード構築
       const items = [
         {
@@ -1458,14 +1523,14 @@
           tip: state.currentSet.no2.tip
         },
         {
-          label: 'No.3 (あなた自身についての質問①)',
+          label: 'No.4 (あなた自身についての質問①)',
           question: state.currentSet.no3.question + (state.answers.no3_followup ? ` → ${state.answers.no3_followup.question}` : ''),
           userAnswer: [state.answers.no3?.userAnswer, state.answers.no3_followup?.userAnswer].filter(Boolean).join(' / '),
           modelAnswer: state.currentSet.no3.modelAnswer,
           tip: state.currentSet.no3.tip
         },
         {
-          label: 'No.4 (あなた自身についての質問②)',
+          label: 'No.5 (あなた自身についての質問②)',
           question: state.currentSet.no4.question,
           userAnswer: state.answers.no4?.userAnswer || '',
           modelAnswer: state.currentSet.no4.modelAnswer,
@@ -1473,12 +1538,20 @@
         }
       ];
 
+      items.splice(3,0,{label:'No.3 (イラストに関する質問②)',question:state.currentSet.no2b.question,userAnswer:state.answers.no2b?.userAnswer||'',modelAnswer:state.currentSet.no2b.modelAnswer,tip:state.currentSet.no2b.tip});
+      { const norm=t=>t.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+        const said=new Set(norm(items[0].userAnswer)), pw=norm(state.currentSet.passage);
+        const acc=Math.round(100*pw.filter(w=>said.has(w)).length/pw.length);
+        items[0].tip+=` 【本文との一致率：${acc}%】`;
+        if(state.volN>20){ const v=state.volSum/state.volN;
+          els.overallComment.textContent+=v<0.04?' 声量：全体的に小さめでした。本番は普段の1.3倍の声で！':' 声量：しっかり出ていました（目安）。'; } }
+      scoreAll(items);
       els.feedbackList.innerHTML = items.map(item => `
         <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md">${item.label}</span>
             <span class="text-xs font-semibold ${item.userAnswer ? 'text-emerald-600' : 'text-slate-400'}">
-              ${item.userAnswer ? '✓ 回答記録あり' : '未回答'}
+              ${item.userAnswer ? item.scoreText : '未回答（0点）'}
             </span>
           </div>
 
@@ -1509,6 +1582,38 @@
     /**
      * HTMLエスケープ処理
      */
+    function scoreAll(items){
+      const SW=new Set('a an the is are am it they he she there this that to of in on at and or for with i you my your his her its their be them we do does did what how which who where when why'.split(' '));
+      const NUM={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten',11:'eleven',12:'twelve'};
+      const tok=t=>(t||'').toLowerCase().replace(/o'?\s?clock/g,'oclock').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(w=>NUM[w]||w).map(w=>w.length>3?w.replace(/s$/,''):w);
+      const keys=m=>[...new Set(tok(m.split('/')[0].replace(/\(.*?\)/g,'')).filter(w=>!SW.has(w)))];
+      const T=[[/^(do|are|is|did) /,/\b(yes|no|i|my|we|sometimes|usually|often)\b/],[/^what time/,/\d|oclock|thirty|fifteen|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/],[/^how do you come|^how did/,/\b(by|on foot|walk|walked|bus|train|bike|bicycle|car)\b/],[/^where/,/\b(in|at|to|went|go|stay|stayed|home)\b/],[/^what did/,/\b\w+ed\b|\b(went|saw|ate|had|did|was|were|made|got|read|met)\b/],[/^what (are you going|do you want)/,/\b(going|will|want|to)\b/],[/^what season/,/\b(spring|summer|autumn|fall|winter)\b/],[/^what is your favorite subject/,/\b(english|math|science|japanese|music|art|p e|social|history)/]];
+      let tot=0, max=0, weak=[];
+      items.forEach((it,idx)=>{
+        const a=it.userAnswer||'', w=tok(a).length; let pts=0, note='';
+        if(a){
+          if(idx===0){
+            const said=new Set(tok(a)), pw=tok(state.currentSet.passage), acc=Math.round(100*pw.filter(x=>said.has(x)).length/pw.length);
+            pts=acc>=90?5:acc>=75?4:acc>=55?3:acc>=35?2:1; note=`本文との一致 ${acc}%`;
+          } else if(idx<=3){
+            const k=keys(it.modelAnswer), said=new Set(tok(a)), r=k.filter(x=>said.has(x)).length/(k.length||1);
+            pts=r>=.7?5:r>=.5?4:r>=.35?3:r>0?2:0; if(w<3) pts=Math.min(pts,3);
+            note=pts<=1?'⚠ 質問と答えが合っていない可能性':'';
+          } else {
+            const q=it.question.toLowerCase(), rule=T.find(t=>t[0].test(q)), A=a.toLowerCase();
+            pts=w>=8?5:w>=5?4:w>=3?3:2;
+            if(rule && !rule[1].test(A)){ pts=Math.min(pts,1); note='⚠ 質問と答えが合っていない可能性'; }
+            else note='内容は目視で確認してください';
+          }
+        }
+        it.scoreText=`${pts}/5点`+(note?`（${note}）`:''); tot+=pts; max+=5; if(pts<=2) weak.push(it.label.split(' ')[0]);
+      });
+      if(state.volN>20){ const v=state.volSum/state.volN, vp=v<0.04?1:v<0.07?2:3; tot+=vp; max+=3; }
+      const p=tot/max, g=els.overallGrade, c=els.overallComment;
+      const L=p>=.7?['Rank A (合格圏内の目安)','text-emerald-600','質問に合った答えがおおむねできています。']:p>=.5?['Rank B (あと少し)','text-blue-600','部分的に質問とずれている、または短い答えがあります。']:['Rank C (練習しよう)','text-amber-600','質問に合った答えを、まず短くても1文で言う練習から始めましょう。'];
+      g.textContent=`${L[0]}　${tot}/${max}点`; g.className='text-2xl sm:text-3xl font-extrabold '+L[1];
+      c.textContent=L[2]+(weak.length?` 見直し：${weak.join('、')}。`:'')+(state.volN>20&&state.volSum/state.volN<0.04?' 声量は小さめでした。':'')+'（音声認識と簡易判定による目安です）';
+    }
     function escapeHtml(str) {
       return str.replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -1550,6 +1655,7 @@
 
       // 音声リピート
       els.replayAudioBtn.addEventListener('click', () => {
+        if (state.mode==='test' && state.replayCount++>=1) return;
         if (state.currentUtteranceText) {
           speakText(state.currentUtteranceText);
         }
