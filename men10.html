@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英検3級 S-CBT スピーキング疑似面接アプリ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    /* 面接官発話時のアニメーション */
+    @keyframes speakPulse {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .mouth-speaking {
+      transform-origin: center;
+      animation: speakPulse 0.25s infinite ease-in-out;
+    }
+    .avatar-glow {
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35);
+      transition: box-shadow 0.3s ease;
+    }
+    /* 録音中のパルスアニメーション */
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .mic-recording {
+      animation: micPulse 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ヘッダー（S-CBT受験画面風） -->
+  <header class="bg-slate-900 text-white px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <span class="bg-blue-600 text-xs font-bold px-2.5 py-1 rounded-md tracking-wider">EIKEN Grade 3</span>
+      <h1 class="text-base sm:text-lg font-bold tracking-tight">S-CBT スピーキング疑似面接テスト</h1>
+    </div>
+
+    <div class="flex items-center gap-3 text-xs sm:text-sm">
+      <!-- 読み上げ速度切替 -->
+      <div class="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
+        <span class="text-slate-300">速度:</span>
+        <select id="speechRateSelect" class="bg-transparent text-white font-semibold focus:outline-none cursor-pointer">
+          <option value="0.75" class="bg-slate-800">0.75x (ゆっくり)</option>
+          <option value="0.9" selected class="bg-slate-800">0.9x (標準)</option>
+          <option value="1.0" class="bg-slate-800">1.0x (本番目安)</option>
+        </select>
+      </div>
+      <button id="quitBtn" class="hidden bg-slate-700 hover:bg-slate-600 text-slate-200 px-3 py-1 rounded-lg transition">
+        最初に戻る
+      </button>
+    </div>
+  </header>
+
+  <!-- 進捗バー（試験中のみ表示） -->
+  <div id="progressContainer" class="hidden bg-white border-b border-slate-200 px-4 py-2">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <span id="stepBadge" class="text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full whitespace-nowrap">
+        STEP 1 / 7
+      </span>
+      <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+        <div id="progressBar" class="bg-blue-600 h-full transition-all duration-300" style="width: 14%;"></div>
+      </div>
+      <span id="stepTitleShort" class="text-xs font-medium text-slate-500 whitespace-nowrap hidden sm:inline">
+        導入・挨拶
+      </span>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ領域 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+
+    <!-- ==================== 1. スタート画面 ==================== -->
+    <section id="startScreen" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-3xl mx-auto w-full">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 mb-3">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">英検3級 スピーキング模擬テスト</h2>
+        <p class="text-sm text-slate-600 mt-2">
+          実際のS-CBT試験と同じ流れ（挨拶 → 黙読 → 音読 → 質問 No.1〜No.4）で面接の練習ができます。
+        </p>
+      </div>
+
+      <!-- ブラウザ機能チェック表示 -->
+      <div id="browserNotice" class="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+          <span class="text-lg leading-none">🔊</span>
+          <div>
+            <p class="font-bold text-slate-900">スタート前の音声＆マイク動作確認</p>
+            <p class="mt-0.5 text-slate-600">
+              テストを始める前に、下のボタンで面接官の声とマイクが動くか確認できます。
+            </p>
+          </div>
+        </div>
+
+        <!-- テスト用ボタン群 -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button type="button" id="testSpeakerBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span>🔊 面接官の声をテスト</span>
+          </button>
+          <button type="button" id="testMicBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+            <span>🎤 マイクをテスト</span>
+          </button>
+        </div>
+
+        <!-- 診断結果メッセージ表示欄 -->
+        <div id="diagnosticOutput" class="hidden text-xs p-2.5 rounded-lg bg-white border border-slate-200 text-slate-700"></div>
+
+        <!-- file:// で開いている場合の補足注意 -->
+        <div id="fileProtocolWarning" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+          <strong>⚠️ ローカルファイル（file://）として開いています：</strong><br>
+          Chrome / Edge のセキュリティ仕様により、PC内のファイルを直接開いた状態ではマイク音声認識がブロックされることがあります。マイクが動かない場合は、そのまま<strong>下の枠にキーボードで英語を入力</strong>して練習するか、無料のWeb公開サービス（Netlify Drop等）にこのファイルをアップロードして開いてください。
+        </div>
+      </div>
+
+      <!-- 問題セット選択 -->
+      <div class="mb-6">
+        <label class="block text-sm font-bold text-slate-700 mb-3">挑戦する問題セットを選んでください（全10セット）：</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 max-h-80 overflow-y-auto pr-1" id="setSelector">
+          <!-- JSでセットカードを生成 -->
+        </div>
+      </div>
+
+      <button id="startExamBtn" class="w-full py-4 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold rounded-xl shadow-md transition text-base sm:text-lg flex items-center justify-center gap-2 cursor-pointer">
+        <span>面接テストを開始する</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== 2. 試験進行画面 ==================== -->
+    <section id="examScreen" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      
+      <!-- 左カラム：面接官エリア & 回答入力エリア -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        
+        <!-- 面接官カード -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+          <div class="flex items-center gap-4">
+            <!-- 面接官SVGアバター -->
+            <div id="avatarWrapper" class="w-20 h-20 rounded-2xl bg-gradient-to-b from-blue-100 to-indigo-100 border border-blue-200 flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <!-- 背景円 -->
+                <circle cx="60" cy="60" r="56" fill="#E0E7FF"/>
+                <!-- 胴体・ジャケット -->
+                <path d="M22 120 C22 92, 98 92, 98 120 Z" fill="#1E3A8A"/>
+                <path d="M48 94 L60 116 L72 94 Z" fill="#FFFFFF"/>
+                <path d="M57 98 L63 98 L61 115 L59 115 Z" fill="#DC2626"/>
+                <!-- 首 -->
+                <rect x="52" y="76" width="16" height="20" rx="6" fill="#FDBA74"/>
+                <!-- 顔 -->
+                <path d="M38 52 C38 34, 82 34, 82 52 C82 72, 72 84, 60 84 C48 84, 38 72, 38 52 Z" fill="#FED7AA"/>
+                <!-- 髪 -->
+                <path d="M36 52 C36 28, 84 28, 84 52 C84 42, 76 36, 60 36 C44 36, 36 42, 36 52 Z" fill="#334155"/>
+                <!-- メガネ・目 -->
+                <circle cx="50" cy="54" r="7" fill="none" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="70" cy="54" r="7" fill="none" stroke="#1E293B" stroke-width="2"/>
+                <line x1="57" y1="54" x2="63" y2="54" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="50" cy="54" r="2.5" fill="#1E293B"/>
+                <circle cx="70" cy="54" r="2.5" fill="#1E293B"/>
+                <!-- 口（発話時にアニメーション） -->
+                <ellipse id="interviewerMouth" cx="60" cy="70" rx="6" ry="3.5" fill="#991B1B"/>
+              </svg>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Examiner (面接官)</span>
+                <span id="speakingStatus" class="hidden text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                  🔊 話し中...
+                </span>
+              </div>
+              <p class="text-sm font-bold text-slate-800 mt-0.5">Mr. Miller</p>
+              
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <button id="replayAudioBtn" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg border border-blue-200 transition cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/>
+                  </svg>
+                  もう一度聞く
+                </button>
+                <button id="toggleSubtitleBtn" class="hidden inline-flex items-center gap-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                  👁 質問文を見る
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 面接官のセリフ吹き出し -->
+          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 relative">
+            <p id="examinerText" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+              Hello. How are you today?
+            </p>
+            <p id="examinerHiddenHint" class="hidden text-xs text-slate-500 italic">
+              （本番同様に質問は音声のみです。聞き取れない場合は「質問文を見る」を押してください）
+            </p>
+          </div>
+        </div>
+
+        <!-- 受験者の回答エリア（黙読ステップ以外で表示） -->
+        <div id="answerBox" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Your Answer (あなたの回答)</span>
+            <span id="micStatusLabel" class="text-xs font-medium text-slate-400">待機中</span>
+          </div>
+
+          <!-- マイク録音ボタン -->
+          <div class="flex items-center gap-3">
+            <button id="micBtn" class="flex-1 py-3 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+              </svg>
+              <span id="micBtnText">マイクで回答を話す</span>
+            </button>
+            <button id="clearTextBtn" class="px-3 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition cursor-pointer" title="入力をクリア">
+              消去
+            </button>
+          </div>
+
+          <!-- 音声認識エラーや非対応時のメッセージ -->
+          <p id="micFallbackMsg" class="hidden text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg border border-amber-200">
+            音声認識が利用できないため、下の枠に直接英語を入力して練習してください。
+          </p>
+
+          <!-- 認識結果 & 手動修正テキストエリア -->
+          <div>
+            <textarea id="userAnswerInput" rows="3" placeholder="マイクで話した英語がここに表示されます（キーボードで直接入力・修正もできます）"
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm sm:text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-slate-50"></textarea>
+          </div>
+
+          <!-- 次へ進むボタン -->
+          <button id="nextStepBtn" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+            <span id="nextStepBtnText">回答を確定して次へ</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 右カラム：問題カードエリア（パッセージ・イラスト・指示） -->
+      <div class="lg:col-span-7">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 min-h-[380px] flex flex-col justify-between">
+          
+          <div>
+            <!-- ステップ指示ヘッダー -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <span id="cardQuestionBadge" class="inline-block text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-md">
+                  Warm-up
+                </span>
+                <h3 id="cardInstructionTitle" class="text-base sm:text-lg font-bold text-slate-900 mt-1">
+                  面接官の挨拶に答えましょう
+                </h3>
+              </div>
+
+              <!-- 黙読タイマー表示（黙読ステップ時のみ表示） -->
+              <div id="silentReadTimerBox" class="hidden flex items-center gap-2 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl">
+                <span class="text-xs font-bold text-amber-800">黙読残り時間:</span>
+                <span id="timerCount" class="text-xl font-extrabold text-amber-600 tabular-nums">20</span>
+                <span class="text-xs font-bold text-amber-800">秒</span>
+              </div>
+            </div>
+
+            <!-- 問題カード本体（パッセージ & イラスト） -->
+            <div id="problemCardContent" class="mt-5">
+              <!-- Warm-up 案内 -->
+              <div id="warmupGuide" class="py-10 text-center space-y-3">
+                <div class="text-4xl">👋</div>
+                <p class="text-slate-700 font-medium">まずはリラックスして挨拶をしましょう。</p>
+                <p class="text-xs sm:text-sm text-slate-500">
+                  例：<span class="font-semibold text-slate-700">"I'm fine, thank you. And you?"</span> や <span class="font-semibold text-slate-700">"I'm good, thank you."</span>
+                </p>
+              </div>
+
+              <!-- パッセージ表示枠 -->
+              <div id="passageBox" class="hidden bg-amber-50/60 border-2 border-amber-200/80 rounded-xl p-5 sm:p-6">
+                <h4 id="passageTitle" class="text-center font-bold text-lg sm:text-xl text-slate-900 mb-3 underline decoration-amber-400 decoration-2 underline-offset-4">
+                  School Libraries
+                </h4>
+                <p id="passageBody" class="text-base sm:text-lg text-slate-800 leading-relaxed font-medium">
+                  Many students go to their school library after class. They can read interesting books and study quietly there. Some schools also have English books and computers for students.
+                </p>
+              </div>
+
+              <!-- No.2 イラスト表示枠 -->
+              <div id="illustrationBox" class="hidden mt-4 bg-slate-50 border-2 border-slate-200 rounded-xl p-4 flex flex-col items-center">
+                <span class="text-xs font-bold text-slate-400 mb-2">【No.2 イラスト】よく見て質問に答えましょう</span>
+                <div id="svgContainer" class="w-full max-w-md bg-white rounded-lg border border-slate-200 p-2 flex items-center justify-center">
+                  <!-- JSでSVGイラストを挿入 -->
+                </div>
+              </div>
+
+              <!-- No.3 / No.4 カード非表示時の案内 -->
+              <div id="noCardGuide" class="hidden py-12 text-center space-y-3">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-50 text-blue-600 text-xl font-bold">
+                  ?
+                </div>
+                <p class="text-base font-bold text-slate-800">問題カードは伏せられています</p>
+                <p class="text-sm text-slate-600 max-w-md mx-auto">
+                  面接官の質問をよく聞いて、<strong>あなた自身のこと</strong>について英語で答えてください。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 黙読ステップ専用のスキップボタン -->
+          <div id="silentReadActions" class="hidden mt-6 pt-4 border-t border-slate-100 flex justify-end">
+            <button id="skipSilentReadBtn" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-sm shadow-sm transition cursor-pointer">
+              黙読を終えて音読へ進む →
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 3. 結果・フィードバック画面 ==================== -->
+    <section id="resultScreen" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+      <div class="text-center border-b border-slate-100 pb-6">
+        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+          TEST COMPLETED
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">お疲れさまでした！面接結果と振り返り</h2>
+        <p class="text-sm text-slate-600 mt-1" id="resultSetTitle">Set 1: School Libraries</p>
+
+        <!-- 総合評価バッジ -->
+        <div class="mt-5 inline-flex flex-col sm:flex-row items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4">
+          <div class="text-center sm:text-left">
+            <span class="text-xs font-bold text-slate-400 block">総合評価目安</span>
+            <span id="overallGrade" class="text-3xl font-extrabold text-blue-600">Rank A</span>
+          </div>
+          <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+          <p id="overallComment" class="text-sm text-slate-700 font-medium max-w-md text-left">
+            すべての質問にしっかり答えることができました！模範解答と見比べて、使える表現を増やしましょう。
+          </p>
+        </div>
+      </div>
+
+      <!-- 各設問の振り返りリスト -->
+      <div id="feedbackList" class="space-y-4">
+        <!-- JSで各ステップの結果カードを生成 -->
+      </div>
+
+      <div class="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="retrySameSetBtn" class="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition cursor-pointer">
+          同じセットにもう一度挑戦する
+        </button>
+        <button id="backToHomeBtn" class="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl transition cursor-pointer">
+          別の問題セットを選ぶ
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- カスタムメッセージモーダル（alertの代替） -->
+  <div id="customModal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900">確認</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 mt-2">メッセージ</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="modalCancelBtn" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold cursor-pointer">
+          キャンセル
+        </button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold cursor-pointer">
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 英検3級 S-CBT 模擬試験データ（10セット収録）
+     * 中1〜中3基礎レベルの語彙・文法で構成
+     */
+    const EXAM_SETS = [
+      {
+        id: 1,
+        title: "Set 1: School Libraries",
+        subtitle: "学校の図書館について",
+        levelTag: "標準・基本",
+        passageTitle: "School Libraries",
+        passage: "Many students go to their school library after class. They can read interesting books and study quietly there. Some schools also have English books and computers for students.",
+        no1: {
+          question: "According to the passage, what can students do in their school library?",
+          modelAnswer: "They can read interesting books and study quietly there.",
+          tip: "パッセージの2文目 'They can read interesting books and study quietly there.' をそのまま使えば正解です。"
+        },
+        no2: {
+          question: "Please look at the picture. How many books are there on the table?",
+          modelAnswer: "There are three books (on the table).",
+          tip: "数を聞かれたら 'There are + 数字 + 複数形.' で答えるのが最もシンプルで確実です。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#F8FAFC"/>
+              <!-- 窓 -->
+              <rect x="20" y="15" width="70" height="60" fill="#E0F2FE" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="55" y1="15" x2="55" y2="75" stroke="#94A3B8" stroke-width="2"/>
+              <line x1="20" y1="45" x2="90" y2="45" stroke="#94A3B8" stroke-width="2"/>
+              <!-- テーブル -->
+              <rect x="45" y="115" width="230" height="12" rx="3" fill="#B45309"/>
+              <rect x="65" y="127" width="12" height="45" fill="#78350F"/>
+              <rect x="243" y="127" width="12" height="45" fill="#78350F"/>
+              <!-- 本 3冊 -->
+              <rect x="95" y="103" width="42" height="12" rx="2" fill="#EF4444" stroke="#991B1B" stroke-width="1.5"/>
+              <rect x="145" y="103" width="42" height="12" rx="2" fill="#3B82F6" stroke="#1E40AF" stroke-width="1.5"/>
+              <rect x="195" y="103" width="42" height="12" rx="2" fill="#10B981" stroke="#065F46" stroke-width="1.5"/>
+              <text x="160" y="165" font-size="11" fill="#64748B" text-anchor="middle">Books on the table</text>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you like reading books?",
+          followUpYes: "Why do you like reading books?",
+          followUpNo: "Why not? What do you like to do in your free time?",
+          modelAnswer: "Yes. It is very fun, and I can learn many things. / No. I like playing sports with my friends.",
+          tip: "Yes / No で答えたあと、'It is fun.' や 'I like ～.' など中1レベルの文を1つ付け足しましょう。"
+        },
+        no4: {
+          question: "What do you usually do after school?",
+          modelAnswer: "I usually play soccer with my friends. / I usually study English at home.",
+          tip: "'I usually + 動詞の原形 ～.' の形を使えば、普段の習慣を簡単に説明できます。"
+        }
+      },
+      {
+        id: 2,
+        title: "Set 2: Cleaning the Park",
+        subtitle: "地域の公園の清掃活動",
+        levelTag: "身近な生活",
+        passageTitle: "Cleaning the Park",
+        passage: "Today, many towns have clean-up events on weekends. People get together at a park and pick up trash. By doing this, they can keep their town clean and make new friends.",
+        no1: {
+          question: "According to the passage, why do people pick up trash at a park?",
+          modelAnswer: "Because they can keep their town clean and make new friends.",
+          tip: "'Why' で聞かれたら 'Because ～.' で始め、パッセージの最後の文 'they can keep their town clean...' を使います。"
+        },
+        no2: {
+          question: "Please look at the picture. What is the boy doing?",
+          modelAnswer: "He is drinking water (from a bottle).",
+          tip: "イラストの動作を聞かれたら 'He is + 動詞ing ～.'（現在進行形）で答えます。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#ECFDF5"/>
+              <!-- 地面 -->
+              <rect x="0" y="135" width="320" height="45" fill="#A7F3D0"/>
+              <!-- 木 -->
+              <rect x="40" y="75" width="16" height="60" fill="#78350F"/>
+              <circle cx="48" cy="60" r="32" fill="#10B981"/>
+              <!-- ベンチ -->
+              <rect x="115" y="110" width="90" height="8" fill="#D97706"/>
+              <rect x="125" y="118" width="8" height="22" fill="#78350F"/>
+              <rect x="187" y="118" width="8" height="22" fill="#78350F"/>
+              <!-- 男の子 -->
+              <circle cx="160" cy="65" r="14" fill="#FED7AA"/>
+              <path d="M146 62 C146 48, 174 48, 174 62 Z" fill="#1E293B"/>
+              <rect x="148" y="80" width="24" height="30" rx="5" fill="#3B82F6"/>
+              <!-- ペットボトルを飲んでいる腕 -->
+              <path d="M172 88 L185 72 L173 67" fill="none" stroke="#FED7AA" stroke-width="6" stroke-linecap="round"/>
+              <rect x="171" y="55" width="8" height="16" rx="2" fill="#38BDF8" transform="rotate(-35 171 55)"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you often go to a park on weekends?",
+          followUpYes: "What do you do there?",
+          followUpNo: "Where do you like to go on weekends?",
+          modelAnswer: "Yes. I often play baseball with my brother there. / No. I like to go to the shopping mall with my family.",
+          tip: "場所や行動を聞かれたら 'at the park' や 'with my family' を添えると自然な英語になります。"
+        },
+        no4: {
+          question: "What did you do last Sunday?",
+          modelAnswer: "I watched TV at home. / I went to my grandmother's house.",
+          tip: "'did' で聞かれているので、動詞を過去形（watched, played, went など）にして答えましょう。"
+        }
+      },
+      {
+        id: 3,
+        title: "Set 3: Cooking at Home",
+        subtitle: "家での料理について",
+        levelTag: "日常会話",
+        passageTitle: "Cooking at Home",
+        passage: "These days, many junior high school students enjoy cooking at home. They often watch cooking videos on the Internet to learn new dishes. Cooking for their family makes everyone happy.",
+        no1: {
+          question: "According to the passage, how do students learn new dishes?",
+          modelAnswer: "They often watch cooking videos on the Internet.",
+          tip: "'How（どのように）' で聞かれたら、手段が書かれている2文目をそのまま答えます。"
+        },
+        no2: {
+          question: "Please look at the picture. What time is it?",
+          modelAnswer: "It is four o'clock. (It's 4:00.)",
+          tip: "時計の時刻を聞かれたら 'It is + 数字 + o'clock.' でシンプルに答えましょう。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#FFFBEB"/>
+              <!-- 壁掛け時計 -->
+              <circle cx="160" cy="90" r="62" fill="#FFFFFF" stroke="#334155" stroke-width="5"/>
+              <text x="160" y="45" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">12</text>
+              <text x="208" y="95" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">3</text>
+              <text x="160" y="143" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">6</text>
+              <text x="112" y="95" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">9</text>
+              <!-- 長針（12時方向） -->
+              <line x1="160" y1="90" x2="160" y2="50" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- 短針（4時方向：120度） -->
+              <line x1="160" y1="90" x2="188" y2="106" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="160" cy="90" r="4" fill="#1E293B"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you like cooking?",
+          followUpYes: "What do you like to cook?",
+          followUpNo: "Why not? What is your favorite food?",
+          modelAnswer: "Yes. I like to cook curry and rice. / No. Cooking is difficult for me, but I like eating pizza.",
+          tip: "好きな食べ物や料理名を1つ具体的に言えると高評価につながります。"
+        },
+        no4: {
+          question: "What are you going to do tomorrow?",
+          modelAnswer: "I am going to study math. / I will play tennis with my friends.",
+          tip: "明日の予定を聞かれたら 'I am going to ～.' または 'I will ～.' で答えましょう。"
+        }
+      },
+      {
+        id: 4,
+        title: "Set 4: Walking to School",
+        subtitle: "徒歩での通学",
+        levelTag: "学校生活",
+        passageTitle: "Walking to School",
+        passage: "Many students walk to school with their friends in the morning. Walking is good exercise for their bodies. It also gives them time to talk and enjoy the fresh air.",
+        no1: {
+          question: "According to the passage, why is walking good for students?",
+          modelAnswer: "Because it is good exercise for their bodies (and gives them time to talk and enjoy the fresh air).",
+          tip: "'Why' で聞かれたら 'Because it is good exercise...' のように理由を答えます。"
+        },
+        no2: {
+          question: "Please look at the picture. What is the girl holding?",
+          modelAnswer: "She is holding an umbrella.",
+          tip: "手に持っているものを聞かれたら 'She is holding an umbrella.' のように答えましょう。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#EFF6FF"/>
+              <!-- 雨の線 -->
+              <line x1="50" y1="20" x2="42" y2="38" stroke="#60A5FA" stroke-width="2"/>
+              <line x1="110" y1="15" x2="102" y2="33" stroke="#60A5FA" stroke-width="2"/>
+              <line x1="220" y1="20" x2="212" y2="38" stroke="#60A5FA" stroke-width="2"/>
+              <line x1="275" y1="18" x2="267" y2="36" stroke="#60A5FA" stroke-width="2"/>
+              <!-- 地面 -->
+              <rect x="0" y="145" width="320" height="35" fill="#CBD5E1"/>
+              <!-- 女の子 -->
+              <circle cx="160" cy="82" r="13" fill="#FED7AA"/>
+              <path d="M147 80 C147 66, 173 66, 173 80 Z" fill="#7C2D12"/>
+              <rect x="149" y="96" width="22" height="30" rx="5" fill="#EC4899"/>
+              <line x1="155" y1="126" x2="152" y2="145" stroke="#1E293B" stroke-width="4"/>
+              <line x1="165" y1="126" x2="168" y2="145" stroke="#1E293B" stroke-width="4"/>
+              <!-- 傘 -->
+              <line x1="175" y1="55" x2="175" y2="100" stroke="#475569" stroke-width="3"/>
+              <path d="M135 55 C135 28, 215 28, 215 55 Z" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you like walking?",
+          followUpYes: "Where do you like to walk?",
+          followUpNo: "Why not? What do you prefer?",
+          modelAnswer: "Yes. I like walking near the river. / No. I get tired easily, so I like riding my bicycle.",
+          tip: "短くても理由や場所を1文足すと、自分の考えをしっかり伝えられます。"
+        },
+        no4: {
+          question: "How do you come to school?",
+          modelAnswer: "I come to school on foot. / I go to school by bicycle.",
+          tip: "通学手段を聞かれたら 'by + 乗り物' または 'on foot（歩いて）' を使います。"
+        }
+      },
+      {
+        id: 5,
+        title: "Set 5: Music Clubs",
+        subtitle: "音楽部の活動",
+        levelTag: "部活動",
+        passageTitle: "Music Clubs",
+        passage: "Some junior high schools have a music club or a brass band. Members practice together after school and play at school events. Many students enjoy playing music with their friends.",
+        no1: {
+          question: "According to the passage, when do members practice together?",
+          modelAnswer: "They practice together after school.",
+          tip: "'When（いつ）' で聞かれたら、時間表現 'after school' を入れて答えましょう。"
+        },
+        no2: {
+          question: "Please look at the picture. How many apples are there in the basket?",
+          modelAnswer: "There are two apples (in the basket).",
+          tip: "かごの中のリンゴの数を数えて 'There are two apples.' と答えます。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#FEFCE8"/>
+              <!-- テーブル -->
+              <rect x="50" y="130" width="220" height="10" rx="3" fill="#D97706"/>
+              <!-- かご -->
+              <path d="M105 95 L215 95 L200 130 L120 130 Z" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
+              <!-- リンゴ 2個 -->
+              <circle cx="140" cy="84" r="13" fill="#EF4444"/>
+              <path d="M140 71 L142 64" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="178" cy="84" r="13" fill="#EF4444"/>
+              <path d="M178 71 L180 64" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you like listening to music?",
+          followUpYes: "What kind of music do you like?",
+          followUpNo: "Why not? What do you enjoy doing instead?",
+          modelAnswer: "Yes. I like listening to J-pop. / No. I like watching movies more than listening to music.",
+          tip: "好きなジャンルや別の好きなことを1つ挙げると答えやすくなります。"
+        },
+        no4: {
+          question: "What club are you in, or what club do you want to join?",
+          modelAnswer: "I am in the tennis club. / I want to join the art club.",
+          tip: "'I am in the ～ club.'（〜部に入っています）または 'I want to join ～.' で答えます。"
+        }
+      },
+      {
+        id: 6,
+        title: "Set 6: Planting Flowers",
+        subtitle: "花を植える活動",
+        levelTag: "自然・環境",
+        passageTitle: "Planting Flowers",
+        passage: "In spring, students plant flowers in the school garden. They water the flowers every morning and watch them grow. Colorful flowers make the schoolyard bright and cheerful.",
+        no1: {
+          question: "According to the passage, what do students do every morning?",
+          modelAnswer: "They water the flowers (every morning).",
+          tip: "本文の 'They water the flowers every morning' を参考に答えてください。"
+        },
+        no2: {
+          question: "Please look at the picture. Where is the cat?",
+          modelAnswer: "It is under the chair. / The cat is under the chair.",
+          tip: "位置を聞かれたら 'under（〜の下に）' や 'on（〜の上に）' を使って答えます。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#F1F5F9"/>
+              <!-- 床 -->
+              <rect x="0" y="145" width="320" height="35" fill="#E2E8F0"/>
+              <!-- イス -->
+              <rect x="115" y="95" width="90" height="10" rx="2" fill="#92400E"/>
+              <line x1="125" y1="105" x2="125" y2="145" stroke="#78350F" stroke-width="5"/>
+              <line x1="195" y1="105" x2="195" y2="145" stroke="#78350F" stroke-width="5"/>
+              <line x1="125" y1="60" x2="125" y2="95" stroke="#78350F" stroke-width="5"/>
+              <line x1="120" y1="60" x2="132" y2="60" stroke="#78350F" stroke-width="6"/>
+              <!-- イス下のネコ -->
+              <circle cx="160" cy="132" r="11" fill="#F97316"/>
+              <polygon points="151,124 154,115 159,122" fill="#F97316"/>
+              <polygon points="169,124 166,115 161,122" fill="#F97316"/>
+              <path d="M171 136 Q186 130 183 120" fill="none" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you like flowers or animals?",
+          followUpYes: "What is your favorite flower or animal?",
+          followUpNo: "Why not? What do you like instead?",
+          modelAnswer: "Yes. My favorite animal is a dog. / No. I like playing video games better.",
+          tip: "'My favorite animal is ～.' の形はとても使いやすく便利です。"
+        },
+        no4: {
+          question: "What season do you like best?",
+          modelAnswer: "I like spring best because it is warm. / I like summer best because we have summer vacation.",
+          tip: "'I like ～ best.' で好きな季節を言ったあと、'because ～' で理由をつなげましょう。"
+        }
+      },
+      {
+        id: 7,
+        title: "Set 7: Visiting a Museum",
+        subtitle: "博物館への訪問",
+        levelTag: "お出かけ・体験",
+        passageTitle: "Visiting a Museum",
+        passage: "Last month, our class visited a science museum by bus. We saw many interesting displays and learned about space. Everyone had a great time and took many photos.",
+        no1: {
+          question: "According to the passage, how did the class go to the science museum?",
+          modelAnswer: "They went there by bus. / By bus.",
+          tip: "'How' で移動手段を聞かれているので 'by bus' を入れて答えます。過去形 'went' に注意しましょう。"
+        },
+        no2: {
+          question: "Please look at the picture. What is the boy doing?",
+          modelAnswer: "He is riding a bicycle.",
+          tip: "自転車に乗っている動作は 'He is riding a bicycle.' と表せます。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#F0FDF4"/>
+              <rect x="0" y="140" width="320" height="40" fill="#DCFCE7"/>
+              <!-- 自転車の車輪 -->
+              <circle cx="115" cy="125" r="20" fill="none" stroke="#334155" stroke-width="4"/>
+              <circle cx="195" cy="125" r="20" fill="none" stroke="#334155" stroke-width="4"/>
+              <!-- フレーム -->
+              <polyline points="115,125 152,125 178,98 135,98 115,125" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+              <line x1="178" y1="98" x2="195" y2="125" stroke="#2563EB" stroke-width="3.5"/>
+              <!-- 乗っている男の子 -->
+              <circle cx="150" cy="60" r="11" fill="#FED7AA"/>
+              <line x1="146" y1="71" x2="138" y2="98" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+              <line x1="146" y1="74" x2="176" y2="92" stroke="#FED7AA" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you like going to museums or zoos?",
+          followUpYes: "Which do you like better, museums or zoos?",
+          followUpNo: "Why not? Where do you like to go with your family?",
+          modelAnswer: "Yes. I like going to zoos because I can see many animals. / No. I like going to the park with my friends.",
+          tip: "動物園や博物館に行ったときの感想や見られるものを1つ添えてみましょう。"
+        },
+        no4: {
+          question: "Where did you go on your last vacation?",
+          modelAnswer: "I went to Osaka with my family. / I stayed at home and relaxed.",
+          tip: "'did' で過去のことを聞かれているので、過去形の動詞を使って答えます。"
+        }
+      },
+      {
+        id: 8,
+        title: "Set 8: Breakfast Habits",
+        subtitle: "朝ごはんの習慣",
+        levelTag: "健康・生活",
+        passageTitle: "Breakfast Habits",
+        passage: "Eating breakfast every morning is important for junior high school students. It gives them energy for classes and sports. Many students eat rice, bread, eggs, or fruit for breakfast.",
+        no1: {
+          question: "According to the passage, what does breakfast give students?",
+          modelAnswer: "It gives them energy for classes and sports.",
+          tip: "本文の 'It gives them energy for classes and sports.' をそのまま活用できます。"
+        },
+        no2: {
+          question: "Please look at the picture. What is on the table?",
+          modelAnswer: "There is a cup (and a plate) on the table. / A cup is on the table.",
+          tip: "テーブルの上にあるものを 'There is a cup on the table.' のように表しましょう。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#FFF7ED"/>
+              <!-- テーブル -->
+              <rect x="45" y="122" width="230" height="12" rx="3" fill="#C2410C"/>
+              <!-- コップ -->
+              <rect x="138" y="84" width="44" height="38" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+              <path d="M182 92 Q196 92 196 103 Q196 114 182 114" fill="none" stroke="#475569" stroke-width="2.5"/>
+              <!-- 飲み物の線 -->
+              <line x1="141" y1="95" x2="179" y2="95" stroke="#D97706" stroke-width="2"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you usually eat breakfast every morning?",
+          followUpYes: "What do you usually eat for breakfast?",
+          followUpNo: "Why not? What do you eat in the morning?",
+          modelAnswer: "Yes. I usually eat toast and drink milk. / No. I wake up late, so I sometimes drink only water.",
+          tip: "普段の朝ごはんのメニュー（rice, toast, egg, milk など）を言えると分かりやすいです。"
+        },
+        no4: {
+          question: "What time do you get up on school days?",
+          modelAnswer: "I usually get up at six thirty. / I get up at seven o'clock.",
+          tip: "'I get up at + 時刻.' の形でシンプルに答えましょう。"
+        }
+      },
+      {
+        id: 9,
+        title: "Set 9: Using Tablets at School",
+        subtitle: "学校でのタブレット活用",
+        levelTag: "学校・IT",
+        passageTitle: "Using Tablets at School",
+        passage: "Today, many students use tablets in class. They look up new words, make presentations, and share ideas with classmates. Tablets make learning more fun and easy.",
+        no1: {
+          question: "According to the passage, how do tablets help students?",
+          modelAnswer: "They make learning more fun and easy.",
+          tip: "本文の 'Tablets make learning more fun and easy.' を参考に答えてください。"
+        },
+        no2: {
+          question: "Please look at the picture. What is the girl doing?",
+          modelAnswer: "She is playing the piano.",
+          tip: "ピアノを弾いている動作は 'She is playing the piano.' と答えます（楽器の前には 'the' をつけます）。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#FDF2F8"/>
+              <!-- ピアノ -->
+              <rect x="95" y="65" width="130" height="75" rx="6" fill="#1E293B"/>
+              <rect x="105" y="108" width="110" height="22" fill="#FFFFFF"/>
+              <!-- 黒鍵 -->
+              <rect x="115" y="108" width="6" height="13" fill="#0F172A"/>
+              <rect x="125" y="108" width="6" height="13" fill="#0F172A"/>
+              <rect x="145" y="108" width="6" height="13" fill="#0F172A"/>
+              <rect x="155" y="108" width="6" height="13" fill="#0F172A"/>
+              <rect x="165" y="108" width="6" height="13" fill="#0F172A"/>
+              <!-- 女の子 -->
+              <circle cx="160" cy="38" r="11" fill="#FED7AA"/>
+              <rect x="149" y="50" width="22" height="14" rx="4" fill="#EC4899"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you like using a computer or tablet?",
+          followUpYes: "What do you use it for?",
+          followUpNo: "Why not? What do you prefer?",
+          modelAnswer: "Yes. I use it to watch videos and search for information. / No. I prefer using paper books and notebooks.",
+          tip: "'use ～ for ...' や 'watch videos' など、身近な表現で大丈夫です。"
+        },
+        no4: {
+          question: "What is your favorite subject at school?",
+          modelAnswer: "My favorite subject is English. / I like P.E. best.",
+          tip: "'My favorite subject is ～.' で好きな教科を答えましょう。"
+        }
+      },
+      {
+        id: 10,
+        title: "Set 10: Helping at Home",
+        subtitle: "家でのお手伝い",
+        levelTag: "家庭・日常",
+        passageTitle: "Helping at Home",
+        passage: "Many junior high school students help their families at home. Some clean their rooms, and others wash the dishes or take out the trash. Helping at home is a good habit.",
+        no1: {
+          question: "According to the passage, what do some students do to help at home?",
+          modelAnswer: "They clean their rooms (, wash the dishes, or take out the trash).",
+          tip: "本文にあるお手伝いの例を1つ以上挙げて答えればOKです。"
+        },
+        no2: {
+          question: "Please look at the picture. What is the weather like?",
+          modelAnswer: "It is sunny.",
+          tip: "天気を聞かれたら 'It is sunny.' のように 'It is + 天気の形容詞.' で答えます。",
+          svg: `
+            <svg viewBox="0 0 320 180" class="w-full h-44">
+              <rect width="320" height="180" fill="#E0F2FE"/>
+              <rect x="0" y="140" width="320" height="40" fill="#BBF7D0"/>
+              <!-- 太陽 -->
+              <circle cx="160" cy="80" r="32" fill="#FACC15" stroke="#EAB308" stroke-width="3"/>
+              <line x1="160" y1="22" x2="160" y2="38" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+              <line x1="160" y1="122" x2="160" y2="138" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+              <line x1="102" y1="80" x2="118" y2="80" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+              <line x1="202" y1="80" x2="218" y2="80" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+              <line x1="119" y1="39" x2="130" y2="50" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+              <line x1="190" y1="110" x2="201" y2="121" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+              <line x1="201" y1="39" x2="190" y2="50" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+              <line x1="130" y1="110" x2="119" y2="121" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          `
+        },
+        no3: {
+          question: "Do you often help your family at home?",
+          followUpYes: "How do you help them?",
+          followUpNo: "Why not? What do you usually do at home?",
+          modelAnswer: "Yes. I often clean my room and set the table. / No. I am busy with homework, so I help on weekends.",
+          tip: "普段やっているお手伝いを1つ英語で言ってみましょう。"
+        },
+        no4: {
+          question: "What do you want to do this weekend?",
+          modelAnswer: "I want to go shopping with my friends. / I want to rest and read manga.",
+          tip: "'I want to + 動詞の原形 ～.' で今週末したいことを答えられます。"
+        }
+      }
+    ];
+
+    /**
+     * アプリケーション状態管理
+     */
+    const state = {
+      selectedSetId: 1,
+      currentSet: null,
+      stepIndex: 0, // 0:Warmup, 1:SilentRead, 2:ReadAloud, 3:No1, 4:No2, 5:No3, 6:No3_FollowUp, 7:No4
+      steps: [],
+      answers: {}, // 各ステップの回答記録
+      timerId: null,
+      timeLeft: 20,
+      isRecording: false,
+      recognition: null,
+      finalTranscript: '',
+      speechRate: 0.9,
+      currentUtteranceText: "",
+      subtitleVisible: false
+    };
+
+    // DOM要素の取得
+    const els = {
+      startScreen: document.getElementById('startScreen'),
+      examScreen: document.getElementById('examScreen'),
+      resultScreen: document.getElementById('resultScreen'),
+      progressContainer: document.getElementById('progressContainer'),
+      progressBar: document.getElementById('progressBar'),
+      stepBadge: document.getElementById('stepBadge'),
+      stepTitleShort: document.getElementById('stepTitleShort'),
+      quitBtn: document.getElementById('quitBtn'),
+      speechRateSelect: document.getElementById('speechRateSelect'),
+      setSelector: document.getElementById('setSelector'),
+      startExamBtn: document.getElementById('startExamBtn'),
+
+      avatarWrapper: document.getElementById('avatarWrapper'),
+      interviewerMouth: document.getElementById('interviewerMouth'),
+      speakingStatus: document.getElementById('speakingStatus'),
+      replayAudioBtn: document.getElementById('replayAudioBtn'),
+      toggleSubtitleBtn: document.getElementById('toggleSubtitleBtn'),
+      examinerText: document.getElementById('examinerText'),
+      examinerHiddenHint: document.getElementById('examinerHiddenHint'),
+
+      answerBox: document.getElementById('answerBox'),
+      micStatusLabel: document.getElementById('micStatusLabel'),
+      micBtn: document.getElementById('micBtn'),
+      micBtnText: document.getElementById('micBtnText'),
+      clearTextBtn: document.getElementById('clearTextBtn'),
+      micFallbackMsg: document.getElementById('micFallbackMsg'),
+      userAnswerInput: document.getElementById('userAnswerInput'),
+      nextStepBtn: document.getElementById('nextStepBtn'),
+      nextStepBtnText: document.getElementById('nextStepBtnText'),
+
+      cardQuestionBadge: document.getElementById('cardQuestionBadge'),
+      cardInstructionTitle: document.getElementById('cardInstructionTitle'),
+      silentReadTimerBox: document.getElementById('silentReadTimerBox'),
+      timerCount: document.getElementById('timerCount'),
+      warmupGuide: document.getElementById('warmupGuide'),
+      passageBox: document.getElementById('passageBox'),
+      passageTitle: document.getElementById('passageTitle'),
+      passageBody: document.getElementById('passageBody'),
+      illustrationBox: document.getElementById('illustrationBox'),
+      svgContainer: document.getElementById('svgContainer'),
+      noCardGuide: document.getElementById('noCardGuide'),
+      silentReadActions: document.getElementById('silentReadActions'),
+      skipSilentReadBtn: document.getElementById('skipSilentReadBtn'),
+
+      resultSetTitle: document.getElementById('resultSetTitle'),
+      overallGrade: document.getElementById('overallGrade'),
+      overallComment: document.getElementById('overallComment'),
+      feedbackList: document.getElementById('feedbackList'),
+      retrySameSetBtn: document.getElementById('retrySameSetBtn'),
+      backToHomeBtn: document.getElementById('backToHomeBtn'),
+
+      customModal: document.getElementById('customModal'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalMessage: document.getElementById('modalMessage'),
+      modalCancelBtn: document.getElementById('modalCancelBtn'),
+      modalConfirmBtn: document.getElementById('modalConfirmBtn'),
+
+      testSpeakerBtn: document.getElementById('testSpeakerBtn'),
+      testMicBtn: document.getElementById('testMicBtn'),
+      diagnosticOutput: document.getElementById('diagnosticOutput'),
+      fileProtocolWarning: document.getElementById('fileProtocolWarning')
+    };
+
+    /**
+     * 初期化処理
+     */
+    function init() {
+      // file:// プロトコルで開かれている場合は注意喚起を表示
+      if (window.location.protocol === 'file:') {
+        els.fileProtocolWarning.classList.remove('hidden');
+      }
+
+      // 音声エンジンの事前ウォームアップ（初回無音対策）
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+
+      renderSetSelector();
+      setupSpeechRecognition();
+      bindEvents();
+    }
+
+    /**
+     * 問題セット選択カードの描画
+     */
+    function renderSetSelector() {
+      els.setSelector.innerHTML = EXAM_SETS.map(set => {
+        const isSelected = set.id === state.selectedSetId;
+        return `
+          <button type="button" data-set-id="${set.id}"
+            class="set-card text-left p-4 rounded-xl border-2 transition cursor-pointer flex flex-col justify-between ${
+              isSelected
+                ? 'border-blue-600 bg-blue-50/60 shadow-sm'
+                : 'border-slate-200 bg-white hover:border-blue-300'
+            }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">${set.levelTag}</span>
+                ${isSelected ? '<span class="text-blue-600 font-bold text-sm">✓ 選択中</span>' : ''}
+              </div>
+              <h3 class="font-bold text-slate-900 text-base">${set.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">${set.subtitle}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.set-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSetId = Number(btn.dataset.setId);
+          renderSetSelector();
+        });
+      });
+    }
+
+    /**
+     * Web Speech API（音声認識）のセットアップ
+     */
+    function setupSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        els.micFallbackMsg.classList.remove('hidden');
+        els.micBtn.disabled = true;
+        els.micBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+      recognition.continuous = true;
+
+      recognition.onstart = () => {
+        state.isRecording = true;
+        state.finalTranscript = els.userAnswerInput.value ? els.userAnswerInput.value.trim() + ' ' : '';
+        els.micBtn.classList.add('mic-recording', 'bg-red-600');
+        els.micBtn.classList.remove('bg-rose-500');
+        els.micBtnText.textContent = '録音中...（タップで停止）';
+        els.micStatusLabel.textContent = '🔴 聞き取り中...';
+        els.micStatusLabel.className = 'text-xs font-bold text-red-600';
+      };
+
+      recognition.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            state.finalTranscript += transcript + ' ';
+          } else {
+            interim += transcript;
+          }
+        }
+        els.userAnswerInput.value = (state.finalTranscript + interim).trim();
+      };
+
+      recognition.onerror = (event) => {
+        stopRecording();
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          els.micFallbackMsg.textContent = 'マイクの使用が許可されていません。ブラウザの設定で許可するか、下の枠に直接入力してください。';
+          els.micFallbackMsg.classList.remove('hidden');
+        }
+      };
+
+      recognition.onend = () => {
+        if (state.isRecording) {
+          stopRecording();
+        }
+      };
+
+      state.recognition = recognition;
+    }
+
+    function startRecording() {
+      if (!state.recognition) return;
+      stopSpeechSynthesis();
+      try {
+        state.recognition.start();
+      } catch (e) {
+        // すでに開始している場合のエラーを無視
+      }
+    }
+
+    function stopRecording() {
+      state.isRecording = false;
+      if (state.recognition) {
+        try {
+          state.recognition.stop();
+        } catch (e) {}
+      }
+      els.micBtn.classList.remove('mic-recording', 'bg-red-600');
+      els.micBtn.classList.add('bg-rose-500');
+      els.micBtnText.textContent = 'マイクで回答を話す';
+      els.micStatusLabel.textContent = '待機中';
+      els.micStatusLabel.className = 'text-xs font-medium text-slate-400';
+    }
+
+    /**
+     * Web Speech API（音声合成・面接官の読み上げ）
+     * ※Windows/Mac問わず確実に発声するようフォールバックを強化
+     */
+    function speakText(text, onEndCallback) {
+      state.currentUtteranceText = text;
+      stopSpeechSynthesis();
+
+      if (!('speechSynthesis' in window)) {
+        showDiagnostic('お使いのブラウザは音声読み上げ（SpeechSynthesis）に対応していません。');
+        return;
+      }
+
+      // ブラウザがpause状態で固まっている場合の解除
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+
+      const executeSpeak = () => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = state.speechRate;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+
+        // 英語音声の検索（見つからなければデフォルト音声に任せることで無音を防止）
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          const enVoice =
+            voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Mark') || v.name.includes('Zira') || v.name.includes('David'))) ||
+            voices.find(v => v.lang.startsWith('en-US')) ||
+            voices.find(v => v.lang.startsWith('en'));
+          if (enVoice) {
+            utterance.voice = enVoice;
+          }
+        }
+
+        utterance.onstart = () => {
+          els.avatarWrapper.classList.add('avatar-glow');
+          els.interviewerMouth.classList.add('mouth-speaking');
+          els.speakingStatus.classList.remove('hidden');
+        };
+
+        utterance.onend = () => {
+          els.avatarWrapper.classList.remove('avatar-glow');
+          els.interviewerMouth.classList.remove('mouth-speaking');
+          els.speakingStatus.classList.add('hidden');
+          if (onEndCallback) onEndCallback();
+        };
+
+        utterance.onerror = (e) => {
+          els.avatarWrapper.classList.remove('avatar-glow');
+          els.interviewerMouth.classList.remove('mouth-speaking');
+          els.speakingStatus.classList.add('hidden');
+          if (e.error !== 'canceled' && e.error !== 'interrupted') {
+            showDiagnostic(`音声再生エラー (${e.error})：PCの音量設定や、Windowsの「英語(米国)音声パッケージ」が有効か確認してください。`);
+          }
+        };
+
+        // ガベージコレクションによる途中停止を防ぐためグローバル参照を保持
+        window._currentUtterance = utterance;
+        window.speechSynthesis.speak(utterance);
+      };
+
+      // 音声リストのロード待ちを考慮してわずかに遅延実行
+      if (window.speechSynthesis.getVoices().length === 0) {
+        setTimeout(executeSpeak, 120);
+      } else {
+        executeSpeak();
+      }
+    }
+
+    function showDiagnostic(msg) {
+      if (!els.diagnosticOutput) return;
+      els.diagnosticOutput.textContent = msg;
+      els.diagnosticOutput.classList.remove('hidden');
+    }
+
+    function stopSpeechSynthesis() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      els.avatarWrapper.classList.remove('avatar-glow');
+      els.interviewerMouth.classList.remove('mouth-speaking');
+      els.speakingStatus.classList.add('hidden');
+    }
+
+    /**
+     * 試験ステップの構築と開始
+     */
+    function startExam() {
+      state.currentSet = EXAM_SETS.find(s => s.id === state.selectedSetId);
+      state.answers = {};
+      state.stepIndex = 0;
+
+      // S-CBT試験フロー定義
+      state.steps = [
+        {
+          key: 'warmup',
+          badge: 'Warm-up',
+          shortTitle: '導入・挨拶',
+          instruction: '面接官の挨拶に答えましょう',
+          examinerSpeech: 'Hello. Thank you for coming today. How are you?',
+          hideQuestionText: false,
+          showPassage: false,
+          showIllustration: false,
+          showNoCard: false,
+          isSilentRead: false
+        },
+        {
+          key: 'silent_read',
+          badge: 'Preparation',
+          shortTitle: '黙読（20秒）',
+          instruction: '20秒間でパッセージを黙読してください',
+          examinerSpeech: 'Now, please read the passage silently for 20 seconds.',
+          hideQuestionText: false,
+          showPassage: true,
+          showIllustration: false,
+          showNoCard: false,
+          isSilentRead: true
+        },
+        {
+          key: 'read_aloud',
+          badge: 'Reading Aloud',
+          shortTitle: 'パッセージの音読',
+          instruction: 'パッセージを声に出して読んでください',
+          examinerSpeech: 'Now, please read the passage aloud.',
+          hideQuestionText: false,
+          showPassage: true,
+          showIllustration: false,
+          showNoCard: false,
+          isSilentRead: false
+        },
+        {
+          key: 'no1',
+          badge: 'Question No.1',
+          shortTitle: 'パッセージ質問',
+          instruction: 'パッセージの内容についての質問に答えましょう',
+          examinerSpeech: state.currentSet.no1.question,
+          hideQuestionText: true,
+          showPassage: true,
+          showIllustration: false,
+          showNoCard: false,
+          isSilentRead: false
+        },
+        {
+          key: 'no2',
+          badge: 'Question No.2',
+          shortTitle: 'イラスト質問',
+          instruction: 'イラストを見て質問に答えましょう',
+          examinerSpeech: state.currentSet.no2.question,
+          hideQuestionText: true,
+          showPassage: true,
+          showIllustration: true,
+          showNoCard: false,
+          isSilentRead: false
+        },
+        {
+          key: 'no3',
+          badge: 'Question No.3',
+          shortTitle: 'あなたの意見①',
+          instruction: '質問を聞いて、あなた自身のことを答えましょう',
+          examinerSpeech: state.currentSet.no3.question,
+          hideQuestionText: true,
+          showPassage: false,
+          showIllustration: false,
+          showNoCard: true,
+          isSilentRead: false
+        },
+        {
+          key: 'no4',
+          badge: 'Question No.4',
+          shortTitle: 'あなたの意見②',
+          instruction: '最後の質問です。あなた自身のことを答えましょう',
+          examinerSpeech: state.currentSet.no4.question,
+          hideQuestionText: true,
+          showPassage: false,
+          showIllustration: false,
+          showNoCard: true,
+          isSilentRead: false
+        }
+      ];
+
+      els.startScreen.classList.add('hidden');
+      els.resultScreen.classList.add('hidden');
+      els.examScreen.classList.remove('hidden');
+      els.progressContainer.classList.remove('hidden');
+      els.quitBtn.classList.remove('hidden');
+
+      renderCurrentStep();
+    }
+
+    /**
+     * 現在のステップを画面に反映
+     */
+    function renderCurrentStep() {
+      clearInterval(state.timerId);
+      stopRecording();
+      state.finalTranscript = '';
+      els.userAnswerInput.value = '';
+      state.subtitleVisible = false;
+
+      const totalSteps = state.steps.length;
+      const step = state.steps[state.stepIndex];
+
+      // 進捗バー更新
+      const progressPercent = Math.round(((state.stepIndex + 1) / totalSteps) * 100);
+      els.progressBar.style.width = `${progressPercent}%`;
+      els.stepBadge.textContent = `STEP ${state.stepIndex + 1} / ${totalSteps}`;
+      els.stepTitleShort.textContent = step.shortTitle;
+
+      // カード見出し
+      els.cardQuestionBadge.textContent = step.badge;
+      els.cardInstructionTitle.textContent = step.instruction;
+
+      // 各表示エリアの切り替え
+      els.warmupGuide.classList.toggle('hidden', step.key !== 'warmup');
+      els.passageBox.classList.toggle('hidden', !step.showPassage);
+      els.illustrationBox.classList.toggle('hidden', !step.showIllustration);
+      els.noCardGuide.classList.toggle('hidden', !step.showNoCard);
+
+      if (step.showPassage) {
+        els.passageTitle.textContent = state.currentSet.passageTitle;
+        els.passageBody.textContent = state.currentSet.passage;
+      }
+      if (step.showIllustration) {
+        els.svgContainer.innerHTML = state.currentSet.no2.svg;
+      }
+
+      // 質問テキストの表示/非表示（No.1〜No.4は音声のみを基本とし、ボタンで開示可能）
+      if (step.hideQuestionText) {
+        els.examinerText.textContent = step.examinerSpeech;
+        els.examinerText.classList.add('hidden');
+        els.examinerHiddenHint.classList.remove('hidden');
+        els.toggleSubtitleBtn.classList.remove('hidden');
+        els.toggleSubtitleBtn.textContent = '👁 質問文を見る';
+      } else {
+        els.examinerText.textContent = step.examinerSpeech;
+        els.examinerText.classList.remove('hidden');
+        els.examinerHiddenHint.classList.add('hidden');
+        els.toggleSubtitleBtn.classList.add('hidden');
+      }
+
+      // 黙読ステップ専用処理
+      if (step.isSilentRead) {
+        els.answerBox.classList.add('hidden');
+        els.silentReadTimerBox.classList.remove('hidden');
+        els.silentReadActions.classList.remove('hidden');
+        startSilentReadTimer();
+      } else {
+        els.answerBox.classList.remove('hidden');
+        els.silentReadTimerBox.classList.add('hidden');
+        els.silentReadActions.classList.add('hidden');
+        els.nextStepBtnText.textContent = state.stepIndex === totalSteps - 1 ? 'テストを終了して結果を見る' : '回答を確定して次へ';
+      }
+
+      // 面接官の音声読み上げ
+      speakText(step.examinerSpeech);
+    }
+
+    /**
+     * 黙読20秒カウントダウン
+     */
+    function startSilentReadTimer() {
+      state.timeLeft = 20;
+      els.timerCount.textContent = state.timeLeft;
+
+      state.timerId = setInterval(() => {
+        state.timeLeft -= 1;
+        els.timerCount.textContent = state.timeLeft;
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId);
+          advanceStep();
+        }
+      }, 1000);
+    }
+
+    /**
+     * 回答保存と次ステップへの遷移（No.3のYes/No追加質問分岐を含む）
+     */
+    function advanceStep() {
+      clearInterval(state.timerId);
+      stopRecording();
+      stopSpeechSynthesis();
+
+      const currentStep = state.steps[state.stepIndex];
+      const userText = els.userAnswerInput.value.trim();
+
+      if (!currentStep.isSilentRead) {
+        state.answers[currentStep.key] = {
+          question: currentStep.examinerSpeech,
+          userAnswer: userText
+        };
+      }
+
+      // No.3で「Yes」や「No」だけで短く答えた場合、面接官が "Why?" と追加質問する分岐を挿入
+      if (currentStep.key === 'no3' && userText.length > 0) {
+        const lower = userText.toLowerCase();
+        const wordCount = userText.split(/\s+/).length;
+        if (wordCount <= 3 && (lower.startsWith('yes') || lower.startsWith('no'))) {
+          const followUpQ = lower.startsWith('yes') ? state.currentSet.no3.followUpYes : state.currentSet.no3.followUpNo;
+          state.steps.splice(state.stepIndex + 1, 0, {
+            key: 'no3_followup',
+            badge: 'Question No.3 (追加質問)',
+            shortTitle: '追加質問 (Why?)',
+            instruction: '理由や詳しい内容を英語で答えましょう',
+            examinerSpeech: followUpQ,
+            hideQuestionText: true,
+            showPassage: false,
+            showIllustration: false,
+            showNoCard: true,
+            isSilentRead: false
+          });
+        }
+      }
+
+      if (state.stepIndex < state.steps.length - 1) {
+        state.stepIndex += 1;
+        renderCurrentStep();
+      } else {
+        showResults();
+      }
+    }
+
+    /**
+     * 試験結果とフィードバック画面の表示
+     */
+    function showResults() {
+      els.examScreen.classList.add('hidden');
+      els.progressContainer.classList.add('hidden');
+      els.resultScreen.classList.remove('hidden');
+      els.resultSetTitle.textContent = `${state.currentSet.title}（${state.currentSet.subtitle}）`;
+
+      // 簡易スコア算出（回答した設問数と語数ベース）
+      const targetKeys = ['read_aloud', 'no1', 'no2', 'no3', 'no4'];
+      let answeredCount = 0;
+      targetKeys.forEach(k => {
+        if (state.answers[k] && state.answers[k].userAnswer.length > 1) {
+          answeredCount++;
+        }
+      });
+
+      if (answeredCount >= 5) {
+        els.overallGrade.textContent = 'Rank A (合格圏内！)';
+        els.overallGrade.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-600';
+        els.overallComment.textContent = 'すべてのパートにしっかり英語で応答できました！この調子で模範解答の表現も取り入れていきましょう。';
+      } else if (answeredCount >= 3) {
+        els.overallGrade.textContent = 'Rank B (あと少し！)';
+        els.overallGrade.className = 'text-2xl sm:text-3xl font-extrabold text-blue-600';
+        els.overallComment.textContent = 'よく頑張りました！答えられなかった質問は、下の「模範解答」を声に出して練習してみましょう。';
+      } else {
+        els.overallGrade.textContent = 'Rank C (練習しよう)';
+        els.overallGrade.className = 'text-2xl sm:text-3xl font-extrabold text-amber-600';
+        els.overallComment.textContent = 'まずは模範解答を見ながら声に出す練習から始めてみましょう。短い文でも大丈夫です！';
+      }
+
+      // 各設問の振り返りカード構築
+      const items = [
+        {
+          label: '音読 (Reading Aloud)',
+          question: 'パッセージの音読',
+          userAnswer: state.answers.read_aloud?.userAnswer || '',
+          modelAnswer: state.currentSet.passage,
+          tip: 'ピリオドやカンマで少し息継ぎをし、意味のまとまりごとにゆっくりはっきり読むと高得点になります。'
+        },
+        {
+          label: 'No.1 (パッセージに関する質問)',
+          question: state.currentSet.no1.question,
+          userAnswer: state.answers.no1?.userAnswer || '',
+          modelAnswer: state.currentSet.no1.modelAnswer,
+          tip: state.currentSet.no1.tip
+        },
+        {
+          label: 'No.2 (イラストに関する質問)',
+          question: state.currentSet.no2.question,
+          userAnswer: state.answers.no2?.userAnswer || '',
+          modelAnswer: state.currentSet.no2.modelAnswer,
+          tip: state.currentSet.no2.tip
+        },
+        {
+          label: 'No.3 (あなた自身についての質問①)',
+          question: state.currentSet.no3.question + (state.answers.no3_followup ? ` → ${state.answers.no3_followup.question}` : ''),
+          userAnswer: [state.answers.no3?.userAnswer, state.answers.no3_followup?.userAnswer].filter(Boolean).join(' / '),
+          modelAnswer: state.currentSet.no3.modelAnswer,
+          tip: state.currentSet.no3.tip
+        },
+        {
+          label: 'No.4 (あなた自身についての質問②)',
+          question: state.currentSet.no4.question,
+          userAnswer: state.answers.no4?.userAnswer || '',
+          modelAnswer: state.currentSet.no4.modelAnswer,
+          tip: state.currentSet.no4.tip
+        }
+      ];
+
+      els.feedbackList.innerHTML = items.map(item => `
+        <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-50/50 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-md">${item.label}</span>
+            <span class="text-xs font-semibold ${item.userAnswer ? 'text-emerald-600' : 'text-slate-400'}">
+              ${item.userAnswer ? '✓ 回答記録あり' : '未回答'}
+            </span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 font-medium">
+            <span class="font-bold text-slate-700">質問：</span>${item.question}
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-white p-3 rounded-lg border border-slate-200">
+              <span class="text-xs font-bold text-slate-400 block mb-1">あなたの回答</span>
+              <p class="text-sm text-slate-800 font-medium">
+                ${item.userAnswer ? escapeHtml(item.userAnswer) : '<span class="text-slate-400 italic">（入力・音声なし）</span>'}
+              </p>
+            </div>
+            <div class="bg-emerald-50/70 p-3 rounded-lg border border-emerald-200">
+              <span class="text-xs font-bold text-emerald-700 block mb-1">模範解答例（中1〜中2レベル）</span>
+              <p class="text-sm text-emerald-950 font-semibold">${item.modelAnswer}</p>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg px-3 py-2">
+            💡 <strong>ワンポイント：</strong>${item.tip}
+          </p>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * HTMLエスケープ処理
+     */
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /**
+     * カスタム確認ダイアログ
+     */
+    function showConfirmModal(title, message, onConfirm) {
+      els.modalTitle.textContent = title;
+      els.modalMessage.textContent = message;
+      els.customModal.classList.remove('hidden');
+
+      const cleanup = () => {
+        els.customModal.classList.add('hidden');
+        els.modalConfirmBtn.onclick = null;
+        els.modalCancelBtn.onclick = null;
+      };
+
+      els.modalCancelBtn.onclick = cleanup;
+      els.modalConfirmBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    /**
+     * イベントリスナー登録
+     */
+    function bindEvents() {
+      // 読み上げ速度変更
+      els.speechRateSelect.addEventListener('change', (e) => {
+        state.speechRate = parseFloat(e.target.value);
+      });
+
+      // 試験開始
+      els.startExamBtn.addEventListener('click', startExam);
+
+      // 音声リピート
+      els.replayAudioBtn.addEventListener('click', () => {
+        if (state.currentUtteranceText) {
+          speakText(state.currentUtteranceText);
+        }
+      });
+
+      // 質問文表示トグル
+      els.toggleSubtitleBtn.addEventListener('click', () => {
+        state.subtitleVisible = !state.subtitleVisible;
+        if (state.subtitleVisible) {
+          els.examinerText.classList.remove('hidden');
+          els.examinerHiddenHint.classList.add('hidden');
+          els.toggleSubtitleBtn.textContent = '🙈 質問文を隠す';
+        } else {
+          els.examinerText.classList.add('hidden');
+          els.examinerHiddenHint.classList.remove('hidden');
+          els.toggleSubtitleBtn.textContent = '👁 質問文を見る';
+        }
+      });
+
+      // マイク録音ボタン
+      els.micBtn.addEventListener('click', () => {
+        if (state.isRecording) {
+          stopRecording();
+        } else {
+          startRecording();
+        }
+      });
+
+      // テキスト消去
+      els.clearTextBtn.addEventListener('click', () => {
+        state.finalTranscript = '';
+        els.userAnswerInput.value = '';
+      });
+
+      // 黙読スキップ
+      els.skipSilentReadBtn.addEventListener('click', advanceStep);
+
+      // 次のステップへ
+      els.nextStepBtn.addEventListener('click', advanceStep);
+
+      // 途中終了確認
+      els.quitBtn.addEventListener('click', () => {
+        showConfirmModal(
+          'テストを中断しますか？',
+          '現在の進行状況はリセットされ、最初の画面に戻ります。',
+          () => {
+            clearInterval(state.timerId);
+            stopRecording();
+            stopSpeechSynthesis();
+            els.examScreen.classList.add('hidden');
+            els.resultScreen.classList.add('hidden');
+            els.progressContainer.classList.add('hidden');
+            els.quitBtn.classList.add('hidden');
+            els.startScreen.classList.remove('hidden');
+          }
+        );
+      });
+
+      // 結果画面ボタン
+      els.retrySameSetBtn.addEventListener('click', startExam);
+      els.backToHomeBtn.addEventListener('click', () => {
+        els.resultScreen.classList.add('hidden');
+        els.quitBtn.classList.add('hidden');
+        els.startScreen.classList.remove('hidden');
+      });
+
+      // 音声リストの事前読み込み対策
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      // スタート画面：スピーカーテスト
+      els.testSpeakerBtn.addEventListener('click', () => {
+        showDiagnostic('🔊 英語音声を再生しています...（「Hello. How are you today?」と聞こえれば正常です）');
+        speakText('Hello. How are you today?', () => {
+          showDiagnostic('✅ 音声の再生が完了しました！聞こえていればスピーカー設定は正常です。');
+        });
+      });
+
+      // スタート画面：マイクテスト
+      els.testMicBtn.addEventListener('click', () => {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          showDiagnostic('❌ このブラウザは音声認識に対応していません。Google Chrome または Microsoft Edge をご使用ください。');
+          return;
+        }
+        try {
+          const testRec = new SpeechRecognition();
+          testRec.lang = 'en-US';
+          testRec.interimResults = false;
+          showDiagnostic('🎤 マイクに向かって英語で「Hello」と話してみてください...');
+          testRec.onresult = (e) => {
+            const text = e.results[0][0].transcript;
+            showDiagnostic(`✅ マイク認識成功！聞き取った英語: "${text}"`);
+          };
+          testRec.onerror = (e) => {
+            showDiagnostic(`⚠️ マイクが使えませんでした（エラー: ${e.error}）。URL欄の左側からマイクを「許可」にするか、キーボード入力で練習してください。`);
+          };
+          testRec.start();
+        } catch (err) {
+          showDiagnostic('⚠️ マイクの起動に失敗しました。キーボード入力で練習を進めてください。');
+        }
+      });
+    }
+
+    // アプリ起動
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
