@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>地理 期末テスト対策</title>
+<style>
+  :root{
+    --bg:#eef3f1; --panel:#ffffff; --ink:#16302b; --sub:#5a726c;
+    --line:#d5e0db; --accent:#0e7a6d; --accent-ink:#ffffff;
+    --accent-soft:#e0f0ec; --amber:#b97a12; --amber-soft:#fdf0d8;
+    --good:#177245; --good-soft:#e2f3e8; --bad:#b3261e; --bad-soft:#fbe7e5;
+    --mark:#ffe08a; --shadow:0 10px 30px rgba(18,60,52,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1a17; --panel:#162622; --ink:#e6f0ec; --sub:#9db8b0;
+      --line:#2a423c; --accent:#2fbfa9; --accent-ink:#06231e;
+      --accent-soft:#173a34; --amber:#e5b45c; --amber-soft:#3a2f16;
+      --good:#5fd598; --good-soft:#153527; --bad:#ff9a92; --bad-soft:#3d1d1a;
+      --mark:#7a5c10; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:48px}
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 48px}
+  .hidden{display:none !important}
+
+  /* ---- home ---- */
+  .hero{
+    position:relative; overflow:hidden; border-radius:20px;
+    background:linear-gradient(135deg,#0b4f46,#0e7a6d 55%,#14957f);
+    color:#eafff8; padding:26px 22px 22px; box-shadow:var(--shadow);
+  }
+  .hero svg{position:absolute; right:-30px; top:-40px; opacity:.35; pointer-events:none}
+  .hero h1{margin:0 0 6px; font-size:1.55rem; line-height:1.35; position:relative}
+  .hero p{margin:0; font-size:.95rem; color:#c9efe4; position:relative}
+  .ranges{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; position:relative}
+  .ranges span{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:4px 12px; font-size:.85rem; font-weight:700;
+  }
+  .modes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
+  @media (max-width:560px){ .modes{grid-template-columns:1fr} }
+  .mode{
+    text-align:left; background:var(--panel); color:var(--ink);
+    border:1.5px solid var(--line); border-radius:16px; padding:16px 18px;
+    display:flex; align-items:center; gap:14px; width:100%;
+    transition:border-color .15s, transform .15s;
+  }
+  .mode:hover:not(:disabled){border-color:var(--accent); transform:translateY(-1px)}
+  .mode:disabled{opacity:.5; cursor:not-allowed}
+  .mode .ic{
+    flex:0 0 auto; width:44px; height:44px; border-radius:12px;
+    background:var(--accent-soft); display:grid; place-items:center; font-size:1.3rem;
+  }
+  .mode b{display:block; font-size:1.02rem; line-height:1.4}
+  .mode small{color:var(--sub); font-size:.85rem}
+  .mode.wide{grid-column:1/-1; background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+  .mode.wide small{color:inherit; opacity:.85}
+  .mode.wide .ic{background:rgba(255,255,255,.2)}
+  .badge{
+    margin-left:auto; flex:0 0 auto; background:var(--bad-soft); color:var(--bad);
+    font-weight:800; border-radius:999px; padding:2px 12px; font-size:.9rem;
+  }
+  .howto{
+    margin-top:18px; background:var(--panel); border:1.5px solid var(--line);
+    border-radius:16px; padding:16px 20px;
+  }
+  .howto h2{margin:0 0 8px; font-size:1rem}
+  .howto ul{margin:0; padding-left:1.3em; color:var(--sub); font-size:.92rem}
+  .dlrow{margin-top:18px; text-align:center}
+  .dl{
+    background:transparent; color:var(--accent); border:1.5px solid var(--accent);
+    border-radius:999px; padding:10px 26px; font-weight:700;
+  }
+  .dl:hover{background:var(--accent-soft)}
+  .dlnote{color:var(--sub); font-size:.85rem; margin-top:8px}
+
+  /* ---- 3ステップ ---- */
+  .step{margin-top:26px; scroll-margin-top:18px}
+  .step .modes{margin-top:0}
+  .step-head{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+  .step-num{
+    flex:0 0 auto; width:42px; height:42px; border-radius:50%;
+    display:grid; place-items:center; font-size:1.25rem; font-weight:900;
+    background:var(--accent); color:var(--accent-ink);
+  }
+  .step-num.red{background:#c62828; color:#fff}
+  .step-num.amber{background:var(--amber); color:#fff}
+  .step-head h2{margin:0; font-size:1.18rem; line-height:1.4}
+  .step-head p{margin:0; color:var(--sub); font-size:.9rem}
+  .bigmode{
+    text-align:left; background:var(--panel); color:var(--ink); width:100%;
+    border:1.5px solid var(--line); border-radius:16px; padding:18px;
+    display:flex; align-items:center; gap:14px;
+    transition:border-color .15s, transform .15s;
+  }
+  .bigmode:hover{border-color:var(--accent); transform:translateY(-1px)}
+  .bigmode .ic{
+    flex:0 0 auto; width:48px; height:48px; border-radius:12px;
+    background:var(--accent-soft); display:grid; place-items:center; font-size:1.45rem;
+  }
+  .bigmode.red:hover{border-color:#c62828}
+  .bigmode.red .ic{background:var(--bad-soft)}
+  .bigmode b{display:block; font-size:1.05rem; line-height:1.4}
+  .bigmode small{color:var(--sub); font-size:.88rem}
+  .bigmode .go{margin-left:auto; flex:0 0 auto; font-weight:900; color:var(--accent); font-size:1.2rem}
+  .bigmode.red .go{color:#c62828}
+
+  /* ---- 図解まとめ ---- */
+  .slide-title{margin:0 0 14px; font-size:1.35rem; line-height:1.45}
+  .diagram{
+    background:var(--bg); border:1.5px solid var(--line);
+    border-radius:14px; padding:16px 14px;
+  }
+  .diagram svg{width:100%; height:auto; display:block}
+  .diagram text{fill:var(--ink); font-size:13px; font-weight:700}
+  .diagram text.small{fill:var(--sub); font-size:11.5px; font-weight:600}
+  .points{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+  .points li{
+    position:relative; padding-left:1.7em; line-height:1.6; font-weight:600;
+  }
+  .points li::before{
+    content:"✓"; position:absolute; left:0; top:0;
+    width:1.35em; height:1.35em; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent);
+    display:grid; place-items:center; font-size:.85em; font-weight:900;
+  }
+  .slide-nav{
+    margin-top:18px; display:flex; align-items:center; gap:12px;
+  }
+  .slide-nav .ghost,.slide-nav .primary{padding:11px 22px}
+  .slide-nav .primary{margin-left:auto}
+  .slide-nav button:disabled{opacity:.4; cursor:not-allowed}
+  .dots{display:flex; gap:6px; flex-wrap:wrap; justify-content:center}
+  .dots button{
+    width:12px; height:12px; min-height:12px; padding:0; border-radius:50%;
+    border:none; background:var(--line);
+  }
+  .dots button.on{background:var(--accent)}
+  @media (max-width:560px){
+    .dots{display:none}
+    .slide-nav .ghost,.slide-nav .primary{padding:11px 16px; font-size:.95rem}
+  }
+  .dtable{width:100%; border-collapse:collapse; font-size:.95rem}
+  .dtable th,.dtable td{
+    border:1.5px solid var(--line); padding:9px 10px; text-align:left; line-height:1.5;
+    background:var(--panel);
+  }
+  .dtable th{background:var(--accent-soft); color:var(--accent); white-space:nowrap}
+  .dtable td b{color:var(--accent)}
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px}
+  .flow .node{
+    flex:1 1 120px; background:var(--panel); border:1.5px solid var(--line);
+    border-radius:12px; padding:12px 14px; font-weight:700; line-height:1.55;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .flow .node small{color:var(--sub); font-weight:600}
+  .flow .node.warn{background:var(--bad-soft); border-color:var(--bad)}
+  .flow .node.good{background:var(--good-soft); border-color:var(--good)}
+  .flow .node ul{margin:4px 0 0; padding-left:1.2em; font-weight:600; font-size:.93rem}
+  .flow .arr{
+    align-self:center; flex:0 0 auto; font-size:1.25rem; font-weight:900; color:var(--accent);
+  }
+  @media (max-width:560px){
+    .flow{flex-direction:column}
+    .flow .node{flex:none}
+    .flow .arr{transform:rotate(90deg); line-height:1}
+  }
+  .timeline{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:10px;
+  }
+  .titem{
+    background:var(--panel); border:1.5px solid var(--line); border-radius:12px;
+    padding:12px 14px; line-height:1.55; position:relative;
+  }
+  .titem .when{
+    display:block; font-weight:900; color:var(--accent); font-size:.88rem; margin-bottom:4px;
+  }
+  .titem p{margin:0; font-weight:600; font-size:.94rem}
+
+  /* ---- 赤シート ---- */
+  .rs-intro{margin:0 0 14px; color:var(--sub)}
+  .rs-controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px;
+  }
+  #rsFilters{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    min-height:42px; border-radius:999px; padding:7px 16px; font-weight:800;
+    background:var(--panel); color:var(--sub); border:1.5px solid var(--line);
+  }
+  .chip.on{background:#c62828; border-color:#c62828; color:#fff}
+  .rs-tools{margin-left:auto; display:flex; gap:8px}
+  .tool{
+    min-height:42px; border-radius:999px; padding:7px 16px; font-weight:800;
+    background:var(--panel); color:#c62828; border:1.5px solid #c62828;
+  }
+  .tool:hover{background:var(--bad-soft)}
+  .rs-count{color:var(--sub); font-size:.9rem; margin:8px 0 14px}
+  .rs-list{display:grid; gap:10px}
+  .rs-item{
+    background:var(--panel); border:1.5px solid var(--line);
+    border-radius:14px; padding:14px 18px 16px;
+  }
+  .rs-meta{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+  .rs-meta .cat{margin-bottom:0}
+  .rs-num{color:var(--sub); font-weight:800; font-size:.85rem}
+  .rs-sentence{margin:0; font-size:1.06rem; line-height:2.05}
+  .blank{
+    display:inline-block; vertical-align:middle; margin:0 3px;
+    min-height:34px; padding:2px 12px; border-radius:7px;
+    border:1.5px solid #c62828; background:#e0352b; color:transparent;
+    font-weight:800; line-height:1.5; user-select:none; -webkit-user-select:none;
+  }
+  .blank.shown{
+    background:var(--bad-soft); color:#c62828; border-style:dashed;
+  }
+  @media (prefers-color-scheme: dark){
+    .blank.shown{color:#ff9a92}
+    .tool{color:#ff9a92; border-color:#ff9a92}
+    .bigmode.red .go{color:#ff9a92}
+  }
+  .rs-next{margin-top:22px; text-align:center}
+
+  /* ---- quiz ---- */
+  .topbar{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+  .quit{
+    background:var(--panel); color:var(--sub); border:1.5px solid var(--line);
+    border-radius:999px; padding:6px 16px; font-size:.9rem; min-height:40px;
+  }
+  .qcount{font-weight:800}
+  .score{margin-left:auto; font-weight:800; color:var(--accent)}
+  .progress{height:10px; background:var(--line); border-radius:999px; overflow:hidden; margin-bottom:18px}
+  .progress i{display:block; height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .3s}
+  .card{
+    background:var(--panel); border:1.5px solid var(--line); border-radius:20px;
+    padding:24px 22px; box-shadow:var(--shadow);
+  }
+  .cat{
+    display:inline-block; background:var(--accent-soft); color:var(--accent);
+    font-weight:800; font-size:.82rem; border-radius:999px; padding:2px 12px; margin-bottom:12px;
+  }
+  .qtext{font-size:1.18rem; font-weight:700; line-height:1.7; margin:0 0 20px}
+  .choices{display:grid; gap:10px}
+  .choice{
+    text-align:left; background:var(--bg); color:var(--ink);
+    border:1.5px solid var(--line); border-radius:14px; padding:13px 16px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55; width:100%;
+  }
+  .choice .letter{
+    flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+    border:1.5px solid var(--line); background:var(--panel);
+    display:grid; place-items:center; font-weight:800; font-size:.85rem; margin-top:1px;
+  }
+  .choice:hover:not(:disabled){border-color:var(--accent)}
+  .choice:disabled{cursor:default; opacity:.75}
+  .choice.correct{background:var(--good-soft); border-color:var(--good); opacity:1}
+  .choice.correct .letter{background:var(--good); color:#fff; border-color:var(--good)}
+  .choice.wrong{background:var(--bad-soft); border-color:var(--bad); opacity:1}
+  .choice.wrong .letter{background:var(--bad); color:#fff; border-color:var(--bad)}
+  .feedback{margin-top:18px; border-radius:14px; padding:16px 18px}
+  .feedback.good{background:var(--good-soft)}
+  .feedback.bad{background:var(--bad-soft)}
+  .feedback .verdict{font-size:1.25rem; font-weight:900; margin-bottom:4px}
+  .feedback.good .verdict{color:var(--good)}
+  .feedback.bad .verdict{color:var(--bad)}
+  .feedback .ans{font-weight:700; margin-bottom:6px}
+  .feedback .exp{margin:0}
+  mark{background:var(--mark); color:inherit; border-radius:3px; padding:0 2px; font-weight:800}
+  .nextrow{margin-top:18px; display:flex; justify-content:flex-end}
+  .primary{
+    background:var(--accent); color:var(--accent-ink); border:none;
+    border-radius:999px; padding:12px 34px; font-weight:800; font-size:1.02rem;
+  }
+  .primary:hover{filter:brightness(1.07)}
+  .ghost{
+    background:var(--panel); color:var(--accent); border:1.5px solid var(--accent);
+    border-radius:999px; padding:12px 28px; font-weight:800;
+  }
+
+  /* ---- descriptive ---- */
+  .keyword{
+    display:inline-block; background:var(--amber-soft); color:var(--amber);
+    font-weight:800; border-radius:999px; padding:2px 14px; font-size:.9rem; margin-bottom:14px;
+  }
+  textarea{
+    width:100%; min-height:130px; resize:vertical; font:inherit; line-height:1.7;
+    background:var(--bg); color:var(--ink); border:1.5px solid var(--line);
+    border-radius:14px; padding:14px 16px;
+  }
+  textarea:focus{outline:2px solid var(--accent); outline-offset:1px}
+  .kwcheck{margin-top:10px; font-weight:700; font-size:.95rem}
+  .kwcheck.ok{color:var(--good)}
+  .kwcheck.ng{color:var(--bad)}
+  .model{margin-top:18px; background:var(--accent-soft); border-radius:14px; padding:16px 18px}
+  .model h3{margin:0 0 6px; font-size:.95rem; color:var(--accent)}
+  .model p{margin:0 0 10px}
+  .model .point{margin:0; font-size:.95rem}
+  .model .point b{color:var(--amber)}
+
+  /* ---- result ---- */
+  .result-head{text-align:center; padding:8px 0 4px}
+  .result-head .big{font-size:2.6rem; font-weight:900; line-height:1.2}
+  .result-head .big small{font-size:1.1rem; color:var(--sub); font-weight:700}
+  .result-head p{margin:4px 0 0; color:var(--sub)}
+  .wronglist{margin-top:20px; display:grid; gap:12px}
+  .wronglist h2{margin:0; font-size:1.05rem}
+  .witem{background:var(--panel); border:1.5px solid var(--line); border-radius:16px; padding:16px 18px}
+  .witem .wq{font-weight:700; margin:0 0 8px}
+  .witem p{margin:2px 0; font-size:.95rem}
+  .witem .yours{color:var(--bad)}
+  .witem .right{color:var(--good); font-weight:700}
+  .witem .wexp{color:var(--sub)}
+  .perfect{
+    margin-top:20px; background:var(--good-soft); color:var(--good);
+    border-radius:16px; padding:18px; text-align:center; font-weight:800;
+  }
+  .result-btns{margin-top:24px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+  @media (prefers-reduced-motion: reduce){
+    .progress i,.mode,.bigmode{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ホーム -->
+  <section id="home">
+    <div class="hero">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none" stroke="#ffffff" stroke-width="1.5" aria-hidden="true">
+        <circle cx="130" cy="130" r="34"/><circle cx="130" cy="130" r="62"/>
+        <circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="122"/>
+        <path d="M8 130h244M130 8v244"/>
+      </svg>
+      <h1>地理 期末テスト対策</h1>
+      <p>図解まとめで全体像をつかむ → 赤シートで語句を覚える → クイズで確認。3ステップで仕上げよう。</p>
+      <div class="ranges">
+        <span>南アメリカ州</span><span>オセアニア州</span><span>地形図・デジタル地図・地域調査の手法</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <span><h2>図解まとめで全体像をつかむ</h2>
+        <p>9枚のスライドで、範囲の流れとつながりを眺めよう</p></span>
+      </div>
+      <button class="bigmode" id="openSlidesBtn">
+        <span class="ic" aria-hidden="true">🖼️</span>
+        <span><b>図解まとめを見る</b><small>地図の模式図・表・流れ図＋要点3つ（全9枚）</small></span>
+        <span class="go" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num red" aria-hidden="true">2</span>
+        <span><h2>赤シートで語句を覚える</h2>
+        <p>赤い四角をタップすると答えが出る。思い出してから開こう</p></span>
+      </div>
+      <button class="bigmode red" id="openRedBtn">
+        <span class="ic" aria-hidden="true">🟥</span>
+        <span><b>赤シートで覚える</b><small>重要語句の穴埋め全35項目・カテゴリで絞り込み可</small></span>
+        <span class="go" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="step" id="step3">
+      <div class="step-head">
+        <span class="step-num amber" aria-hidden="true">3</span>
+        <span><h2>クイズで確認する</h2>
+        <p>4択68問と記述6問で、覚えたかどうかをチェック</p></span>
+      </div>
+    <div class="modes">
+      <button class="mode wide" data-mode="random20">
+        <span class="ic" aria-hidden="true">🎲</span>
+        <span><b>全部ランダム20問</b><small>4択68問からランダムに20問出題</small></span>
+      </button>
+      <button class="mode" data-mode="south">
+        <span class="ic" aria-hidden="true">🌎</span>
+        <span><b>南アメリカ州だけ</b><small>全28問</small></span>
+      </button>
+      <button class="mode" data-mode="oceania">
+        <span class="ic" aria-hidden="true">🐨</span>
+        <span><b>オセアニア州だけ</b><small>全24問</small></span>
+      </button>
+      <button class="mode" data-mode="map">
+        <span class="ic" aria-hidden="true">🗺️</span>
+        <span><b>地形図・地域調査だけ</b><small>全16問</small></span>
+      </button>
+      <button class="mode" data-mode="desc">
+        <span class="ic" aria-hidden="true">✏️</span>
+        <span><b>記述問題だけ</b><small>指定語句を使う全6問</small></span>
+      </button>
+      <button class="mode" data-mode="review" id="reviewBtn">
+        <span class="ic" aria-hidden="true">🔁</span>
+        <span><b>間違えた問題だけ</b><small id="reviewNote">間違えた問題がここにたまります</small></span>
+        <span class="badge hidden" id="reviewBadge"></span>
+      </button>
+    </div>
+    </div>
+
+    <div class="howto">
+      <h2>進め方</h2>
+      <ul>
+        <li>まず①図解まとめを眺めて全体像をつかみ、②赤シートで語句を覚えてから、③クイズで確認するのがおすすめです。</li>
+        <li>4択は答えた直後に○×と解説が出ます。引っ掛けポイントは黄色く強調されます。</li>
+        <li>間違えた問題はこの端末に保存され、「間違えた問題だけ」で復習できます。復習で正解すると消えます。</li>
+        <li>記述問題は指定語句が入っているか自動でチェックします。採点はしないので、模範解答と見比べて自分で確認しましょう。</li>
+      </ul>
+    </div>
+
+    <div class="dlrow">
+      <button class="dl" id="dlBtn">このHTMLファイルをダウンロード</button>
+      <p class="dlnote">ダウンロードしたファイルをブラウザで開けば、インターネットなしでもそのまま使えます。</p>
+    </div>
+  </section>
+
+  <!-- ① 図解まとめ -->
+  <section id="slides" class="hidden">
+    <div class="topbar">
+      <button class="quit" data-home>← トップへ</button>
+      <span class="qcount" id="slideCount"></span>
+      <span class="score">① 図解まとめ</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="slideProgress"></i></div>
+    <div class="card">
+      <span class="cat" id="slideCat"></span>
+      <h2 class="slide-title" id="slideTitle"></h2>
+      <div class="diagram" id="slideDiagram"></div>
+      <ul class="points" id="slidePoints"></ul>
+      <div class="slide-nav">
+        <button class="ghost" id="slidePrev">← 前へ</button>
+        <div class="dots" id="slideDots"></div>
+        <button class="primary" id="slideNext">次へ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 赤シート -->
+  <section id="redsheet" class="hidden">
+    <div class="topbar">
+      <button class="quit" data-home>← トップへ</button>
+      <span class="qcount">赤シート</span>
+      <span class="score">② 語句を覚える</span>
+    </div>
+    <p class="rs-intro">赤い四角をタップ（クリック）すると答えが表示されます。もう一度タップすると隠れます。まず自分で思い出してから開きましょう。</p>
+    <div class="rs-controls">
+      <div id="rsFilters" role="group" aria-label="カテゴリで絞り込み"></div>
+      <div class="rs-tools">
+        <button class="tool" id="rsShowAll">全部表示</button>
+        <button class="tool" id="rsHideAll">全部隠す</button>
+      </div>
+    </div>
+    <p class="rs-count" id="rsCount"></p>
+    <div class="rs-list" id="rsList"></div>
+    <div class="rs-next">
+      <button class="primary" id="rsToQuiz">覚えたら ③クイズで確認する →</button>
+    </div>
+  </section>
+
+  <!-- クイズ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="quit" id="quitBtn">← やめる</button>
+      <span class="qcount" id="qCount"></span>
+      <span class="score" id="scoreLabel"></span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="card" id="card"></div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="result-head">
+        <div class="big" id="resultBig"></div>
+        <p id="resultMsg"></p>
+      </div>
+      <div id="resultBody"></div>
+      <div class="result-btns">
+        <button class="primary hidden" id="retryWrongBtn">間違えた問題だけもう一度</button>
+        <button class="ghost" id="backHomeBtn">トップに戻る</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+/* 問題バンク: choices[0] が正解。表示時にシャッフルする。 */
+var QUESTIONS = [
+/* ---- 南アメリカ州 1〜28 ---- */
+{id:1,cat:"南アメリカ州",q:"南アメリカ大陸の太平洋岸にのびる、標高6000mをこえる山もあるけわしい山脈を何というか。",choices:["アンデス山脈","ロッキー山脈","アルプス山脈","ヒマラヤ山脈"],exp:"太平洋岸＝アンデス。ロッキーは北アメリカ。"},
+{id:2,cat:"南アメリカ州",q:"流域面積が世界最大で、オーストラリアほどの広さがある川はどれか。",choices:["アマゾン川","ナイル川","ミシシッピ川","ラプラタ川"],exp:"長さはナイルが世界一とされるが、流域面積はアマゾンが最大。引っ掛け注意。"},
+{id:3,cat:"南アメリカ州",q:"アマゾン川はどの海洋に向かって流れているか。",choices:["大西洋","太平洋","インド洋","カリブ海"],exp:"アンデスから東へ流れ大西洋へ。"},
+{id:4,cat:"南アメリカ州",q:"アルゼンチンに広がる大草原を何というか。",choices:["パンパ","プレーリー","ステップ","サバナ"],exp:"プレーリーは北アメリカ、ステップはユーラシア。"},
+{id:5,cat:"南アメリカ州",q:"南アメリカの南端にあり、寒帯気候で氷河がみられる地域はどこか。",choices:["パタゴニア","ギアナ高地","ブラジル高原","アマゾン盆地"],exp:"南端＝パタゴニア。"},
+{id:6,cat:"南アメリカ州",q:"ブラジル高原やベネズエラなど、赤道から少しはなれた地域に広がる植生はどれか。",choices:["草原","熱帯雨林","砂漠","針葉樹林"],exp:"赤道直下が熱帯雨林、少し離れると草原。"},
+{id:7,cat:"南アメリカ州",q:"資料: マナオス（ブラジル）の雨温図は年平均気温27.5℃、年降水量2381.2mm。リマ（ペルー）は年平均気温19.6℃、年降水量2.1mm。降水量が極端に少ないリマの気候の特徴として正しいものはどれか。",choices:["乾燥帯気候で雨がほとんど降らない","熱帯雨林気候で雨が多い","温帯気候で四季がある","寒帯気候で寒い"],exp:"年降水量2.1mmは砂漠並み。アンデスと寒流の影響。"},
+{id:8,cat:"南アメリカ州",q:"ブエノスアイレス（アルゼンチン）の雨温図では、気温は1月に高く7月に低い。この理由はどれか。",choices:["南半球にあり季節が北半球と反対だから","赤道直下だから","標高が高いから","海から遠いから"],exp:"南半球は1月が夏。"},
+{id:9,cat:"南アメリカ州",q:"ブラジルで栽培が盛んで、生産量が世界有数の農産物の組み合わせはどれか。",choices:["コーヒーと大豆","小麦ととうもろこし","米と茶","ぶどうとオリーブ"],exp:"コーヒー生産量はブラジルが世界1位（約30%）。"},
+{id:10,cat:"南アメリカ州",q:"パンパで盛んな農業はどれか。",choices:["小麦・とうもろこし・大豆の栽培と肉牛の放牧","コーヒーのプランテーション","稲作と二期作","羊の放牧だけ"],exp:"パンパ＝穀物＋肉牛。"},
+{id:11,cat:"南アメリカ州",q:"チリの輸出品目で約半分（51.9%）を占める鉱産資源はどれか。",choices:["銅","鉄鉱石","石油","金"],exp:"チリ＝銅。鉄鉱石はブラジル、石油はベネズエラ・エクアドル。"},
+{id:12,cat:"南アメリカ州",q:"ブラジルの鉄鉱石の生産量は世界で何位ごろか（資料: オーストラリア34.1%、ブラジル16.1%、中国14.7%）。",choices:["2位","1位","3位","5位"],exp:"資料の数値を読み取る。1位はオーストラリア。"},
+{id:13,cat:"南アメリカ州",q:"南アメリカで大規模に行われ、輸出用の農産物を作る農業を何というか。",choices:["企業的農業","自給的農業","焼畑農業","混合農業"],exp:"企業が広い農地を経営する。"},
+{id:14,cat:"南アメリカ州",q:"アマゾン川流域の人口密度が低い理由として最も適切なものはどれか。",choices:["1年を通じて気温が高く熱帯雨林におおわれているから","寒くて住みにくいから","砂漠が広がっているから","山脈がけわしいから"],exp:"高温多湿の熱帯雨林。"},
+{id:15,cat:"南アメリカ州",q:"16世紀に南アメリカに進出し、先住民の国や社会をほろぼして植民地にしたのはどの国の人々か。",choices:["スペイン人とポルトガル人","イギリス人とフランス人","オランダ人とドイツ人","アメリカ人"],exp:"南アメリカはスペイン・ポルトガル。イギリス・フランスは北アメリカやオセアニア。"},
+{id:16,cat:"南アメリカ州",q:"先住民とヨーロッパ系の人々との混血の人々を何というか。",choices:["メスチソ","クレオール","ムラート","インディオ"],exp:"メスチソが正解。"},
+{id:17,cat:"南アメリカ州",q:"ブラジルの公用語はどれか。",choices:["ポルトガル語","スペイン語","英語","フランス語"],exp:"南アメリカの多くはスペイン語だがブラジルだけポルトガル語。最大の引っ掛け。"},
+{id:18,cat:"南アメリカ州",q:"ブラジルのカーニバルは、どの宗教の祭りから生まれたか。",choices:["キリスト教","イスラム教","仏教","ヒンドゥー教"],exp:"アフリカ系の人々の影響を受けてキリスト教の祭りから生まれた。"},
+{id:19,cat:"南アメリカ州",q:"アルゼンチンの伝統舞踊はどれか。",choices:["タンゴ","サンバ","フラメンコ","ハカ"],exp:"サンバはブラジル、ハカはニュージーランドのマオリ。"},
+{id:20,cat:"南アメリカ州",q:"20世紀に日本からブラジルへ渡った移民が、はじめに働いた場所はどこか。",choices:["コーヒーのプランテーション","銅の鉱山","鉄鋼工場","漁港"],exp:"農業労働者として働いた。"},
+{id:21,cat:"南アメリカ州",q:"南アメリカの大都市で、人口増加に都市の整備が追いつかず形成された、生活環境の整備が不十分な居住地区を何というか。",choices:["スラム","ゲットー","チャイナタウン","ニュータウン"],exp:"農業の機械化で仕事を失った人々が都市へ移住した。"},
+{id:22,cat:"南アメリカ州",q:"ブラジルが進めている、二酸化炭素の排出量を実質的にゼロにする政策を何というか。",choices:["カーボンニュートラル","リサイクル","モノカルチャー","フェアトレード"],exp:"排出量と吸収量を差し引きゼロに。"},
+{id:23,cat:"南アメリカ州",q:"さとうきびや大豆などから作られ、ブラジルで自動車の燃料として普及しているものを何というか。",choices:["バイオ燃料","化石燃料","水素燃料","天然ガス"],exp:"原料が再生できる持続的な燃料。ただし需要増で熱帯雨林伐採につながるおそれも。"},
+{id:24,cat:"南アメリカ州",q:"熱帯雨林が失われることでおびやかされる、多様な動植物の生活の場のつながりを何というか。",choices:["生態系","食物連鎖だけ","生物濃縮","砂漠化"],exp:"熱帯雨林は地球上で動植物の種類が最も多様な場所。"},
+{id:25,cat:"南アメリカ州",q:"アマゾン川流域の熱帯雨林が切り開かれた跡地に作られるものとして、教科書にあげられていないものはどれか。",choices:["稲作のための水田","肉牛の放牧地","大豆などの農地","道路"],exp:"跡地は放牧地や農地（大豆・さとうきび）。水田はあげられていない。"},
+{id:26,cat:"南アメリカ州",q:"世界で生産される大豆の用途として最も大きいものはどれか。",choices:["家畜の飼料","食用油","豆腐などの食品","工業用の原料"],exp:"飼料用が全体の約76％を占める。食品用は約20％で、その中に食用油（約13％）が含まれる。工業用は約4％。"},
+{id:27,cat:"南アメリカ州",q:"マチュピチュ遺跡がある国と、築いた文明の組み合わせはどれか。",choices:["ペルー・インカ帝国","メキシコ・マヤ文明","ボリビア・アステカ文明","チリ・インカ帝国"],exp:"標高2400mほどの山の中。"},
+{id:28,cat:"南アメリカ州",q:"イグアス滝があるのは、どの川の支流で、どの2国の国境か。",choices:["ラプラタ川の支流・アルゼンチンとブラジル","アマゾン川の支流・ブラジルとペルー","オリノコ川の支流・ベネズエラとコロンビア","パラナ川の支流・パラグアイとウルグアイ"],exp:"ラプラタ川支流、アルゼンチン・ブラジル国境。"},
+/* ---- オセアニア州 29〜52 ---- */
+{id:29,cat:"オセアニア州",q:"オーストラリア大陸の地形と地震の特徴として正しいものはどれか。",choices:["全体的になだらかで地震が少ない","けわしい山地が多く地震が多い","火山が多く噴火が活発","標高6000mをこえる山がある"],exp:"けわしく地震が多いのはニュージーランドやニューギニア島。"},
+{id:30,cat:"オセアニア州",q:"オーストラリア大陸の内陸部の気候はどれか。",choices:["乾燥帯気候で砂漠や草原が広がる","熱帯雨林気候","温帯気候で雨が多い","寒帯気候"],exp:"人口は沿岸部の都市に集中。"},
+{id:31,cat:"オセアニア州",q:"資料: アリススプリングス（オーストラリア内陸部）の雨温図は年平均気温21.6℃、年降水量267.1mm、気温は1月に約30℃、7月に約12℃。読み取れることとして正しいものはどれか。",choices:["南半球にあり、降水量が少なく乾燥している","北半球にあり雨が多い","1年中気温がほぼ一定である","年降水量が2000mmをこえる"],exp:"1月に気温が高い＝南半球。降水量267mm＝乾燥。"},
+{id:32,cat:"オセアニア州",q:"オーストラリアの先住民を何というか。",choices:["アボリジニ","マオリ","インディオ","イヌイット"],exp:"マオリはニュージーランド。"},
+{id:33,cat:"オセアニア州",q:"ニュージーランドの先住民を何というか。",choices:["マオリ","アボリジニ","ポリネシア人だけ","サモア人"],exp:"マオリ語は公用語。"},
+{id:34,cat:"オセアニア州",q:"ウルル（エアーズロック）の登山が全面禁止されたのは何年からか。",choices:["2019年","2000年","2010年","2023年"],exp:"アボリジニの聖地を尊重して禁止。"},
+{id:35,cat:"オセアニア州",q:"オーストラリア最大の都市で、オペラハウスが有名な都市はどこか。",choices:["シドニー","キャンベラ","メルボルン","パース"],exp:"首都はキャンベラ。最大都市はシドニー。引っ掛け注意。"},
+{id:36,cat:"オセアニア州",q:"ニュージーランドで飼育されている羊の数は、人口の約何倍か。",choices:["約5倍","約2倍","約10倍","人口より少ない"],exp:"酪農と羊の放牧が盛ん。"},
+{id:37,cat:"オセアニア州",q:"オーストラリアの鉱産資源の組み合わせとして正しいものはどれか。",choices:["北西部の鉄鉱石、東部の石炭、北部・西部のボーキサイト","北西部の石炭、東部の鉄鉱石","南部の石油、北部の銅","東部の金、西部のみかん"],exp:"位置まで正確に。露天掘りで採掘。"},
+{id:38,cat:"オセアニア州",q:"地面を直接掘って鉱産資源を採掘する方法を何というか。",choices:["露天掘り","坑道掘り","海底掘削","焼畑"],exp:"オーストラリア東部の炭鉱などで行われる。"},
+{id:39,cat:"オセアニア州",q:"オーストラリアやニュージーランドが、北半球の国々に農産物を輸出するうえで利用している条件はどれか。",choices:["南半球にあり季節が反対で収穫時期がずれること","時差が小さいこと","英語が通じること","面積が広いこと"],exp:"収穫時期のちがいを利用する。"},
+{id:40,cat:"オセアニア州",q:"太平洋の島々で中心となっている農業はどれか。",choices:["タロイモ・ヤムイモなどの根菜類の栽培","小麦の大規模栽培","稲作","ぶどう栽培"],exp:"フィジーなどの伝統的な料理にも使われる。"},
+{id:41,cat:"オセアニア州",q:"ハワイ諸島のように火山の噴火でできた島を何というか。",choices:["火山島","さんご礁の島","大陸島","人工島"],exp:"ツバルはさんご礁の島。"},
+{id:42,cat:"オセアニア州",q:"オセアニアの国々の国旗にユニオンジャック（イギリスの国旗）が描かれている国が多い理由はどれか。",choices:["かつてイギリスの植民地だったから","イギリスと同盟を結んでいるから","イギリス人が全員移住したから","国連が決めたから"],exp:"オーストラリア・ニュージーランド・ツバル・フィジーなど。"},
+{id:43,cat:"オセアニア州",q:"オーストラリアがかつて進めた、アジア系の人々の入国を制限しイギリス系移民を優遇する政策を何というか。",choices:["白豪主義","多文化主義","アパルトヘイト","同化政策だけ"],exp:"アパルトヘイトは南アフリカ。混同注意。"},
+{id:44,cat:"オセアニア州",q:"白豪主義が廃止され、多文化主義をめざすようになったのはいつごろか。",choices:["1970年代","1900年代初め","1945年直後","2000年代"],exp:"アジアとの結びつきを強めるため。"},
+{id:45,cat:"オセアニア州",q:"ニュージーランドでマオリ語が公用語になったのは何年か。",choices:["1987年","1840年","1947年","2006年"],exp:"2006年は手話が公用語に加わった年。引っ掛け注意。"},
+{id:46,cat:"オセアニア州",q:"ニュージーランドの公用語の組み合わせとして正しいものはどれか。",choices:["英語・マオリ語・手話","英語・マオリ語だけ","英語・フランス語・手話","マオリ語・サモア語・手話"],exp:"手話も公用語。"},
+{id:47,cat:"オセアニア州",q:"ニュージーランド代表ラグビーチームが試合前に踊るマオリの踊りを何というか。",choices:["ハカ","フラ","タンゴ","サンバ"],exp:"フラはハワイ。"},
+{id:48,cat:"オセアニア州",q:"ツバルで海面上昇が深刻な問題になっている理由として最も適切なものはどれか。",choices:["さんご礁の上に砂が積み重なった低く平らな島々で、首都の島でも標高は平均1.5mしかないから","火山島で標高が高いから","人口が多すぎるから","川が氾濫するから"],exp:"満潮時に海水がわき出し地下水の塩分濃度が高まる。"},
+{id:49,cat:"オセアニア州",q:"地球温暖化の原因とされる、二酸化炭素などのガスを何というか。",choices:["温室効果ガス","排気ガスだけ","フロンガスだけ","火山ガス"],exp:"温室効果ガスの排出量増加が原因とされる。"},
+{id:50,cat:"オセアニア州",q:"太平洋の島々でリゾート開発が進んだ結果、課題となっていることはどれか。",choices:["利益が外国企業に流れることや、施設建設による環境破壊","観光客が全く来ないこと","農業が盛んになりすぎること","人口が急増すること"],exp:"観光業が主要産業の国は感染症の流行でも大きな影響を受けた。"},
+{id:51,cat:"オセアニア州",q:"オーストラリアの内陸部の乾燥地帯（へき地）を何というか。",choices:["アウトバック","パンパ","サバナ","ステップ"],exp:"フライング・ドクターやスクール・オブ・ジ・エアがある。"},
+{id:52,cat:"オセアニア州",q:"オーストラリアの貿易相手国は、1960年はイギリスが31.3%で1位だった。2021年に1位（31.4%）になった国はどこか。",choices:["中国","日本","アメリカ","イギリス"],exp:"資料読み取り。日本は1980〜2000年ごろ1位だった。"},
+/* ---- 地形図・デジタル地図・地域調査 53〜68 ---- */
+{id:53,cat:"地形図・地域調査",q:"地形図を作成している国の機関はどこか。",choices:["国土地理院","気象庁","国土交通省の出先機関だけ","各都道府県"],exp:"地形図は国土地理院が作成。"},
+{id:54,cat:"地形図・地域調査",q:"縮尺とは何か。",choices:["実際の距離を地図上に縮小した割合","地図の大きさそのもの","等高線の間隔","方位のずれ"],exp:"2万5千分の1、5万分の1などがある。"},
+{id:55,cat:"地形図・地域調査",q:"2万5千分の1の地形図上で8cmの長さは、実際の距離では何mか。",choices:["2000m","200m","800m","2500m"],exp:"8cm×25000＝200000cm＝2000m。"},
+{id:56,cat:"地形図・地域調査",q:"実際の距離3kmは、2万5千分の1の地形図上では何cmか。",choices:["12cm","3cm","7.5cm","30cm"],exp:"300000cm÷25000＝12cm。"},
+{id:57,cat:"地形図・地域調査",q:"等高線とは何か。",choices:["海面からの高さが同じ所を結んだ線","土地利用の境界を結んだ線","川の流れを示す線","市区町村の境界線"],exp:"間隔が広いと傾斜はゆるやか、せまいと急。"},
+{id:58,cat:"地形図・地域調査",q:"2万5千分の1の地形図で、主曲線は何mごとに引かれているか。",choices:["10m","50m","20m","100m"],exp:"計曲線は50mごと。5万分の1では主曲線20m・計曲線100m。引っ掛け注意。"},
+{id:59,cat:"地形図・地域調査",q:"等高線の間隔がせまい場所の傾斜はどうなっているか。",choices:["急である","ゆるやかである","平らである","判断できない"],exp:"間隔が広い＝ゆるやか、せまい＝急。"},
+{id:60,cat:"地形図・地域調査",q:"地図記号「文」（文の字）のような記号が表すものはどれか。",choices:["小・中学校","高等学校","図書館","博物館"],exp:"高等学校は別の記号。図書館・博物館も別の記号。"},
+{id:61,cat:"地形図・地域調査",q:"地図記号で、郵便局を表す記号はどれか。",choices:["〒","◎","○","△"],exp:"◎は市役所、○は町村役場、△は三角点。"},
+{id:62,cat:"地形図・地域調査",q:"さまざまな情報を地図上で表示したり処理したりできるシステムを何というか。",choices:["GIS（地理情報システム）","GPSだけ","SNS","AI"],exp:"地理院地図のようなデジタル地図のシステム。"},
+{id:63,cat:"地形図・地域調査",q:"デジタル地図の特色として、教科書にあげられていないものはどれか。",choices:["紙に印刷しなくても雨にぬれないこと","拡大・縮小がしやすいこと","切れ目がなくスクロールできること","検索ができること"],exp:"特色は①拡大・縮小②切れ目がなくスクロール③重ね合わせや加工④検索。"},
+{id:64,cat:"地形図・地域調査",q:"地域調査で、現地に行ってその場でしかわからないことを観察・記録する調査方法を何というか。",choices:["野外観察（フィールドワーク）","文献調査","統計調査","聞き取り調査"],exp:"関係者から話を聞くのは聞き取り調査（インタビュー）。"},
+{id:65,cat:"地形図・地域調査",q:"書籍・地図・インターネットのホームページなどの資料を集めて分析する調査方法を何というか。",choices:["文献調査","野外観察","統計調査","聞き取り調査"],exp:"出典を記録し、信頼できるか注意する。"},
+{id:66,cat:"地形図・地域調査",q:"調査テーマや問いから立てる、見通しをもって調査を進めるための考えを何というか。",choices:["仮説","結論","考察","要約"],exp:"あらかじめ仮説を立てておくことが大切。"},
+{id:67,cat:"地形図・地域調査",q:"地域調査の「五つの視点」に含まれないものはどれか。",choices:["宗教だけの視点","自然環境","人口や都市・村落","産業"],exp:"五つは①自然環境②人口や都市・村落③産業④交通・通信⑤その他（歴史的背景・持続可能な社会づくりなど）。"},
+{id:68,cat:"地形図・地域調査",q:"文献資料や統計資料を引用するときに必ずしなければならないことはどれか。",choices:["出典をきちんと示すこと","コピーアンドペーストすること","出典をかくすこと","数字を変えること"],exp:"断りなく引き写すコピペは絶対にしてはいけない。"}
+];
+
+var DESCRIPTIVE = [
+{id:"D1",keyword:"機械化",q:"南アメリカでスラムが形成された理由を、「機械化」という語句を用いて記述しなさい。",model:"農業が機械化してプランテーションの仕事がなくなると、多くの人が大都市に移住し、人口の増加に都市の整備が追いつかなかったため。",point:"機械化→仕事がなくなる→都市へ移住→整備が追いつかない、の流れ。"},
+{id:"D2",keyword:"二酸化炭素",q:"熱帯雨林の開発が進むことで起こる問題を、「二酸化炭素」という語句を用いて記述しなさい。",model:"熱帯雨林は二酸化炭素を大量に吸収しているため、開発で失われると二酸化炭素の排出量を抑制することが難しくなり、地球温暖化が進む。また先住民の生活がおびやかされる。",point:"吸収する森林が減る→温暖化。生態系や先住民への影響も書けるとよい。"},
+{id:"D3",keyword:"アジア",q:"オーストラリアで白豪主義が廃止された理由を、「アジア」という語句を用いて記述しなさい。",model:"経済発展のめざましいアジアとの結びつきを強めるため、1970年代に白豪主義を廃止して多文化主義をめざすようになったため。",point:"アジアとの経済的な結びつきが理由。労働力不足で東・南ヨーロッパ出身者を受け入れたことも背景。"},
+{id:"D4",keyword:"さんご礁",q:"ツバルで海面上昇が深刻な理由を、「さんご礁」という語句を用いて記述しなさい。",model:"ツバルはさんご礁の上に砂が積み重なった島々からなり、首都の島でも標高は平均1.5mしかない低く平らな土地のため、海面が上昇すると国土が水没するおそれがあるため。",point:"低い標高の数値を入れると具体的。"},
+{id:"D5",keyword:"季節",q:"オーストラリアやニュージーランドが北半球の国々に農産物を輸出できる利点を、「季節」という語句を用いて記述しなさい。",model:"南半球にあるため北半球と季節が反対であり、収穫時期のちがいを利用して、北半球で収穫できない時期に農産物を輸出できるため。",point:"季節が反対→収穫時期がずれる。"},
+{id:"D6",keyword:"熱帯雨林",q:"バイオ燃料の利用が進むことの課題を、「熱帯雨林」という語句を用いて記述しなさい。",model:"バイオ燃料の需要がのびると、原料の農産物の生産を増やすために新たな熱帯雨林の伐採につながったり、原料となる農産物の価格が上がったりするおそれがあるため。",point:"持続的な燃料だが、需要増が森林伐採を招く点が課題。"}
+];
+
+/* ---- ① 図解まとめ（全9枚） ---- */
+var SLIDES = [
+{cat:"南アメリカ州", title:"南アメリカの自然",
+ diagram:`<svg viewBox="0 0 360 325" role="img" aria-label="南アメリカ大陸の模式図。西にアンデス山脈、中央にアマゾン川が大西洋へ流れ、南にパンパ、最南端にパタゴニア、東にブラジル高原とギアナ高地">
+  <line x1="8" y1="78" x2="352" y2="78" style="stroke:var(--sub)" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <text class="small" x="318" y="70">赤道</text>
+  <text class="small" x="12" y="56">太平洋</text>
+  <text class="small" x="306" y="132">大西洋</text>
+  <path d="M142,58 C168,34 214,28 248,42 C276,54 290,78 284,104 C279,128 262,144 240,156 C228,163 222,176 216,198 C208,228 202,260 196,286 C191,303 186,315 181,319 C174,290 166,240 152,200 C138,162 128,118 132,88 C134,74 136,64 142,58 Z" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2"/>
+  <ellipse cx="205" cy="102" rx="55" ry="20" fill="#2e9e5b" opacity="0.28"/>
+  <text class="small" x="158" y="88">熱帯雨林</text>
+  <path d="M136,58 C128,95 140,138 154,178 C166,212 174,256 179,300" fill="none" stroke="#b97a12" stroke-width="5" stroke-linecap="round"/>
+  <line x1="94" y1="152" x2="134" y2="150" style="stroke:var(--sub)" stroke-width="1.5"/>
+  <text x="2" y="158">アンデス山脈</text>
+  <text class="small" x="10" y="176">（6000m超）</text>
+  <path d="M164,108 C198,100 240,100 276,94" fill="none" stroke="#1976d2" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="278,94 263,87 265,102" fill="#1976d2"/>
+  <text x="182" y="132">アマゾン川</text>
+  <line x1="260" y1="42" x2="246" y2="56" style="stroke:var(--sub)" stroke-width="1.5"/>
+  <text x="264" y="38">ギアナ高地</text>
+  <text x="176" y="166">ブラジル高原</text>
+  <line x1="226" y1="228" x2="210" y2="230" style="stroke:var(--sub)" stroke-width="1.5"/>
+  <text x="230" y="234">パンパ</text>
+  <line x1="208" y1="294" x2="189" y2="291" style="stroke:var(--sub)" stroke-width="1.5"/>
+  <text x="212" y="298">パタゴニア</text>
+  <text class="small" x="212" y="316">（最南端・寒帯）</text>
+ </svg>`,
+ points:["太平洋岸にアンデス山脈（6000m超）","アマゾン川は流域面積が世界最大で大西洋へ流れる","赤道付近は熱帯雨林、離れると草原、南端パタゴニアは寒帯"]},
+{cat:"南アメリカ州", title:"南アメリカの産業",
+ diagram:`<table class="dtable">
+  <tr><th>国</th><th>主な産物</th></tr>
+  <tr><td><b>ブラジル</b></td><td>コーヒー・大豆・鉄鉱石</td></tr>
+  <tr><td><b>チリ</b></td><td>銅（輸出の約半分）</td></tr>
+  <tr><td><b>アルゼンチン</b></td><td>パンパの小麦・とうもろこし・肉牛</td></tr>
+  <tr><td><b>ベネズエラ・エクアドル</b></td><td>石油</td></tr>
+ </table>`,
+ points:["輸出用の大規模な企業的農業","コーヒー生産量はブラジルが世界1位","ブラジルは新興工業国として発展"]},
+{cat:"南アメリカ州", title:"熱帯雨林の開発と環境",
+ diagram:`<div class="flow">
+  <div class="node">開発<small>農地・放牧地・鉱山・ダム・道路</small></div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node warn">熱帯雨林が減少</div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node warn"><ul>
+    <li>二酸化炭素の吸収が減る</li>
+    <li>生態系がおびやかされる</li>
+    <li>先住民の生活がおびやかされる</li>
+  </ul></div>
+ </div>`,
+ points:["熱帯雨林は二酸化炭素を吸収し、動植物の種類が最も多様","1970年以降、日本の国土の2倍以上の森林が消えた","ブラジルはカーボンニュートラルをめざす"]},
+{cat:"南アメリカ州", title:"南アメリカの民族と文化",
+ diagram:`<div class="timeline">
+  <div class="titem"><span class="when">もともと</span><p>先住民の暮らし</p></div>
+  <div class="titem"><span class="when">16世紀</span><p>スペイン・ポルトガルが植民地化、アフリカから奴隷</p></div>
+  <div class="titem"><span class="when">20世紀</span><p>日本人移民（コーヒーのプランテーション）</p></div>
+  <div class="titem"><span class="when">現在</span><p>さまざまな文化が融合</p></div>
+ </div>`,
+ points:["メスチソ＝先住民とヨーロッパ系の混血","公用語はスペイン語が多いがブラジルはポルトガル語","カーニバル（ブラジル）やタンゴ（アルゼンチン）は文化の融合"]},
+{cat:"オセアニア州", title:"オセアニアの自然と産業",
+ diagram:`<svg viewBox="0 0 360 310" role="img" aria-label="オーストラリアの模式図。内陸は乾燥帯のアウトバック、沿岸部に都市が集中し、北西部に鉄鉱石、東部に石炭">
+  <path d="M78,192 C64,168 60,132 72,108 C82,86 102,72 128,66 C146,62 160,68 170,80 C178,90 188,90 196,78 C206,62 220,44 234,32 C240,52 236,74 230,92 C244,104 268,112 284,128 C300,144 302,168 288,186 C274,202 252,206 232,198 C214,191 198,192 182,198 C150,208 104,206 78,192 Z" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="2"/>
+  <ellipse cx="175" cy="135" rx="72" ry="38" style="fill:var(--amber-soft);stroke:var(--amber)" stroke-dasharray="6 4" stroke-width="1.5"/>
+  <text x="131" y="131">内陸＝乾燥帯</text>
+  <text class="small" x="141" y="151">アウトバック</text>
+  <line x1="78" y1="48" x2="90" y2="84" style="stroke:var(--sub)" stroke-width="1.5"/>
+  <circle cx="92" cy="90" r="6" fill="#b97a12"/>
+  <text x="8" y="40">鉄鉱石（北西部）</text>
+  <circle cx="290" cy="142" r="6" fill="#555f6b"/>
+  <line x1="282" y1="120" x2="288" y2="134" style="stroke:var(--sub)" stroke-width="1.5"/>
+  <text x="240" y="114">石炭（東部）</text>
+  <circle cx="296" cy="162" r="5" style="fill:var(--accent)"/>
+  <circle cx="280" cy="192" r="5" style="fill:var(--accent)"/>
+  <circle cx="234" cy="200" r="5" style="fill:var(--accent)"/>
+  <circle cx="150" cy="204" r="5" style="fill:var(--accent)"/>
+  <text x="102" y="242">沿岸部に都市が集中</text>
+  <ellipse cx="272" cy="224" rx="11" ry="8" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="1.5"/>
+  <polygon points="312,218 328,212 322,248 308,252" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="1.5"/>
+  <polygon points="326,254 342,248 334,286 320,288" style="fill:var(--accent-soft);stroke:var(--accent)" stroke-width="1.5"/>
+  <text class="small" x="228" y="300">ニュージーランド</text>
+ </svg>`,
+ points:["オーストラリア大陸はなだらかで地震が少ない。ニュージーランドは山がけわしく地震が多い","季節が北半球と反対なことを利用して農産物を輸出","ニュージーランドは酪農と羊の放牧（羊は人口の約5倍）"]},
+{cat:"オセアニア州", title:"オセアニアの多文化社会",
+ diagram:`<div class="timeline">
+  <div class="titem"><span class="when">もともと</span><p>先住民（アボリジニ／マオリ）</p></div>
+  <div class="titem"><span class="when">植民地時代</span><p>イギリスの植民地</p></div>
+  <div class="titem"><span class="when">白豪主義</span><p>アジア系の人々の入国を制限</p></div>
+  <div class="titem"><span class="when">1970年代</span><p>白豪主義を廃止、多文化主義へ</p></div>
+ </div>`,
+ points:["アボリジニ＝オーストラリア、マオリ＝ニュージーランド","ニュージーランドの公用語は英語・マオリ語（1987年）・手話（2006年）","ウルル登山は2019年から全面禁止（アボリジニの聖地）"]},
+{cat:"オセアニア州", title:"太平洋の島々と海面上昇",
+ diagram:`<div class="flow">
+  <div class="node">温室効果ガスの排出</div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node warn">地球温暖化</div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node warn">海面上昇</div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node warn">ツバルが水没のおそれ<small>さんご礁の島、標高平均1.5m</small></div>
+ </div>`,
+ points:["島には火山島とさんご礁の島がある","リゾート開発の利益が外国企業に流れる課題も","さんご礁の生態系を守ることも必要"]},
+{cat:"地形図・地域調査", title:"地形図と縮尺",
+ diagram:`<table class="dtable">
+  <tr><th>縮尺</th><th>地図上1cm</th><th>主曲線</th><th>計曲線</th></tr>
+  <tr><td><b>2万5千分の1</b></td><td>250m</td><td>10mごと</td><td>50mごと</td></tr>
+  <tr><td><b>5万分の1</b></td><td>500m</td><td>20mごと</td><td>100mごと</td></tr>
+ </table>
+ <svg viewBox="0 0 360 140" role="img" aria-label="等高線の間隔と傾斜。間隔がせまいと急な傾斜、広いとゆるやか" style="margin-top:10px">
+  <g fill="none" style="stroke:var(--accent)" stroke-width="1.8">
+    <ellipse cx="85" cy="58" rx="16" ry="9"/><ellipse cx="85" cy="58" rx="30" ry="18"/>
+    <ellipse cx="85" cy="58" rx="44" ry="27"/><ellipse cx="85" cy="58" rx="58" ry="36"/>
+    <ellipse cx="272" cy="58" rx="26" ry="15"/><ellipse cx="272" cy="58" rx="54" ry="32"/>
+  </g>
+  <circle cx="85" cy="58" r="3" style="fill:var(--accent)"/>
+  <circle cx="272" cy="58" r="3" style="fill:var(--accent)"/>
+  <text class="small" x="16" y="124">等高線の間隔がせまい＝急な傾斜</text>
+  <text class="small" x="206" y="124">間隔が広い＝ゆるやか</text>
+ </svg>`,
+ points:["地形図は国土地理院が作成","等高線の間隔がせまい＝急な傾斜、広い＝ゆるやか","計算例: 地図上8cm×25000＝2000m"]},
+{cat:"地形図・地域調査", title:"地域調査の流れ",
+ diagram:`<div class="flow">
+  <div class="node">テーマと問いを決める</div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node">仮説を立てる</div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node">調査計画</div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node">調査<small>野外観察・聞き取り・文献・統計</small></div>
+  <span class="arr" aria-hidden="true">→</span>
+  <div class="node good">まとめと発表<small>出典を明記</small></div>
+ </div>`,
+ points:["五つの視点: 自然環境／人口や都市・村落／産業／交通・通信／その他","デジタル地図のシステムはGIS（地理情報システム）","コピーアンドペーストは絶対にしない"]}
+];
+
+/* ---- ② 赤シート（全35項目、【】内が答え） ---- */
+var REDSHEET = [
+{cat:"南アメリカ",text:"太平洋岸にのびる標高6000mをこえる山脈を【アンデス山脈】という。"},
+{cat:"南アメリカ",text:"流域面積が世界最大の川は【アマゾン川】で、【大西洋】に流れこむ。"},
+{cat:"南アメリカ",text:"アルゼンチンの大草原を【パンパ】という。"},
+{cat:"南アメリカ",text:"南アメリカ南端の寒帯気候の地域を【パタゴニア】という。"},
+{cat:"南アメリカ",text:"輸出用の農産物を大規模に作る農業を【企業的農業】という。"},
+{cat:"南アメリカ",text:"チリの輸出品目の約半分を占めるのは【銅】である。"},
+{cat:"南アメリカ",text:"16世紀に南アメリカを植民地にしたのは【スペイン】人と【ポルトガル】人である。"},
+{cat:"南アメリカ",text:"先住民とヨーロッパ系の混血の人々を【メスチソ】という。"},
+{cat:"南アメリカ",text:"ブラジルの公用語は【ポルトガル語】である。"},
+{cat:"南アメリカ",text:"アルゼンチンの伝統舞踊は【タンゴ】、ブラジルの祭りは【カーニバル】である。"},
+{cat:"南アメリカ",text:"生活環境の整備が不十分な居住地区を【スラム】という。"},
+{cat:"南アメリカ",text:"二酸化炭素の排出量を実質ゼロにする政策を【カーボンニュートラル】という。"},
+{cat:"南アメリカ",text:"さとうきびや大豆から作る自動車の燃料を【バイオ燃料】という。"},
+{cat:"南アメリカ",text:"多様な動植物の生活の場のつながりを【生態系】という。"},
+{cat:"オセアニア",text:"オーストラリアの先住民を【アボリジニ】、ニュージーランドの先住民を【マオリ】という。"},
+{cat:"オセアニア",text:"ウルルの登山は【2019】年から全面禁止された。"},
+{cat:"オセアニア",text:"オーストラリア最大の都市は【シドニー】、首都は【キャンベラ】である。"},
+{cat:"オセアニア",text:"地面を直接掘って採掘する方法を【露天掘り】という。"},
+{cat:"オセアニア",text:"オーストラリア内陸部の乾燥地帯を【アウトバック】という。"},
+{cat:"オセアニア",text:"アジア系移民を制限した政策を【白豪主義】といい、【1970】年代に廃止された。"},
+{cat:"オセアニア",text:"マオリ語が公用語になったのは【1987】年、手話は【2006】年である。"},
+{cat:"オセアニア",text:"ニュージーランド代表が試合前に踊るマオリの踊りを【ハカ】という。"},
+{cat:"オセアニア",text:"火山の噴火でできた島を【火山島】という。"},
+{cat:"オセアニア",text:"地球温暖化の原因とされるガスを【温室効果ガス】という。"},
+{cat:"オセアニア",text:"ツバルは【さんご礁】の上に砂が積み重なった島々である。"},
+{cat:"地形図・地域調査",text:"地形図を作成している国の機関は【国土地理院】である。"},
+{cat:"地形図・地域調査",text:"実際の距離を地図上に縮小した割合を【縮尺】という。"},
+{cat:"地形図・地域調査",text:"海面からの高さが同じ所を結んだ線を【等高線】という。"},
+{cat:"地形図・地域調査",text:"2万5千分の1の地形図では、主曲線は【10】mごと、計曲線は【50】mごとに引かれている。"},
+{cat:"地形図・地域調査",text:"地図記号「〒」は【郵便局】、「◎」は【市役所】を表す。"},
+{cat:"地形図・地域調査",text:"地図上で情報を表示・処理するシステムを【GIS（地理情報システム）】という。"},
+{cat:"地形図・地域調査",text:"現地で観察・記録する調査を【野外観察（フィールドワーク）】という。"},
+{cat:"地形図・地域調査",text:"関係者から話を聞く調査を【聞き取り調査（インタビュー）】という。"},
+{cat:"地形図・地域調査",text:"調査の前に立てる見通しの考えを【仮説】という。"},
+{cat:"地形図・地域調査",text:"資料を引用するときは【出典】をきちんと示す。"}
+];
+
+var STORE_KEY = "geo-final-quiz-wrong-ids";
+function loadWrong(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter(function(id){
+      return QUESTIONS.some(function(q){ return q.id === id; });
+    }) : [];
+  }catch(e){ return []; }
+}
+function saveWrong(ids){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(ids)); }catch(e){}
+}
+function addWrong(id){
+  var ids = loadWrong();
+  if(ids.indexOf(id) === -1){ ids.push(id); saveWrong(ids); }
+}
+function removeWrong(id){
+  saveWrong(loadWrong().filter(function(x){ return x !== id; }));
+}
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+                  .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function highlightExp(exp){
+  return esc(exp).replace(/(最大の引っ掛け|引っ掛け注意|混同注意|引っ掛け)/g, "<mark>$1</mark>");
+}
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["home","slides","redsheet","quiz","result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0,0);
+}
+
+var session = null; /* {mode, items:[{type:'mc'|'desc', data}], index, score, answered, wrongThisRun:[{data,your}]} */
+
+function refreshReviewBtn(){
+  var n = loadWrong().length;
+  $("reviewBtn").disabled = (n === 0);
+  $("reviewBadge").textContent = n + "問";
+  $("reviewBadge").classList.toggle("hidden", n === 0);
+  $("reviewNote").textContent = n === 0
+    ? "間違えた問題がここにたまります"
+    : "保存されている間違えた問題を復習（正解で消えます）";
+}
+
+function startMode(mode){
+  var items = [];
+  if(mode === "random20"){
+    items = shuffle(QUESTIONS).slice(0,20);
+  }else if(mode === "south"){
+    items = shuffle(QUESTIONS.filter(function(q){ return q.cat === "南アメリカ州"; }));
+  }else if(mode === "oceania"){
+    items = shuffle(QUESTIONS.filter(function(q){ return q.cat === "オセアニア州"; }));
+  }else if(mode === "map"){
+    items = shuffle(QUESTIONS.filter(function(q){ return q.cat === "地形図・地域調査"; }));
+  }else if(mode === "review"){
+    var ids = loadWrong();
+    items = shuffle(QUESTIONS.filter(function(q){ return ids.indexOf(q.id) !== -1; }));
+    if(items.length === 0){ refreshReviewBtn(); return; }
+  }else if(mode === "desc"){
+    session = {mode:mode, index:0, score:0, answered:0, wrongThisRun:[],
+      items: DESCRIPTIVE.map(function(d){ return {type:"desc", data:d}; })};
+    show("quiz"); renderCurrent(); return;
+  }
+  session = {mode:mode, index:0, score:0, answered:0, wrongThisRun:[],
+    items: items.map(function(q){ return {type:"mc", data:q}; })};
+  show("quiz"); renderCurrent();
+}
+
+function renderCurrent(){
+  var item = session.items[session.index];
+  var total = session.items.length;
+  $("qCount").textContent = "第" + (session.index + 1) + "問 / 全" + total + "問";
+  $("scoreLabel").textContent = item.type === "mc"
+    ? "得点 " + session.score + " / " + session.answered
+    : "記述問題";
+  $("progressBar").style.width = (session.index / total * 100) + "%";
+  if(item.type === "mc"){ renderMC(item.data); } else { renderDesc(item.data); }
+}
+
+function nextButtonHTML(){
+  var last = session.index === session.items.length - 1;
+  return '<div class="nextrow"><button class="primary" id="nextBtn">'
+       + (last ? "結果を見る" : "次の問題へ →") + "</button></div>";
+}
+function bindNext(){
+  $("nextBtn").addEventListener("click", function(){
+    session.index++;
+    if(session.index >= session.items.length){ renderResult(); }
+    else{ renderCurrent(); }
+  });
+  $("nextBtn").focus();
+}
+
+function renderMC(q){
+  var order = shuffle(q.choices.map(function(text, i){
+    return {text:text, correct: i === 0};
+  }));
+  var letters = ["ア","イ","ウ","エ","オ"];
+  var html = '<span class="cat">' + esc(q.cat) + "</span>"
+    + '<p class="qtext">' + esc(q.q) + "</p>"
+    + '<div class="choices">';
+  order.forEach(function(c, i){
+    html += '<button class="choice" data-i="' + i + '">'
+      + '<span class="letter">' + letters[i] + "</span>"
+      + "<span>" + esc(c.text) + "</span></button>";
+  });
+  html += '</div><div id="feedback"></div>';
+  $("card").innerHTML = html;
+
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".choice"));
+  btns.forEach(function(btn, i){
+    btn.addEventListener("click", function(){
+      var picked = order[i];
+      session.answered++;
+      btns.forEach(function(b, j){
+        b.disabled = true;
+        if(order[j].correct){ b.classList.add("correct"); }
+      });
+      var fb;
+      if(picked.correct){
+        session.score++;
+        if(session.mode === "review"){ removeWrong(q.id); }
+        fb = '<div class="feedback good"><div class="verdict">○ 正解！</div>'
+           + '<p class="exp">' + highlightExp(q.exp) + "</p></div>";
+      }else{
+        btn.classList.add("wrong");
+        addWrong(q.id);
+        session.wrongThisRun.push({data:q, your:picked.text});
+        fb = '<div class="feedback bad"><div class="verdict">× 不正解</div>'
+           + '<div class="ans">正解: ' + esc(q.choices[0]) + "</div>"
+           + '<p class="exp">' + highlightExp(q.exp) + "</p></div>";
+      }
+      $("scoreLabel").textContent = "得点 " + session.score + " / " + session.answered;
+      $("progressBar").style.width = ((session.index + 1) / session.items.length * 100) + "%";
+      $("feedback").innerHTML = fb + nextButtonHTML();
+      bindNext();
+    });
+  });
+}
+
+function renderDesc(d){
+  $("card").innerHTML =
+      '<span class="cat">記述問題</span>'
+    + '<p class="qtext">' + esc(d.q) + "</p>"
+    + '<span class="keyword">指定語句: 「' + esc(d.keyword) + "」</span>"
+    + '<textarea id="descInput" placeholder="ここに答えを書いてみよう" aria-label="記述の答え"></textarea>'
+    + '<div class="kwcheck ng" id="kwCheck">「' + esc(d.keyword) + "」はまだ含まれていません</div>"
+    + '<div class="nextrow" style="justify-content:flex-start">'
+    +   '<button class="ghost" id="showModelBtn">模範解答を見る</button></div>'
+    + '<div id="modelArea"></div>';
+
+  var input = $("descInput"), check = $("kwCheck");
+  input.addEventListener("input", function(){
+    if(input.value.indexOf(d.keyword) !== -1){
+      check.textContent = "✓ 「" + d.keyword + "」が含まれています";
+      check.className = "kwcheck ok";
+    }else{
+      check.textContent = "「" + d.keyword + "」はまだ含まれていません";
+      check.className = "kwcheck ng";
+    }
+  });
+
+  $("showModelBtn").addEventListener("click", function(){
+    this.disabled = true;
+    $("progressBar").style.width = ((session.index + 1) / session.items.length * 100) + "%";
+    $("modelArea").innerHTML =
+        '<div class="model"><h3>模範解答</h3><p>' + esc(d.model) + "</p>"
+      + '<p class="point"><b>ポイント:</b> ' + esc(d.point) + "</p></div>"
+      + nextButtonHTML();
+    bindNext();
+  });
+}
+
+function renderResult(){
+  show("result");
+  var isDesc = session.mode === "desc";
+  var retryBtn = $("retryWrongBtn");
+  if(isDesc){
+    $("resultBig").innerHTML = "記述 全" + session.items.length + "問<small> 終了</small>";
+    $("resultMsg").textContent = "模範解答と自分の答えを見比べて、指定語句の使い方と流れを確認しよう。";
+    var html = '<div class="wronglist"><h2>模範解答の一覧</h2>';
+    DESCRIPTIVE.forEach(function(d){
+      html += '<div class="witem"><p class="wq">' + esc(d.q) + "</p>"
+        + '<p class="right">' + esc(d.model) + "</p>"
+        + '<p class="wexp">ポイント: ' + esc(d.point) + "</p></div>";
+    });
+    html += "</div>";
+    $("resultBody").innerHTML = html;
+    retryBtn.classList.add("hidden");
+    return;
+  }
+
+  var total = session.items.length;
+  $("resultBig").innerHTML = session.score + "<small> / " + total + "問 正解</small>";
+  var rate = total ? session.score / total : 0;
+  $("resultMsg").textContent =
+    rate === 1 ? "全問正解！この調子で本番もいこう。" :
+    rate >= 0.8 ? "よくできています。間違えた問題を復習して仕上げよう。" :
+    rate >= 0.5 ? "半分以上クリア。間違えた問題の解説を読み直そう。" :
+                  "まずは解説を読みながら、間違えた問題だけもう一度解いてみよう。";
+
+  if(session.wrongThisRun.length === 0){
+    $("resultBody").innerHTML = '<div class="perfect">間違えた問題はありません 🎉</div>';
+    retryBtn.classList.add("hidden");
+  }else{
+    var html2 = '<div class="wronglist"><h2>間違えた問題（' + session.wrongThisRun.length + "問）</h2>";
+    session.wrongThisRun.forEach(function(w){
+      html2 += '<div class="witem"><span class="cat">' + esc(w.data.cat) + "</span>"
+        + '<p class="wq">' + esc(w.data.q) + "</p>"
+        + '<p class="yours">あなたの答え: ' + esc(w.your) + "</p>"
+        + '<p class="right">正解: ' + esc(w.data.choices[0]) + "</p>"
+        + '<p class="wexp">' + highlightExp(w.data.exp) + "</p></div>";
+    });
+    html2 += "</div>";
+    $("resultBody").innerHTML = html2;
+    retryBtn.classList.remove("hidden");
+  }
+}
+
+/* ---- ① 図解まとめ ---- */
+var slideIndex = 0;
+function renderSlide(){
+  var s = SLIDES[slideIndex];
+  $("slideCount").textContent = (slideIndex + 1) + " / " + SLIDES.length + "枚";
+  $("slideProgress").style.width = ((slideIndex + 1) / SLIDES.length * 100) + "%";
+  $("slideCat").textContent = s.cat;
+  $("slideTitle").textContent = s.title;
+  $("slideDiagram").innerHTML = s.diagram;
+  $("slidePoints").innerHTML = s.points.map(function(p){
+    return "<li>" + esc(p) + "</li>";
+  }).join("");
+  $("slidePrev").disabled = (slideIndex === 0);
+  $("slideNext").textContent = (slideIndex === SLIDES.length - 1)
+    ? "②赤シートへ →" : "次へ →";
+  $("slideDots").innerHTML = SLIDES.map(function(_, i){
+    return '<button type="button" data-slide="' + i + '" aria-label="'
+      + (i + 1) + '枚目へ"' + (i === slideIndex ? ' class="on" aria-current="true"' : "")
+      + "></button>";
+  }).join("");
+  Array.prototype.forEach.call($("slideDots").querySelectorAll("[data-slide]"), function(b){
+    b.addEventListener("click", function(){
+      slideIndex = Number(b.getAttribute("data-slide"));
+      renderSlide();
+    });
+  });
+}
+function openSlides(){ slideIndex = 0; show("slides"); renderSlide(); }
+$("openSlidesBtn").addEventListener("click", openSlides);
+$("slidePrev").addEventListener("click", function(){
+  if(slideIndex > 0){ slideIndex--; renderSlide(); }
+});
+$("slideNext").addEventListener("click", function(){
+  if(slideIndex < SLIDES.length - 1){ slideIndex++; renderSlide(); }
+  else{ openRedSheet(); }
+});
+
+/* ---- ② 赤シート ---- */
+var RS_FILTERS = ["全部","南アメリカ","オセアニア","地形図・地域調査"];
+var rsFilter = "全部";
+var rsShown = {}; /* "項目index-空欄index" -> true */
+function rsVisible(){
+  var out = [];
+  REDSHEET.forEach(function(item, idx){
+    if(rsFilter === "全部" || item.cat === rsFilter){ out.push({item:item, idx:idx}); }
+  });
+  return out;
+}
+function rsBlankCount(item){
+  return (item.text.match(/【/g) || []).length;
+}
+function updateRsCount(){
+  var vis = rsVisible(), total = 0, shown = 0;
+  vis.forEach(function(v){
+    var n = rsBlankCount(v.item);
+    total += n;
+    for(var b = 0; b < n; b++){ if(rsShown[v.idx + "-" + b]){ shown++; } }
+  });
+  $("rsCount").textContent = "全" + REDSHEET.length + "項目中 " + vis.length
+    + "項目を表示・答えは " + shown + " / " + total + " 個表示中";
+}
+function renderRsFilters(){
+  $("rsFilters").innerHTML = RS_FILTERS.map(function(f){
+    return '<button type="button" class="chip' + (f === rsFilter ? " on" : "")
+      + '" data-filter="' + esc(f) + '" aria-pressed="' + (f === rsFilter) + '">'
+      + esc(f) + "</button>";
+  }).join("");
+  Array.prototype.forEach.call($("rsFilters").querySelectorAll("[data-filter]"), function(b){
+    b.addEventListener("click", function(){
+      rsFilter = b.getAttribute("data-filter");
+      renderRsFilters(); renderRsList();
+    });
+  });
+}
+function renderRsList(){
+  var html = "";
+  rsVisible().forEach(function(v){
+    var parts = v.item.text.split(/【([^】]*)】/);
+    var sentence = "", blankIdx = 0;
+    parts.forEach(function(part, i){
+      if(i % 2 === 0){ sentence += esc(part); }
+      else{
+        var key = v.idx + "-" + blankIdx;
+        var shown = !!rsShown[key];
+        sentence += '<button type="button" class="blank' + (shown ? " shown" : "")
+          + '" data-key="' + key + '" aria-pressed="' + shown
+          + '" aria-label="' + (shown ? "答えを隠す" : "答えを表示") + '">'
+          + esc(part) + "</button>";
+        blankIdx++;
+      }
+    });
+    html += '<div class="rs-item"><div class="rs-meta">'
+      + '<span class="cat">' + esc(v.item.cat) + "</span>"
+      + '<span class="rs-num">#' + (v.idx + 1) + "</span></div>"
+      + '<p class="rs-sentence">' + sentence + "</p></div>";
+  });
+  $("rsList").innerHTML = html;
+  Array.prototype.forEach.call($("rsList").querySelectorAll(".blank"), function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-key");
+      if(rsShown[key]){ delete rsShown[key]; } else { rsShown[key] = true; }
+      var shown = !!rsShown[key];
+      b.classList.toggle("shown", shown);
+      b.setAttribute("aria-pressed", shown);
+      b.setAttribute("aria-label", shown ? "答えを隠す" : "答えを表示");
+      updateRsCount();
+    });
+  });
+  updateRsCount();
+}
+function openRedSheet(){
+  show("redsheet"); renderRsFilters(); renderRsList();
+}
+$("openRedBtn").addEventListener("click", openRedSheet);
+$("rsShowAll").addEventListener("click", function(){
+  rsVisible().forEach(function(v){
+    for(var b = 0; b < rsBlankCount(v.item); b++){ rsShown[v.idx + "-" + b] = true; }
+  });
+  renderRsList();
+});
+$("rsHideAll").addEventListener("click", function(){
+  rsVisible().forEach(function(v){
+    for(var b = 0; b < rsBlankCount(v.item); b++){ delete rsShown[v.idx + "-" + b]; }
+  });
+  renderRsList();
+});
+function goStep3(){
+  refreshReviewBtn(); show("home");
+  $("step3").scrollIntoView({behavior:"auto", block:"start"});
+}
+$("rsToQuiz").addEventListener("click", goStep3);
+Array.prototype.forEach.call(document.querySelectorAll("[data-home]"), function(b){
+  b.addEventListener("click", function(){ refreshReviewBtn(); show("home"); });
+});
+
+/* ホームのモードボタン */
+Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function(btn){
+  btn.addEventListener("click", function(){ startMode(btn.getAttribute("data-mode")); });
+});
+$("quitBtn").addEventListener("click", function(){
+  session = null; refreshReviewBtn(); show("home");
+});
+$("backHomeBtn").addEventListener("click", function(){
+  session = null; refreshReviewBtn(); show("home");
+});
+$("retryWrongBtn").addEventListener("click", function(){ startMode("review"); });
+
+/* このHTMLファイルのダウンロード（読み込み直後の状態を保存しておく） */
+var initialHTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+$("dlBtn").addEventListener("click", function(){
+  var blob = new Blob([initialHTML], {type:"text/html;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "地理_期末テスト対策クイズ.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+});
+
+refreshReviewBtn();
+</script>
+</body>
+</html>

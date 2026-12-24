@@ -1,0 +1,1853 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>理科 テスト対策（光・音・力）</title>
+<style>
+  :root{
+    --bg:#edf1f8; --panel:#ffffff; --ink:#16283e; --sub:#5b6f86;
+    --line:#d3dcea; --accent:#1d5fa8; --accent-ink:#ffffff;
+    --accent-soft:#dde9f7; --amber:#b97a12; --amber-soft:#fdf0d8;
+    --good:#177245; --good-soft:#e2f3e8; --bad:#b3261e; --bad-soft:#fbe7e5;
+    --mark:#ffe08a; --shadow:0 10px 30px rgba(20,50,90,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1522; --panel:#152238; --ink:#e6eef8; --sub:#9db4cc;
+      --line:#2a3f5c; --accent:#5ea3e8; --accent-ink:#07182e;
+      --accent-soft:#1b3355; --amber:#e5b45c; --amber-soft:#3a2f16;
+      --good:#5fd598; --good-soft:#153527; --bad:#ff9a92; --bad-soft:#3d1d1a;
+      --mark:#7a5c10; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:48px}
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 48px}
+  .hidden{display:none !important}
+
+  /* ---- home ---- */
+  .hero{
+    position:relative; overflow:hidden; border-radius:20px;
+    background:linear-gradient(135deg,#0b4f46,#1d5fa8 55%,#14957f);
+    color:#eafff8; padding:26px 22px 22px; box-shadow:var(--shadow);
+  }
+  .hero svg{position:absolute; right:-30px; top:-40px; opacity:.35; pointer-events:none}
+  .hero h1{margin:0 0 6px; font-size:1.55rem; line-height:1.35; position:relative}
+  .hero p{margin:0; font-size:.95rem; color:#c9efe4; position:relative}
+  .ranges{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; position:relative}
+  .ranges span{
+    background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
+    border-radius:999px; padding:4px 12px; font-size:.85rem; font-weight:700;
+  }
+  .modes{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
+  @media (max-width:560px){ .modes{grid-template-columns:1fr} }
+  .mode{
+    text-align:left; background:var(--panel); color:var(--ink);
+    border:1.5px solid var(--line); border-radius:16px; padding:16px 18px;
+    display:flex; align-items:center; gap:14px; width:100%;
+    transition:border-color .15s, transform .15s;
+  }
+  .mode:hover:not(:disabled){border-color:var(--accent); transform:translateY(-1px)}
+  .mode:disabled{opacity:.5; cursor:not-allowed}
+  .mode .ic{
+    flex:0 0 auto; width:44px; height:44px; border-radius:12px;
+    background:var(--accent-soft); display:grid; place-items:center; font-size:1.3rem;
+  }
+  .mode b{display:block; font-size:1.02rem; line-height:1.4}
+  .mode small{color:var(--sub); font-size:.85rem}
+  .mode.wide{grid-column:1/-1; background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+  .mode.wide small{color:inherit; opacity:.85}
+  .mode.wide .ic{background:rgba(255,255,255,.2)}
+  .badge{
+    margin-left:auto; flex:0 0 auto; background:var(--bad-soft); color:var(--bad);
+    font-weight:800; border-radius:999px; padding:2px 12px; font-size:.9rem;
+  }
+  .howto{
+    margin-top:18px; background:var(--panel); border:1.5px solid var(--line);
+    border-radius:16px; padding:16px 20px;
+  }
+  .howto h2{margin:0 0 8px; font-size:1rem}
+  .howto ul{margin:0; padding-left:1.3em; color:var(--sub); font-size:.92rem}
+  .dlrow{margin-top:18px; text-align:center}
+  .dl{
+    background:transparent; color:var(--accent); border:1.5px solid var(--accent);
+    border-radius:999px; padding:10px 26px; font-weight:700;
+  }
+  .dl:hover{background:var(--accent-soft)}
+  .dlnote{color:var(--sub); font-size:.85rem; margin-top:8px}
+
+  /* ---- 3ステップ ---- */
+  .step{margin-top:26px; scroll-margin-top:18px}
+  .step .modes{margin-top:0}
+  .step-head{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+  .step-num{
+    flex:0 0 auto; width:42px; height:42px; border-radius:50%;
+    display:grid; place-items:center; font-size:1.25rem; font-weight:900;
+    background:var(--accent); color:var(--accent-ink);
+  }
+  .step-num.red{background:#c62828; color:#fff}
+  .step-num.amber{background:var(--amber); color:#fff}
+  .step-head h2{margin:0; font-size:1.18rem; line-height:1.4}
+  .step-head p{margin:0; color:var(--sub); font-size:.9rem}
+  .bigmode{
+    text-align:left; background:var(--panel); color:var(--ink); width:100%;
+    border:1.5px solid var(--line); border-radius:16px; padding:18px;
+    display:flex; align-items:center; gap:14px;
+    transition:border-color .15s, transform .15s;
+  }
+  .bigmode:hover{border-color:var(--accent); transform:translateY(-1px)}
+  .bigmode .ic{
+    flex:0 0 auto; width:48px; height:48px; border-radius:12px;
+    background:var(--accent-soft); display:grid; place-items:center; font-size:1.45rem;
+  }
+  .bigmode.red:hover{border-color:#c62828}
+  .bigmode.red .ic{background:var(--bad-soft)}
+  .bigmode b{display:block; font-size:1.05rem; line-height:1.4}
+  .bigmode small{color:var(--sub); font-size:.88rem}
+  .bigmode .go{margin-left:auto; flex:0 0 auto; font-weight:900; color:var(--accent); font-size:1.2rem}
+  .bigmode.red .go{color:#c62828}
+
+  /* ---- 図解まとめ ---- */
+  .slide-title{margin:0 0 14px; font-size:1.35rem; line-height:1.45}
+  .diagram{
+    background:var(--bg); border:1.5px solid var(--line);
+    border-radius:14px; padding:16px 14px;
+  }
+  .diagram svg{width:100%; height:auto; display:block}
+  .diagram text{fill:var(--ink); font-size:13px; font-weight:700}
+  .diagram text.small{fill:var(--sub); font-size:11.5px; font-weight:600}
+  .points{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+  .points li{
+    position:relative; padding-left:1.7em; line-height:1.6; font-weight:600;
+  }
+  .points li::before{
+    content:"✓"; position:absolute; left:0; top:0;
+    width:1.35em; height:1.35em; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent);
+    display:grid; place-items:center; font-size:.85em; font-weight:900;
+  }
+  .slide-nav{
+    margin-top:18px; display:flex; align-items:center; gap:12px;
+  }
+  .slide-nav .ghost,.slide-nav .primary{padding:11px 22px}
+  .slide-nav .primary{margin-left:auto}
+  .slide-nav button:disabled{opacity:.4; cursor:not-allowed}
+  .dots{display:flex; gap:6px; flex-wrap:wrap; justify-content:center}
+  .dots button{
+    width:12px; height:12px; min-height:12px; padding:0; border-radius:50%;
+    border:none; background:var(--line);
+  }
+  .dots button.on{background:var(--accent)}
+  @media (max-width:560px){
+    .dots{display:none}
+    .slide-nav .ghost,.slide-nav .primary{padding:11px 16px; font-size:.95rem}
+  }
+  .dtable{width:100%; border-collapse:collapse; font-size:.95rem}
+  .dtable th,.dtable td{
+    border:1.5px solid var(--line); padding:9px 10px; text-align:left; line-height:1.5;
+    background:var(--panel);
+  }
+  .dtable th{background:var(--accent-soft); color:var(--accent); white-space:nowrap}
+  .dtable td b{color:var(--accent)}
+  .flow{display:flex; flex-wrap:wrap; align-items:stretch; gap:8px}
+  .flow .node{
+    flex:1 1 120px; background:var(--panel); border:1.5px solid var(--line);
+    border-radius:12px; padding:12px 14px; font-weight:700; line-height:1.55;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .flow .node small{color:var(--sub); font-weight:600}
+  .flow .node.warn{background:var(--bad-soft); border-color:var(--bad)}
+  .flow .node.good{background:var(--good-soft); border-color:var(--good)}
+  .flow .node ul{margin:4px 0 0; padding-left:1.2em; font-weight:600; font-size:.93rem}
+  .flow .arr{
+    align-self:center; flex:0 0 auto; font-size:1.25rem; font-weight:900; color:var(--accent);
+  }
+  @media (max-width:560px){
+    .flow{flex-direction:column}
+    .flow .node{flex:none}
+    .flow .arr{transform:rotate(90deg); line-height:1}
+  }
+  .timeline{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(128px,1fr)); gap:10px;
+  }
+  .titem{
+    background:var(--panel); border:1.5px solid var(--line); border-radius:12px;
+    padding:12px 14px; line-height:1.55; position:relative;
+  }
+  .titem .when{
+    display:block; font-weight:900; color:var(--accent); font-size:.88rem; margin-bottom:4px;
+  }
+  .titem p{margin:0; font-weight:600; font-size:.94rem}
+
+  /* ---- 赤シート ---- */
+  .rs-intro{margin:0 0 14px; color:var(--sub)}
+  .rs-controls{
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:6px;
+  }
+  #rsFilters{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    min-height:42px; border-radius:999px; padding:7px 16px; font-weight:800;
+    background:var(--panel); color:var(--sub); border:1.5px solid var(--line);
+  }
+  .chip.on{background:#c62828; border-color:#c62828; color:#fff}
+  .rs-tools{margin-left:auto; display:flex; gap:8px}
+  .tool{
+    min-height:42px; border-radius:999px; padding:7px 16px; font-weight:800;
+    background:var(--panel); color:#c62828; border:1.5px solid #c62828;
+  }
+  .tool:hover{background:var(--bad-soft)}
+  .rs-count{color:var(--sub); font-size:.9rem; margin:8px 0 14px}
+  .rs-list{display:grid; gap:10px}
+  .rs-item{
+    background:var(--panel); border:1.5px solid var(--line);
+    border-radius:14px; padding:14px 18px 16px;
+  }
+  .rs-meta{display:flex; align-items:center; gap:8px; margin-bottom:6px}
+  .rs-meta .cat{margin-bottom:0}
+  .rs-num{color:var(--sub); font-weight:800; font-size:.85rem}
+  .rs-sentence{margin:0; font-size:1.06rem; line-height:2.05}
+  .blank{
+    display:inline-block; vertical-align:middle; margin:0 3px;
+    min-height:34px; padding:2px 12px; border-radius:7px;
+    border:1.5px solid #c62828; background:#e0352b; color:transparent;
+    font-weight:800; line-height:1.5; user-select:none; -webkit-user-select:none;
+  }
+  .blank.shown{
+    background:var(--bad-soft); color:#c62828; border-style:dashed;
+  }
+  @media (prefers-color-scheme: dark){
+    .blank.shown{color:#ff9a92}
+    .tool{color:#ff9a92; border-color:#ff9a92}
+    .bigmode.red .go{color:#ff9a92}
+  }
+  .rs-next{margin-top:22px; text-align:center}
+
+  /* ---- quiz ---- */
+  .topbar{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+  .quit{
+    background:var(--panel); color:var(--sub); border:1.5px solid var(--line);
+    border-radius:999px; padding:6px 16px; font-size:.9rem; min-height:40px;
+  }
+  .qcount{font-weight:800}
+  .score{margin-left:auto; font-weight:800; color:var(--accent)}
+  .progress{height:10px; background:var(--line); border-radius:999px; overflow:hidden; margin-bottom:18px}
+  .progress i{display:block; height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .3s}
+  .card{
+    background:var(--panel); border:1.5px solid var(--line); border-radius:20px;
+    padding:24px 22px; box-shadow:var(--shadow);
+  }
+  .cat{
+    display:inline-block; background:var(--accent-soft); color:var(--accent);
+    font-weight:800; font-size:.82rem; border-radius:999px; padding:2px 12px; margin-bottom:12px;
+  }
+  .qtext{font-size:1.18rem; font-weight:700; line-height:1.7; margin:0 0 20px}
+  .choices{display:grid; gap:10px}
+  .choice{
+    text-align:left; background:var(--bg); color:var(--ink);
+    border:1.5px solid var(--line); border-radius:14px; padding:13px 16px;
+    display:flex; gap:12px; align-items:flex-start; line-height:1.55; width:100%;
+  }
+  .choice .letter{
+    flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+    border:1.5px solid var(--line); background:var(--panel);
+    display:grid; place-items:center; font-weight:800; font-size:.85rem; margin-top:1px;
+  }
+  .choice:hover:not(:disabled){border-color:var(--accent)}
+  .choice:disabled{cursor:default; opacity:.75}
+  .choice.correct{background:var(--good-soft); border-color:var(--good); opacity:1}
+  .choice.correct .letter{background:var(--good); color:#fff; border-color:var(--good)}
+  .choice.wrong{background:var(--bad-soft); border-color:var(--bad); opacity:1}
+  .choice.wrong .letter{background:var(--bad); color:#fff; border-color:var(--bad)}
+  .feedback{margin-top:18px; border-radius:14px; padding:16px 18px}
+  .feedback.good{background:var(--good-soft)}
+  .feedback.bad{background:var(--bad-soft)}
+  .feedback .verdict{font-size:1.25rem; font-weight:900; margin-bottom:4px}
+  .feedback.good .verdict{color:var(--good)}
+  .feedback.bad .verdict{color:var(--bad)}
+  .feedback .ans{font-weight:700; margin-bottom:6px}
+  .feedback .exp{margin:0}
+  mark{background:var(--mark); color:inherit; border-radius:3px; padding:0 2px; font-weight:800}
+  .nextrow{margin-top:18px; display:flex; justify-content:flex-end}
+  .primary{
+    background:var(--accent); color:var(--accent-ink); border:none;
+    border-radius:999px; padding:12px 34px; font-weight:800; font-size:1.02rem;
+  }
+  .primary:hover{filter:brightness(1.07)}
+  .ghost{
+    background:var(--panel); color:var(--accent); border:1.5px solid var(--accent);
+    border-radius:999px; padding:12px 28px; font-weight:800;
+  }
+
+  /* ---- descriptive ---- */
+  .keyword{
+    display:inline-block; background:var(--amber-soft); color:var(--amber);
+    font-weight:800; border-radius:999px; padding:2px 14px; font-size:.9rem; margin-bottom:14px;
+  }
+  textarea{
+    width:100%; min-height:130px; resize:vertical; font:inherit; line-height:1.7;
+    background:var(--bg); color:var(--ink); border:1.5px solid var(--line);
+    border-radius:14px; padding:14px 16px;
+  }
+  textarea:focus{outline:2px solid var(--accent); outline-offset:1px}
+  .kwcheck{margin-top:10px; font-weight:700; font-size:.95rem}
+  .kwcheck.ok{color:var(--good)}
+  .kwcheck.ng{color:var(--bad)}
+  .model{margin-top:18px; background:var(--accent-soft); border-radius:14px; padding:16px 18px}
+  .model h3{margin:0 0 6px; font-size:.95rem; color:var(--accent)}
+  .model p{margin:0 0 10px}
+  .model .point{margin:0; font-size:.95rem}
+  .model .point b{color:var(--amber)}
+
+  /* ---- result ---- */
+  .result-head{text-align:center; padding:8px 0 4px}
+  .result-head .big{font-size:2.6rem; font-weight:900; line-height:1.2}
+  .result-head .big small{font-size:1.1rem; color:var(--sub); font-weight:700}
+  .result-head p{margin:4px 0 0; color:var(--sub)}
+  .wronglist{margin-top:20px; display:grid; gap:12px}
+  .wronglist h2{margin:0; font-size:1.05rem}
+  .witem{background:var(--panel); border:1.5px solid var(--line); border-radius:16px; padding:16px 18px}
+  .witem .wq{font-weight:700; margin:0 0 8px}
+  .witem p{margin:2px 0; font-size:.95rem}
+  .witem .yours{color:var(--bad)}
+  .witem .right{color:var(--good); font-weight:700}
+  .witem .wexp{color:var(--sub)}
+  .perfect{
+    margin-top:20px; background:var(--good-soft); color:var(--good);
+    border-radius:16px; padding:18px; text-align:center; font-weight:800;
+  }
+  .result-btns{margin-top:24px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+  @media (prefers-reduced-motion: reduce){
+    .progress i,.mode,.bigmode{transition:none}
+  }
+
+.diagram text{font-size:25px}
+  .diagram text.small{font-size:21px}
+  .wavegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wavecell{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.wavecell b{display:block;margin-bottom:4px}
+.wavecell small{color:var(--sub);font-weight:600}
+.speedbar{display:flex;align-items:center;gap:10px;margin:6px 0}
+.speedbar.nm{flex:0 0 3.2em;font-weight:800}
+.speedbar.bar{height:16px;border-radius:5px;background:var(--accent);min-width:8px}
+.speedbar.val{font-weight:700;color:var(--sub);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ホーム -->
+  <section id="home">
+    <div class="hero">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none" stroke="#ffffff" stroke-width="1.5" aria-hidden="true">
+        <circle cx="130" cy="130" r="34"/><circle cx="130" cy="130" r="62"/>
+        <circle cx="130" cy="130" r="92"/><circle cx="130" cy="130" r="122"/>
+        <path d="M8 130h244M130 8v244"/>
+      </svg>
+      <h1>理科 テスト対策（光・音・力）</h1>
+      <p>図解まとめで全体像をつかむ → 赤シートで語句を覚える → クイズで確認。3ステップで仕上げよう。</p>
+      <div class="ranges">
+        <span>光による現象</span><span>音による現象</span><span>力による現象</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <span><h2>図解まとめで全体像をつかむ</h2>
+        <p>9枚のスライドで、範囲の流れとつながりを眺めよう</p></span>
+      </div>
+      <button class="bigmode" id="openSlidesBtn">
+        <span class="ic" aria-hidden="true">🖼️</span>
+        <span><b>図解まとめを見る</b><small>図・表・流れ図＋要点3つ（全9枚）</small></span>
+        <span class="go" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num red" aria-hidden="true">2</span>
+        <span><h2>赤シートで語句を覚える</h2>
+        <p>赤い四角をタップすると答えが出る。思い出してから開こう</p></span>
+      </div>
+      <button class="bigmode red" id="openRedBtn">
+        <span class="ic" aria-hidden="true">🟥</span>
+        <span><b>赤シートで覚える</b><small>重要語句の穴埋め全36項目・カテゴリで絞り込み可</small></span>
+        <span class="go" aria-hidden="true">→</span>
+      </button>
+    </div>
+
+    <div class="step" id="step3">
+      <div class="step-head">
+        <span class="step-num amber" aria-hidden="true">3</span>
+        <span><h2>クイズで確認する</h2>
+        <p>4択55問と記述6問で、覚えたかどうかをチェック</p></span>
+      </div>
+    <div class="modes">
+      <button class="mode wide" data-mode="random20">
+        <span class="ic" aria-hidden="true">🎲</span>
+        <span><b>全部ランダム20問</b><small>4択55問からランダムに20問出題</small></span>
+      </button>
+      <button class="mode" data-mode="light">
+        <span class="ic" aria-hidden="true">🔦</span>
+        <span><b>光だけ</b><small>光による現象・全14問</small></span>
+      </button>
+      <button class="mode" data-mode="sound">
+        <span class="ic" aria-hidden="true">🔊</span>
+        <span><b>音だけ</b><small>音による現象・全20問</small></span>
+      </button>
+      <button class="mode" data-mode="force">
+        <span class="ic" aria-hidden="true">🧲</span>
+        <span><b>力だけ</b><small>力による現象・全21問</small></span>
+      </button>
+      <button class="mode" data-mode="desc">
+        <span class="ic" aria-hidden="true">✏️</span>
+        <span><b>記述問題だけ</b><small>指定語句を使う全6問</small></span>
+      </button>
+      <button class="mode" data-mode="review" id="reviewBtn">
+        <span class="ic" aria-hidden="true">🔁</span>
+        <span><b>間違えた問題だけ</b><small id="reviewNote">間違えた問題がここにたまります</small></span>
+        <span class="badge hidden" id="reviewBadge"></span>
+      </button>
+    </div>
+    </div>
+
+    <div class="howto">
+      <h2>進め方</h2>
+      <ul>
+        <li>まず①図解まとめを眺めて全体像をつかみ、②赤シートで語句を覚えてから、③クイズで確認するのがおすすめです。</li>
+        <li>4択は答えた直後に○×と解説が出ます。引っ掛けポイントは黄色く強調されます。</li>
+        <li>間違えた問題はこの端末に保存され、「間違えた問題だけ」で復習できます。復習で正解すると消えます。</li>
+        <li>記述問題は指定語句が入っているか自動でチェックします。採点はしないので、模範解答と見比べて自分で確認しましょう。</li>
+      </ul>
+    </div>
+
+    <div class="dlrow">
+      <button class="dl" id="dlBtn">このHTMLファイルをダウンロード</button>
+      <p class="dlnote">ダウンロードしたファイルをブラウザで開けば、インターネットなしでもそのまま使えます。</p>
+    </div>
+  </section>
+
+  <!-- ① 図解まとめ -->
+  <section id="slides" class="hidden">
+    <div class="topbar">
+      <button class="quit" data-home>← トップへ</button>
+      <span class="qcount" id="slideCount"></span>
+      <span class="score">① 図解まとめ</span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="slideProgress"></i></div>
+    <div class="card">
+      <span class="cat" id="slideCat"></span>
+      <h2 class="slide-title" id="slideTitle"></h2>
+      <div class="diagram" id="slideDiagram"></div>
+      <ul class="points" id="slidePoints"></ul>
+      <div class="slide-nav">
+        <button class="ghost" id="slidePrev">← 前へ</button>
+        <div class="dots" id="slideDots"></div>
+        <button class="primary" id="slideNext">次へ →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 赤シート -->
+  <section id="redsheet" class="hidden">
+    <div class="topbar">
+      <button class="quit" data-home>← トップへ</button>
+      <span class="qcount">赤シート</span>
+      <span class="score">② 語句を覚える</span>
+    </div>
+    <p class="rs-intro">赤い四角をタップ（クリック）すると答えが表示されます。もう一度タップすると隠れます。まず自分で思い出してから開きましょう。</p>
+    <div class="rs-controls">
+      <div id="rsFilters" role="group" aria-label="カテゴリで絞り込み"></div>
+      <div class="rs-tools">
+        <button class="tool" id="rsShowAll">全部表示</button>
+        <button class="tool" id="rsHideAll">全部隠す</button>
+      </div>
+    </div>
+    <p class="rs-count" id="rsCount"></p>
+    <div class="rs-list" id="rsList"></div>
+    <div class="rs-next">
+      <button class="primary" id="rsToQuiz">覚えたら ③クイズで確認する →</button>
+    </div>
+  </section>
+
+  <!-- クイズ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="quit" id="quitBtn">← やめる</button>
+      <span class="qcount" id="qCount"></span>
+      <span class="score" id="scoreLabel"></span>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <div class="card" id="card"></div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="result-head">
+        <div class="big" id="resultBig"></div>
+        <p id="resultMsg"></p>
+      </div>
+      <div id="resultBody"></div>
+      <div class="result-btns">
+        <button class="primary hidden" id="retryWrongBtn">間違えた問題だけもう一度</button>
+        <button class="ghost" id="backHomeBtn">トップに戻る</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+/* 問題バンク: choices[0] が正解。表示時にシャッフルする。カテゴリ追加時は QUESTIONS / REDSHEET / SLIDES に足す。 */
+var QUESTIONS = [
+ {
+  "id": 1,
+  "cat": "光",
+  "q": "太陽や照明器具のように、みずから光を発するものを何というか。",
+  "choices": [
+   "光源",
+   "像",
+   "光軸",
+   "焦点"
+  ],
+  "exp": "光は光源から直進する。"
+ },
+ {
+  "id": 2,
+  "cat": "光",
+  "q": "光の反射の法則として正しいものはどれか。",
+  "choices": [
+   "入射角と反射角はいつも等しい",
+   "入射角のほうが反射角より大きい",
+   "反射角は入射角の2倍になる",
+   "光は鏡に当たると必ず屈折する"
+  ],
+  "exp": "入射角＝反射角。"
+ },
+ {
+  "id": 3,
+  "cat": "光",
+  "q": "入射角が30°のとき、反射角は何度か。",
+  "choices": [
+   "30°",
+   "60°",
+   "15°",
+   "90°"
+  ],
+  "exp": "反射の法則で等しい。"
+ },
+ {
+  "id": 4,
+  "cat": "光",
+  "q": "物体の表面のでこぼこのために、光がいろいろな方向に反射することを何というか。",
+  "choices": [
+   "乱反射",
+   "全反射",
+   "屈折",
+   "直進"
+  ],
+  "exp": "全反射は水やガラスから空気へ進むときの現象。"
+ },
+ {
+  "id": 5,
+  "cat": "光",
+  "q": "水の入ったコップに入れたストローが折れ曲がって見えるのは、光の何という現象のためか。",
+  "choices": [
+   "屈折",
+   "反射",
+   "乱反射",
+   "直進"
+  ],
+  "exp": "異なる物質の境界で光の道すじが折れ曲がる。"
+ },
+ {
+  "id": 6,
+  "cat": "光",
+  "q": "全反射が起こるのは、光がどのように進むときか。",
+  "choices": [
+   "水やガラスから空気へ進むとき",
+   "空気から水へ進むとき",
+   "鏡に当たるとき",
+   "凸レンズを通るとき"
+  ],
+  "exp": "屈折して空気へ出ていく光がなくなり、すべて反射する。"
+ },
+ {
+  "id": 7,
+  "cat": "光",
+  "q": "白色光がプリズムなどを通ると色の帯が見られる理由はどれか。",
+  "choices": [
+   "白色光にはいろいろな色の光が混ざっていて、色ごとに屈折する角度がちがうから",
+   "プリズムが光に色をつけるから",
+   "光が反射して色がつくから",
+   "白色光が消えるから"
+  ],
+  "exp": "色ごとに屈折の角度が異なる。"
+ },
+ {
+  "id": 8,
+  "cat": "光",
+  "q": "光軸に平行な光が凸レンズで屈折して集まる点を何というか。",
+  "choices": [
+   "焦点",
+   "作用点",
+   "光源",
+   "像"
+  ],
+  "exp": "レンズの中心から焦点までの距離が焦点距離。"
+ },
+ {
+  "id": 9,
+  "cat": "光",
+  "q": "凸レンズで実像ができるのは、物体がどこにあるときか。",
+  "choices": [
+   "焦点の外側",
+   "焦点の内側",
+   "焦点の上",
+   "レンズの中心"
+  ],
+  "exp": "焦点の内側では虚像が見える。"
+ },
+ {
+  "id": 10,
+  "cat": "光",
+  "q": "実像の向きとして正しいものはどれか。",
+  "choices": [
+   "上下・左右が逆向き",
+   "上下だけ逆向き",
+   "左右だけ逆向き",
+   "同じ向き"
+  ],
+  "exp": "実像は上下・左右とも逆。"
+ },
+ {
+  "id": 11,
+  "cat": "光",
+  "q": "虚像について正しいものはどれか。",
+  "choices": [
+   "物体が焦点の内側にあるときに、同じ向きの大きな像として見える",
+   "スクリーンに映る",
+   "上下・左右が逆向き",
+   "光が実際に集まってできる"
+  ],
+  "exp": "光が集まらず、レンズを通して見える像。"
+ },
+ {
+  "id": 12,
+  "cat": "光",
+  "q": "物体を凸レンズから遠ざけていくと、スクリーンに映る実像はどうなるか（はっきり映る位置にスクリーンを合わせる）。",
+  "choices": [
+   "小さくなり、レンズに近づく",
+   "大きくなり、レンズから遠ざかる",
+   "大きさは変わらない",
+   "虚像になる"
+  ],
+  "exp": "物体が遠いほど像は小さくレンズに近い。"
+ },
+ {
+  "id": 13,
+  "cat": "光",
+  "q": "凸レンズの上半分を布でかくすと、スクリーンに映る像はどうなるか。",
+  "choices": [
+   "像の全体は見えるが暗くなる",
+   "上半分が消える",
+   "下半分が消える",
+   "像が映らなくなる"
+  ],
+  "exp": "レンズのどの部分を通った光も像をつくる。引っ掛け注意。"
+ },
+ {
+  "id": 14,
+  "cat": "光",
+  "q": "物体を焦点距離の2倍の位置に置くと、実像はどうなるか。",
+  "choices": [
+   "物体と同じ大きさで逆向きの像ができる",
+   "2倍の大きさの像ができる",
+   "半分の大きさの像ができる",
+   "虚像が見える"
+  ],
+  "exp": "力だめしの実験と同じ。焦点距離24cm÷2＝12cmの考え方。"
+ },
+ {
+  "id": 15,
+  "cat": "音",
+  "q": "音を発生しているものを何というか。",
+  "choices": [
+   "音源（発音体）",
+   "光源",
+   "振幅",
+   "波"
+  ],
+  "exp": "声を出すとき声帯が振動する。"
+ },
+ {
+  "id": 16,
+  "cat": "音",
+  "q": "音が出ているとき、物体はどうなっているか。",
+  "choices": [
+   "振動している",
+   "熱くなっている",
+   "光っている",
+   "止まっている"
+  ],
+  "exp": "スピーカーの上の発泡ポリスチレン球がはずむことからわかる。"
+ },
+ {
+  "id": 17,
+  "cat": "音",
+  "q": "容器内の空気をぬいていくとブザーの音が聞こえなくなることからわかることはどれか。",
+  "choices": [
+   "音を伝えているのは空気である",
+   "音は真空でも伝わる",
+   "ブザーが止まった",
+   "音の速さが遅くなった"
+  ],
+  "exp": "空気がないと音は伝わらない。"
+ },
+ {
+  "id": 18,
+  "cat": "音",
+  "q": "振動が次々と伝わる現象を何というか。",
+  "choices": [
+   "波",
+   "振幅",
+   "振動数",
+   "反射"
+  ],
+  "exp": "音は波としてあらゆる方向に伝わる。"
+ },
+ {
+  "id": 19,
+  "cat": "音",
+  "q": "音が空気を伝わるとき、正しいものはどれか。",
+  "choices": [
+   "空気の振動が次々と伝わるが、空気そのものは移動しない",
+   "空気そのものが音源から耳まで移動する",
+   "空気が風になって吹く",
+   "空気は振動しない"
+  ],
+  "exp": "水面の波紋と同じ。浮かべた球は上下に振動するだけで移動しない。"
+ },
+ {
+  "id": 20,
+  "cat": "音",
+  "q": "音が伝わる物質として正しいものはどれか。",
+  "choices": [
+   "気体・液体・固体のすべて",
+   "気体だけ",
+   "液体だけ",
+   "固体だけ"
+  ],
+  "exp": "イルカは水中で音を伝える。糸電話は固体を伝わる。"
+ },
+ {
+  "id": 21,
+  "cat": "音",
+  "q": "空気中を伝わる音の速さは約何m/sか。",
+  "choices": [
+   "340m/s",
+   "1500m/s",
+   "30万km/s",
+   "100m/s"
+  ],
+  "exp": "1500m/sは水の中。30万km/sは光。"
+ },
+ {
+  "id": 22,
+  "cat": "音",
+  "q": "雷の稲妻が見えてから音が聞こえるまで5秒かかった。雷までの距離は約何mか（音の速さ340m/s）。",
+  "choices": [
+   "約1700m",
+   "約340m",
+   "約68m",
+   "約3400m"
+  ],
+  "exp": "340×5＝1700。"
+ },
+ {
+  "id": 23,
+  "cat": "音",
+  "q": "打ち上げ花火の音が、光が見えてから3秒後に聞こえた。花火までの距離は約何mか。",
+  "choices": [
+   "約1020m",
+   "約340m",
+   "約113m",
+   "約2040m"
+  ],
+  "exp": "340×3＝1020。"
+ },
+ {
+  "id": 24,
+  "cat": "音",
+  "q": "物質による音の速さの表（空気340、水1500、ガラス5440、鉄5950 m/s）から読み取れることはどれか。",
+  "choices": [
+   "気体より液体・固体のほうが音は速く伝わる",
+   "気体が最も速い",
+   "物質が変わっても速さは同じ",
+   "水より空気のほうが速い"
+  ],
+  "exp": "表の数値を比べる。"
+ },
+ {
+  "id": 25,
+  "cat": "音",
+  "q": "振幅とは何か。",
+  "choices": [
+   "振動の振れ幅の最大値",
+   "1秒間に振動する回数",
+   "振動1回にかかる時間",
+   "音の速さ"
+  ],
+  "exp": "振動数と混同注意。"
+ },
+ {
+  "id": 26,
+  "cat": "音",
+  "q": "振動数の単位はどれか。",
+  "choices": [
+   "ヘルツ（Hz）",
+   "ニュートン（N）",
+   "メートル毎秒（m/s）",
+   "グラム（g）"
+  ],
+  "exp": "1秒間に1回振動すると1Hz。"
+ },
+ {
+  "id": 27,
+  "cat": "音",
+  "q": "音が大きくなるのは、波形がどうなったときか。",
+  "choices": [
+   "振幅が大きくなったとき",
+   "振動数が多くなったとき",
+   "振幅が小さくなったとき",
+   "波形が消えたとき"
+  ],
+  "exp": "大きさは振幅、高さは振動数。"
+ },
+ {
+  "id": 28,
+  "cat": "音",
+  "q": "音が高くなるのは、波形がどうなったときか。",
+  "choices": [
+   "振動数が多くなったとき",
+   "振幅が大きくなったとき",
+   "振幅が小さくなったとき",
+   "振動数が少なくなったとき"
+  ],
+  "exp": "振動1回の時間が短いほど振動数は多い。"
+ },
+ {
+  "id": 29,
+  "cat": "音",
+  "q": "弦をはじいて大きな音を出すにはどうすればよいか。",
+  "choices": [
+   "弦を強くはじく",
+   "弦を短くする",
+   "弦を細くする",
+   "弦を強くはる"
+  ],
+  "exp": "短く・細く・強くはるは音を高くする方法。"
+ },
+ {
+  "id": 30,
+  "cat": "音",
+  "q": "弦の音を高くする方法として正しくないものはどれか。",
+  "choices": [
+   "弦を長くする",
+   "弦を短くする",
+   "弦を細くする",
+   "弦を強くはる"
+  ],
+  "exp": "長くすると音は低くなる。"
+ },
+ {
+  "id": 31,
+  "cat": "音",
+  "q": "オシロスコープの画面の横軸と縦軸が表すものの組み合わせはどれか。",
+  "choices": [
+   "横軸は時間、縦軸は振動の振れ幅",
+   "横軸は振れ幅、縦軸は時間",
+   "横軸は音の大きさ、縦軸は音の高さ",
+   "横軸は振動数、縦軸は振幅"
+  ],
+  "exp": "横軸＝時間、縦軸＝振れ幅。"
+ },
+ {
+  "id": 32,
+  "cat": "音",
+  "q": "ある音の波形で、振動1回にかかる時間が0.008秒だった。この音の振動数は何Hzか。",
+  "choices": [
+   "125Hz",
+   "8Hz",
+   "80Hz",
+   "800Hz"
+  ],
+  "exp": "1÷0.008＝125。"
+ },
+ {
+  "id": 33,
+  "cat": "音",
+  "q": "グラスハープのグラスに水をふやすと音が低くなる理由はどれか。",
+  "choices": [
+   "グラスが振動しにくくなり、振動数が少なくなるから",
+   "振幅が大きくなるから",
+   "音の速さが遅くなるから",
+   "水が音を吸収するから"
+  ],
+  "exp": "振動数が少ない＝低い音。"
+ },
+ {
+  "id": 34,
+  "cat": "音",
+  "q": "魚群探知機が利用している音の性質はどれか。",
+  "choices": [
+   "音が物体に当たって反射すること",
+   "音が屈折すること",
+   "音が真空を伝わること",
+   "音が光より速いこと"
+  ],
+  "exp": "超音波を発射し、反射した波の所要時間から位置を算出する。"
+ },
+ {
+  "id": 35,
+  "cat": "力",
+  "q": "力のはたらきとして正しくないものはどれか。",
+  "choices": [
+   "物体を光らせる",
+   "物体を変形させる",
+   "物体の動きを変える",
+   "物体を支える"
+  ],
+  "exp": "力のはたらきは3つ。"
+ },
+ {
+  "id": 36,
+  "cat": "力",
+  "q": "変形したゴムがもとにもどろうとして生じる力を何というか。",
+  "choices": [
+   "弾性力",
+   "重力",
+   "磁力",
+   "電気力"
+  ],
+  "exp": "大きく変形するほど弾性力は大きくなる。"
+ },
+ {
+  "id": 37,
+  "cat": "力",
+  "q": "重力の向きとして正しいものはどれか。",
+  "choices": [
+   "地球の中心に向かう向き",
+   "地球の中心から離れる向き",
+   "北を向く向き",
+   "物体の進む向き"
+  ],
+  "exp": "この方向を鉛直方向という。"
+ },
+ {
+  "id": 38,
+  "cat": "力",
+  "q": "離れていてもはたらく力の組み合わせはどれか。",
+  "choices": [
+   "重力・磁力・電気力",
+   "弾性力・摩擦力・垂直抗力",
+   "重力・弾性力・摩擦力",
+   "磁力・垂直抗力・電気力"
+  ],
+  "exp": "弾性力・摩擦力・垂直抗力はふれ合ってはたらく。"
+ },
+ {
+  "id": 39,
+  "cat": "力",
+  "q": "力の大きさの単位はどれか。",
+  "choices": [
+   "ニュートン（N）",
+   "ヘルツ（Hz）",
+   "グラム（g）",
+   "メートル毎秒（m/s）"
+  ],
+  "exp": "約100gの物体にはたらく重力が1N。"
+ },
+ {
+  "id": 40,
+  "cat": "力",
+  "q": "質量600gの物体にはたらく重力の大きさは約何Nか。",
+  "choices": [
+   "約6N",
+   "約0.6N",
+   "約60N",
+   "約600N"
+  ],
+  "exp": "100gで1Nだから600gで6N。"
+ },
+ {
+  "id": 41,
+  "cat": "力",
+  "q": "フックの法則として正しいものはどれか。",
+  "choices": [
+   "ばねののびは、ばねを引く力の大きさに比例する",
+   "ばねの長さは力に比例する",
+   "ばねののびは力の2乗に比例する",
+   "力に関係なくのびは一定"
+  ],
+  "exp": "のびであって長さではない。引っ掛け注意。"
+ },
+ {
+  "id": 42,
+  "cat": "力",
+  "q": "ばねに0.5Nの力を加えると5cmのびた。35gのおもり（0.35N）をつるすと、のびは何cmか。",
+  "choices": [
+   "3.5cm",
+   "5cm",
+   "0.35cm",
+   "7cm"
+  ],
+  "exp": "比例式 0.35:0.5＝x:5 よりx＝3.5。"
+ },
+ {
+  "id": 43,
+  "cat": "力",
+  "q": "おもりの数とばねの長さの表（1個5cm、2個7cm、3個9cm、4個11cm、5個13cm）から、おもりをつるさないときのばねの長さは何cmか。",
+  "choices": [
+   "3cm",
+   "5cm",
+   "1cm",
+   "0cm"
+  ],
+  "exp": "1個で2cmのびるので、0個は5−2＝3cm。"
+ },
+ {
+  "id": 44,
+  "cat": "力",
+  "q": "おもりの数とばねの長さの表（1個5cm、2個7cm、3個9cm、4個11cm、5個13cm）のばねにおもりを7個つるすと、ばねの長さは何cmになるか。",
+  "choices": [
+   "17cm",
+   "15cm",
+   "14cm",
+   "21cm"
+  ],
+  "exp": "3＋2×7＝17cm。"
+ },
+ {
+  "id": 45,
+  "cat": "力",
+  "q": "横軸が力の大きさ、縦軸がばねののびのグラフで、2本のばねA・Bを比べると、同じ力に対してAのほうがのびが大きい。グラフの傾きが大きいのはどちらか。",
+  "choices": [
+   "ばねA",
+   "ばねB",
+   "同じ",
+   "判断できない"
+  ],
+  "exp": "のびが大きいほど傾きは大きい。どちらもフックの法則にしたがう。"
+ },
+ {
+  "id": 46,
+  "cat": "力",
+  "q": "質量と重さのちがいとして正しいものはどれか。",
+  "choices": [
+   "質量は場所が変わっても変わらないが、重さは場所によって変わる",
+   "重さは変わらないが質量は変わる",
+   "どちらも場所で変わる",
+   "どちらも変わらない"
+  ],
+  "exp": "月面では重さは地球の約1/6。"
+ },
+ {
+  "id": 47,
+  "cat": "力",
+  "q": "地球上で質量600g、重さ6Nの物体を月面に持っていくとどうなるか。",
+  "choices": [
+   "質量600gのまま、重さは約1Nになる",
+   "質量100g、重さ6Nになる",
+   "質量600g、重さ6Nのまま",
+   "質量100g、重さ約1Nになる"
+  ],
+  "exp": "質量は不変、重さは約1/6。"
+ },
+ {
+  "id": 48,
+  "cat": "力",
+  "q": "質量をはかるのに適した器具はどれか。",
+  "choices": [
+   "上皿てんびん",
+   "ばねばかり",
+   "台ばかりだけ",
+   "ものさし"
+  ],
+  "exp": "上皿てんびんのつり合いは重力の大きさに影響されない。"
+ },
+ {
+  "id": 49,
+  "cat": "力",
+  "q": "力の三要素の組み合わせはどれか。",
+  "choices": [
+   "力の大きさ・力の向き・作用点",
+   "力の大きさ・力の向き・作用線",
+   "振幅・振動数・作用点",
+   "質量・重さ・作用点"
+  ],
+  "exp": "作用線は作用点を通り力の方向に引いた直線。"
+ },
+ {
+  "id": 50,
+  "cat": "力",
+  "q": "100Nの力を1cmの矢印で表すとき、80Nの力の矢印の長さは何cmか。",
+  "choices": [
+   "0.8cm",
+   "8cm",
+   "1.25cm",
+   "80cm"
+  ],
+  "exp": "矢印の長さは力の大きさに比例する。"
+ },
+ {
+  "id": 51,
+  "cat": "力",
+  "q": "重力の作用点はどこにかくか。",
+  "choices": [
+   "物体の中心",
+   "物体の表面",
+   "物体と机の接点",
+   "物体のいちばん下"
+  ],
+  "exp": "重力は物体の各部分にはたらくので、中心を作用点として1本の矢印で代表させる。"
+ },
+ {
+  "id": 52,
+  "cat": "力",
+  "q": "2力がつり合う条件として正しくないものはどれか。",
+  "choices": [
+   "2力の作用点が同じ点にある",
+   "2力の大きさが等しい",
+   "2力の向きが反対である",
+   "2力が一直線上にある"
+  ],
+  "exp": "条件は3つ。作用点はちがっていてよい。"
+ },
+ {
+  "id": 53,
+  "cat": "力",
+  "q": "机の上の本を左向きに押しても動かないとき、本にはたらく摩擦力の向きはどれか。",
+  "choices": [
+   "右向き",
+   "左向き",
+   "下向き",
+   "上向き"
+  ],
+  "exp": "摩擦力は動こうとする向きと反対向き。"
+ },
+ {
+  "id": 54,
+  "cat": "力",
+  "q": "水平な机の上の筆箱をばねばかりで水平に引いたが動かず、ばねばかりは2.5Nを示した。摩擦力の大きさは何Nか。",
+  "choices": [
+   "2.5N",
+   "0N",
+   "5N",
+   "筆箱の重さと同じ"
+  ],
+  "exp": "引く力と摩擦力がつり合っている。"
+ },
+ {
+  "id": 55,
+  "cat": "力",
+  "q": "机の上に静止している本にはたらく垂直抗力の大きさは、何に等しいか。",
+  "choices": [
+   "本にはたらく重力の大きさ",
+   "本の質量",
+   "0N",
+   "摩擦力の大きさ"
+  ],
+  "exp": "重力と垂直抗力がつり合っている。"
+ }
+];
+var DESCRIPTIVE = [
+ {
+  "id": "D1",
+  "keyword": "空気",
+  "q": "容器内の空気をぬくとブザーの音が聞こえなくなる理由を、「空気」という語句を用いて記述しなさい。",
+  "model": "音は空気の振動が次々と伝わることで伝わるため、空気がなくなると振動を伝えるものがなくなり、音が伝わらなくなるから。",
+  "point": "音を伝えるのは空気（物質）であること。"
+ },
+ {
+  "id": "D2",
+  "keyword": "振動数",
+  "q": "弦を短くすると音が高くなる理由を、「振動数」という語句を用いて記述しなさい。",
+  "model": "弦を短くすると1秒間に振動する回数である振動数が多くなり、振動数が多いほど音は高くなるから。",
+  "point": "短い→振動数多→高い音。"
+ },
+ {
+  "id": "D3",
+  "keyword": "比例",
+  "q": "フックの法則とはどのような法則か、「比例」という語句を用いて記述しなさい。",
+  "model": "ばねののびは、ばねを引く力の大きさに比例するという法則。",
+  "point": "「のび」が比例するのであって、ばねの長さではない。"
+ },
+ {
+  "id": "D4",
+  "keyword": "物質",
+  "q": "月面では物体の重さが地球上の約1/6になるのに、質量が変わらない理由を、「物質」という語句を用いて記述しなさい。",
+  "model": "質量は物質そのものの量であり場所が変わっても変化しないが、重さは物体にはたらく重力の大きさで、月の重力は地球の約1/6だから。",
+  "point": "質量と重さの区別。"
+ },
+ {
+  "id": "D5",
+  "keyword": "垂直抗力",
+  "q": "机の上に置いた本が静止している理由を、「垂直抗力」という語句を用いて記述しなさい。",
+  "model": "本にはたらく重力と、机から本にはたらく垂直抗力がつり合っているから。",
+  "point": "大きさが等しく向きが反対で一直線上。"
+ },
+ {
+  "id": "D6",
+  "keyword": "焦点",
+  "q": "実像と虚像のちがいを、「焦点」という語句を用いて記述しなさい。",
+  "model": "実像は物体が焦点の外側にあるときに光が実際に集まってできる上下・左右が逆向きの像で、虚像は物体が焦点の内側にあるときにレンズを通して見える同じ向きの大きな像である。",
+  "point": "焦点の外側か内側か、向き、スクリーンに映るかどうか。"
+ }
+];
+var SLIDES = [
+ {
+  "cat": "光による現象",
+  "title": "光の進み方と反射",
+  "diagram": "<svg viewBox=\"0 0 640 300\" role=\"img\" aria-label=\"鏡に光が当たって反射する図。入射角と反射角は等しく、法線は破線で示されている\">\n<defs><marker id=\"ah1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0,0 L9,4.5 L0,9 z\" fill=\"#e8a020\"/></marker></defs>\n<rect x=\"90\" y=\"238\" width=\"460\" height=\"16\" fill=\"#9db4cc\"/>\n<path d=\"M110,254 l-14,16 M170,254 l-14,16 M230,254 l-14,16 M290,254 l-14,16 M350,254 l-14,16 M410,254 l-14,16 M470,254 l-14,16 M530,254 l-14,16\" stroke=\"#9db4cc\" stroke-width=\"3\"/>\n<text x=\"578\" y=\"252\">鏡</text>\n<line x1=\"320\" y1=\"238\" x2=\"320\" y2=\"46\" style=\"stroke:var(--sub)\" stroke-width=\"2.5\" stroke-dasharray=\"8 7\"/>\n<text x=\"332\" y=\"60\">法線</text>\n<line x1=\"140\" y1=\"58\" x2=\"320\" y2=\"238\" stroke=\"#e8a020\" stroke-width=\"5\" marker-end=\"url(#ah1)\"/>\n<line x1=\"320\" y1=\"238\" x2=\"500\" y2=\"58\" stroke=\"#e8a020\" stroke-width=\"5\" marker-end=\"url(#ah1)\"/>\n<text x=\"120\" y=\"44\">入射する光</text>\n<text x=\"452\" y=\"44\">反射する光</text>\n<path d=\"M320,168 A70,70 0 0 0 270,188\" fill=\"none\" style=\"stroke:var(--accent)\" stroke-width=\"3\"/>\n<path d=\"M320,168 A70,70 0 0 1 370,188\" fill=\"none\" style=\"stroke:var(--accent)\" stroke-width=\"3\"/>\n<text x=\"196\" y=\"166\">入射角</text>\n<text x=\"356\" y=\"166\">反射角</text>\n<text x=\"196\" y=\"292\">入射角 ＝ 反射角</text>\n</svg>",
+  "points": [
+   "光源＝みずから光を発するもの。光は直進する",
+   "反射の法則: 入射角と反射角はいつも等しい",
+   "乱反射＝表面のでこぼこで光がいろいろな方向に反射すること"
+  ]
+ },
+ {
+  "cat": "光による現象",
+  "title": "光の屈折と全反射",
+  "diagram": "<svg viewBox=\"0 0 640 300\" role=\"img\" aria-label=\"空気と水の境界で光が折れ曲がる屈折の図と、水から空気へ進む光がすべて反射する全反射の図\">\n<defs><marker id=\"ah2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0,0 L9,4.5 L0,9 z\" fill=\"#e8a020\"/></marker></defs>\n<rect x=\"30\" y=\"150\" width=\"270\" height=\"110\" fill=\"#7db8e8\" opacity=\"0.35\"/>\n<rect x=\"340\" y=\"150\" width=\"270\" height=\"110\" fill=\"#7db8e8\" opacity=\"0.35\"/>\n<line x1=\"30\" y1=\"150\" x2=\"300\" y2=\"150\" style=\"stroke:var(--accent)\" stroke-width=\"3\"/>\n<line x1=\"340\" y1=\"150\" x2=\"610\" y2=\"150\" style=\"stroke:var(--accent)\" stroke-width=\"3\"/>\n<text x=\"42\" y=\"70\">空気</text><text x=\"42\" y=\"246\">水</text>\n<text x=\"352\" y=\"70\">空気</text><text x=\"352\" y=\"246\">水（ガラス）</text>\n<line x1=\"80\" y1=\"50\" x2=\"180\" y2=\"150\" stroke=\"#e8a020\" stroke-width=\"5\" marker-end=\"url(#ah2)\"/>\n<line x1=\"180\" y1=\"150\" x2=\"238\" y2=\"248\" stroke=\"#e8a020\" stroke-width=\"5\" marker-end=\"url(#ah2)\"/>\n<line x1=\"180\" y1=\"150\" x2=\"272\" y2=\"62\" stroke=\"#e8a020\" stroke-width=\"3\" stroke-dasharray=\"7 6\" marker-end=\"url(#ah2)\"/>\n<line x1=\"180\" y1=\"150\" x2=\"180\" y2=\"40\" style=\"stroke:var(--sub)\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/>\n<text x=\"130\" y=\"292\">屈折</text>\n<line x1=\"390\" y1=\"248\" x2=\"500\" y2=\"150\" stroke=\"#e8a020\" stroke-width=\"5\" marker-end=\"url(#ah2)\"/>\n<line x1=\"500\" y1=\"150\" x2=\"596\" y2=\"236\" stroke=\"#e8a020\" stroke-width=\"5\" marker-end=\"url(#ah2)\"/>\n<line x1=\"500\" y1=\"150\" x2=\"500\" y2=\"40\" style=\"stroke:var(--sub)\" stroke-width=\"2\" stroke-dasharray=\"7 6\"/>\n<text x=\"440\" y=\"292\">全反射</text>\n</svg>",
+  "points": [
+   "屈折＝異なる物質の境界で光の道すじが折れ曲がること（同時に反射も起こる）",
+   "全反射＝水やガラスから空気へ進むとき、すべての光が反射すること",
+   "白色光にはいろいろな色の光が混ざっている"
+  ]
+ },
+ {
+  "cat": "光による現象",
+  "title": "凸レンズと像",
+  "diagram": "<table class=\"dtable\">\n<tr><th></th><th>物体の位置</th><th>像の向き・大きさ</th><th>光の集まり方</th></tr>\n<tr><th>実像</th><td>焦点の<b>外側</b></td><td>上下・左右が<b>逆向き</b></td><td>光が実際に集まる（スクリーンに映る）</td></tr>\n<tr><th>虚像</th><td>焦点の<b>内側</b></td><td>同じ向きで<b>大きい</b></td><td>レンズを通して見える（スクリーンに映らない）</td></tr>\n</table>",
+  "points": [
+   "焦点＝光軸に平行な光が集まる点",
+   "焦点距離＝レンズの中心から焦点までの距離",
+   "実像はスクリーンに映るが虚像は映らない"
+  ]
+ },
+ {
+  "cat": "音による現象",
+  "title": "音の伝わり方",
+  "diagram": "<div class=\"flow\">\n<div class=\"node\">音源が振動する</div><span class=\"arr\">→</span>\n<div class=\"node\">まわりの空気が次々と振動する（波）</div><span class=\"arr\">→</span>\n<div class=\"node\">鼓膜が振動する</div><span class=\"arr\">→</span>\n<div class=\"node good\">音が聞こえる</div>\n</div>",
+  "points": [
+   "音源（発音体）＝音を発生しているもの",
+   "振動が次々と伝わる現象を波という。空気そのものは移動しない",
+   "真空中では音は伝わらない。液体・固体の中も伝わる"
+  ]
+ },
+ {
+  "cat": "音による現象",
+  "title": "音の速さ",
+  "diagram": "<div>\n<div class=\"speedbar\"><span class=\"nm\">空気</span><span class=\"bar\" style=\"width:6%\"></span><span class=\"val\">340 m/s</span></div>\n<div class=\"speedbar\"><span class=\"nm\">水</span><span class=\"bar\" style=\"width:25%\"></span><span class=\"val\">1500 m/s</span></div>\n<div class=\"speedbar\"><span class=\"nm\">ガラス</span><span class=\"bar\" style=\"width:88%\"></span><span class=\"val\">5440 m/s</span></div>\n<div class=\"speedbar\"><span class=\"nm\">鉄</span><span class=\"bar\" style=\"width:96%\"></span><span class=\"val\">5950 m/s</span></div>\n</div>",
+  "points": [
+   "空気中の音の速さは約340m/s（気温約15℃）",
+   "音の速さ＝距離÷時間。雷まで5秒なら約1700m",
+   "気体より液体・固体のほうが速い。光は約30万km/sでほぼ瞬間的"
+  ]
+ },
+ {
+  "cat": "音による現象",
+  "title": "音の大小と高低",
+  "diagram": "<div class=\"wavegrid\">\n<div class=\"wavecell\"><b>大きい音</b><svg viewBox=\"0 0 260 70\" role=\"img\" aria-label=\"振幅の大きい波形\"><path d=\"M5,35 Q35,-25 65,35 T125,35 T185,35 T245,35\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"4\"/></svg><small>振幅が大きい</small></div>\n<div class=\"wavecell\"><b>小さい音</b><svg viewBox=\"0 0 260 70\" role=\"img\" aria-label=\"振幅の小さい波形\"><path d=\"M5,35 Q35,20 65,35 T125,35 T185,35 T245,35\" fill=\"none\" stroke=\"#1d5fa8\" stroke-width=\"4\"/></svg><small>振幅が小さい</small></div>\n<div class=\"wavecell\"><b>高い音</b><svg viewBox=\"0 0 260 70\" role=\"img\" aria-label=\"振動数の多い波形\"><path d=\"M5,35 Q20,5 35,35 T65,35 T95,35 T125,35 T155,35 T185,35 T215,35 T245,35\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"4\"/></svg><small>振動数が多い</small></div>\n<div class=\"wavecell\"><b>低い音</b><svg viewBox=\"0 0 260 70\" role=\"img\" aria-label=\"振動数の少ない波形\"><path d=\"M5,35 Q65,5 125,35 T245,35\" fill=\"none\" stroke=\"#c62828\" stroke-width=\"4\"/></svg><small>振動数が少ない</small></div>\n</div>",
+  "points": [
+   "振幅＝振れ幅の最大値。大きいほど音が大きい",
+   "振動数＝1秒間に振動する回数。単位はヘルツ（Hz）。多いほど音が高い",
+   "弦は短く・強くはる・細くすると音が高くなる。強くはじくと音が大きくなる"
+  ]
+ },
+ {
+  "cat": "力による現象",
+  "title": "力のはたらきといろいろな力",
+  "diagram": "<table class=\"dtable\">\n<tr><th>弾性力</th><td>変形した物体がもとにもどろうとする力</td></tr>\n<tr><th>重力</th><td>地球の中心に向かって引く力</td></tr>\n<tr><th>磁力</th><td>磁石の極と極の間にはたらく力</td></tr>\n<tr><th>電気力</th><td>下じきに髪が引きつけられる力</td></tr>\n</table>",
+  "points": [
+   "力のはたらき: ①物体を変形させる ②動き（速さや向き）を変える ③物体を支える",
+   "重力・磁力・電気力は離れていてもはたらく",
+   "重さ＝物体にはたらく重力の大きさ"
+  ]
+ },
+ {
+  "cat": "力による現象",
+  "title": "力の大きさとフックの法則・質量",
+  "diagram": "<svg viewBox=\"0 0 640 300\" role=\"img\" aria-label=\"ばねののびと力のグラフ。原点を通る直線になっている\">\n<defs><marker id=\"ah8\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0,0 L9,4.5 L0,9 z\" fill=\"currentColor\"/></marker></defs>\n<line x1=\"120\" y1=\"250\" x2=\"560\" y2=\"250\" style=\"stroke:var(--ink)\" stroke-width=\"3\" marker-end=\"url(#ah8)\"/>\n<line x1=\"120\" y1=\"250\" x2=\"120\" y2=\"36\" style=\"stroke:var(--ink)\" stroke-width=\"3\" marker-end=\"url(#ah8)\"/>\n<text x=\"430\" y=\"284\">力の大きさ〔N〕</text>\n<text x=\"16\" y=\"52\">ばねののび〔cm〕</text>\n<line x1=\"120\" y1=\"250\" x2=\"500\" y2=\"62\" stroke=\"#c62828\" stroke-width=\"5\"/>\n<circle cx=\"215\" cy=\"203\" r=\"7\" fill=\"#c62828\"/><circle cx=\"310\" cy=\"156\" r=\"7\" fill=\"#c62828\"/>\n<circle cx=\"405\" cy=\"109\" r=\"7\" fill=\"#c62828\"/><circle cx=\"500\" cy=\"62\" r=\"7\" fill=\"#c62828\"/>\n<text x=\"92\" y=\"274\">0</text>\n<text x=\"300\" y=\"120\">原点を通る直線＝比例</text>\n</svg>",
+  "points": [
+   "力の単位はニュートン（N）。約100gの物体にはたらく重力が1N",
+   "フックの法則: ばねののびは力の大きさに比例する",
+   "質量は場所が変わっても変わらない。重さは月面では地球の約1/6"
+  ]
+ },
+ {
+  "cat": "力による現象",
+  "title": "力の表し方とつり合い",
+  "diagram": "<svg viewBox=\"0 0 640 300\" role=\"img\" aria-label=\"本を指で押す力の矢印と、机の上の本にはたらく重力と垂直抗力の図\">\n<defs><marker id=\"ah9\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0,0 L9,4.5 L0,9 z\" fill=\"#c62828\"/></marker>\n<marker id=\"ah9b\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4.5\" orient=\"auto\"><path d=\"M0,0 L9,4.5 L0,9 z\" fill=\"#1d5fa8\"/></marker></defs>\n<rect x=\"150\" y=\"110\" width=\"120\" height=\"90\" rx=\"6\" fill=\"#f2c14e\" stroke=\"#b97a12\" stroke-width=\"3\"/>\n<text x=\"196\" y=\"162\">本</text>\n<line x1=\"40\" y1=\"155\" x2=\"146\" y2=\"155\" stroke=\"#c62828\" stroke-width=\"6\" marker-end=\"url(#ah9)\"/>\n<text x=\"30\" y=\"100\">指で押す力</text>\n<circle cx=\"150\" cy=\"155\" r=\"7\" fill=\"#c62828\"/>\n<text x=\"118\" y=\"232\">作用点</text>\n<text x=\"16\" y=\"262\">向き＝力の向き</text><text x=\"16\" y=\"292\">長さ＝力の大きさ</text>\n<rect x=\"430\" y=\"150\" width=\"120\" height=\"70\" rx=\"6\" fill=\"#f2c14e\" stroke=\"#b97a12\" stroke-width=\"3\"/>\n<text x=\"476\" y=\"192\">本</text>\n<rect x=\"390\" y=\"220\" width=\"220\" height=\"14\" fill=\"#9db4cc\"/>\n<text x=\"566\" y=\"288\">机</text>\n<line x1=\"490\" y1=\"185\" x2=\"490\" y2=\"262\" stroke=\"#c62828\" stroke-width=\"6\" marker-end=\"url(#ah9)\"/>\n<text x=\"522\" y=\"252\">重力</text>\n<line x1=\"490\" y1=\"220\" x2=\"490\" y2=\"72\" stroke=\"#1d5fa8\" stroke-width=\"6\" marker-end=\"url(#ah9b)\"/>\n<text x=\"504\" y=\"92\">垂直抗力</text>\n</svg>",
+  "points": [
+   "力の三要素: 大きさ・向き・作用点。矢印の長さは力の大きさに比例させる",
+   "2力がつり合う条件: 大きさが等しい／向きが反対／一直線上にある",
+   "摩擦力は動こうとする向きと反対向き、垂直抗力は面に垂直にはたらく"
+  ]
+ }
+];
+var REDSHEET = [
+ {
+  "cat": "光",
+  "text": "みずから光を発するものを【光源】という。光は【直進】する。"
+ },
+ {
+  "cat": "光",
+  "text": "物質の境界で光がはね返ることを光の【反射】という。"
+ },
+ {
+  "cat": "光",
+  "text": "光が反射するとき、【入射角】と【反射角】はいつも等しい。"
+ },
+ {
+  "cat": "光",
+  "text": "表面のでこぼこのために光がいろいろな方向に反射することを【乱反射】という。"
+ },
+ {
+  "cat": "光",
+  "text": "異なる物質の境界で光の道すじが折れ曲がることを光の【屈折】という。"
+ },
+ {
+  "cat": "光",
+  "text": "水やガラスから空気へ進むとき、すべての光が反射することを【全反射】という。"
+ },
+ {
+  "cat": "光",
+  "text": "光軸に平行な光が凸レンズで屈折して集まる点を【焦点】という。"
+ },
+ {
+  "cat": "光",
+  "text": "物体が焦点の外側にあるときにできる、上下・左右が逆向きの像を【実像】、焦点の内側にあるときに見える同じ向きの大きな像を【虚像】という。"
+ },
+ {
+  "cat": "音",
+  "text": "音を発生しているものを【音源】、または【発音体】という。"
+ },
+ {
+  "cat": "音",
+  "text": "振動が次々と伝わる現象を【波】という。"
+ },
+ {
+  "cat": "音",
+  "text": "音が聞こえるのは、空気の振動が耳の中の【鼓膜】を振動させるからである。"
+ },
+ {
+  "cat": "音",
+  "text": "空気中を伝わる音の速さは約【340】m/sである。"
+ },
+ {
+  "cat": "音",
+  "text": "音の速さは、気体の中よりも【液体】や【固体】の中のほうが大きい。"
+ },
+ {
+  "cat": "音",
+  "text": "振動の振れ幅の最大値を【振幅】という。"
+ },
+ {
+  "cat": "音",
+  "text": "1秒間に振動する回数を【振動数】といい、単位は【ヘルツ（Hz）】である。"
+ },
+ {
+  "cat": "音",
+  "text": "振幅が大きいほど音は【大きく】なり、振動数が多いほど音は【高く】なる。"
+ },
+ {
+  "cat": "音",
+  "text": "弦の長さを【短く】したり、弦を強く【はったり】すると音は高くなる。"
+ },
+ {
+  "cat": "音",
+  "text": "オシロスコープの横軸は【時間】、縦軸は振動の【振れ幅】を表す。"
+ },
+ {
+  "cat": "音",
+  "text": "ヒトの耳には聞こえない高い音を【超音波】という。"
+ },
+ {
+  "cat": "音",
+  "text": "魚群探知機は、音が物体に当たって【反射】する性質を利用している。"
+ },
+ {
+  "cat": "力",
+  "text": "力のはたらきは、物体を【変形】させる、動きを変える、物体を【支える】ことである。"
+ },
+ {
+  "cat": "力",
+  "text": "変形した物体がもとにもどろうとして生じる力を【弾性力】という。"
+ },
+ {
+  "cat": "力",
+  "text": "地球上のすべての物体を地球の中心に向かって引く力を【重力】という。"
+ },
+ {
+  "cat": "力",
+  "text": "物体にはたらく重力の大きさを【重さ】という。"
+ },
+ {
+  "cat": "力",
+  "text": "磁石の極と極の間にはたらく力を【磁力】という。"
+ },
+ {
+  "cat": "力",
+  "text": "力の大きさの単位は【ニュートン（N）】で、約【100】gの物体にはたらく重力が1Nである。"
+ },
+ {
+  "cat": "力",
+  "text": "ばねののびは、ばねを引く力の大きさに【比例】する。これを【フックの法則】という。"
+ },
+ {
+  "cat": "力",
+  "text": "場所が変わっても変化しない、物質そのものの量を【質量】という。"
+ },
+ {
+  "cat": "力",
+  "text": "月面上で物体の重さをはかると、地球上の約【1/6】になる。"
+ },
+ {
+  "cat": "力",
+  "text": "質量は【上皿てんびん】で、重さは【ばねばかり】ではかることができる。"
+ },
+ {
+  "cat": "力",
+  "text": "力がはたらく点を【作用点】という。"
+ },
+ {
+  "cat": "力",
+  "text": "力の大きさ・力の向き・作用点を合わせて【力の三要素】という。"
+ },
+ {
+  "cat": "力",
+  "text": "力の矢印の長さは、力の大きさに【比例】させる。"
+ },
+ {
+  "cat": "力",
+  "text": "2力がつり合う条件は、大きさが【等しく】、向きが【反対】で、【一直線上】にあることである。"
+ },
+ {
+  "cat": "力",
+  "text": "物体が動こうとする向きと反対向きにはたらく力を【摩擦力】という。"
+ },
+ {
+  "cat": "力",
+  "text": "物体が面を押すとき、面から物体に対して垂直にはたらく力を【垂直抗力】という。"
+ }
+];
+var STORE_KEY = "rika-hikari-oto-chikara-wrong-ids";
+function loadWrong(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter(function(id){
+      return QUESTIONS.some(function(q){ return q.id === id; });
+    }) : [];
+  }catch(e){ return []; }
+}
+function saveWrong(ids){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(ids)); }catch(e){}
+}
+function addWrong(id){
+  var ids = loadWrong();
+  if(ids.indexOf(id) === -1){ ids.push(id); saveWrong(ids); }
+}
+function removeWrong(id){
+  saveWrong(loadWrong().filter(function(x){ return x !== id; }));
+}
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+                  .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function highlightExp(exp){
+  return esc(exp).replace(/(最大の引っ掛け|引っ掛け注意|混同注意|引っ掛け)/g, "<mark>$1</mark>");
+}
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ["home","slides","redsheet","quiz","result"].forEach(function(s){
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0,0);
+}
+
+var session = null; /* {mode, items:[{type:'mc'|'desc', data}], index, score, answered, wrongThisRun:[{data,your}]} */
+
+function refreshReviewBtn(){
+  var n = loadWrong().length;
+  $("reviewBtn").disabled = (n === 0);
+  $("reviewBadge").textContent = n + "問";
+  $("reviewBadge").classList.toggle("hidden", n === 0);
+  $("reviewNote").textContent = n === 0
+    ? "間違えた問題がここにたまります"
+    : "保存されている間違えた問題を復習（正解で消えます）";
+}
+
+function startMode(mode){
+  var items = [];
+  if(mode === "random20"){
+    items = shuffle(QUESTIONS).slice(0,20);
+  }else if(mode === "light"){
+    items = shuffle(QUESTIONS.filter(function(q){ return q.cat === "光"; }));
+  }else if(mode === "sound"){
+    items = shuffle(QUESTIONS.filter(function(q){ return q.cat === "音"; }));
+  }else if(mode === "force"){
+    items = shuffle(QUESTIONS.filter(function(q){ return q.cat === "力"; }));
+  }else if(mode === "review"){
+    var ids = loadWrong();
+    items = shuffle(QUESTIONS.filter(function(q){ return ids.indexOf(q.id) !== -1; }));
+    if(items.length === 0){ refreshReviewBtn(); return; }
+  }else if(mode === "desc"){
+    session = {mode:mode, index:0, score:0, answered:0, wrongThisRun:[],
+      items: DESCRIPTIVE.map(function(d){ return {type:"desc", data:d}; })};
+    show("quiz"); renderCurrent(); return;
+  }
+  session = {mode:mode, index:0, score:0, answered:0, wrongThisRun:[],
+    items: items.map(function(q){ return {type:"mc", data:q}; })};
+  show("quiz"); renderCurrent();
+}
+
+function renderCurrent(){
+  var item = session.items[session.index];
+  var total = session.items.length;
+  $("qCount").textContent = "第" + (session.index + 1) + "問 / 全" + total + "問";
+  $("scoreLabel").textContent = item.type === "mc"
+    ? "得点 " + session.score + " / " + session.answered
+    : "記述問題";
+  $("progressBar").style.width = (session.index / total * 100) + "%";
+  if(item.type === "mc"){ renderMC(item.data); } else { renderDesc(item.data); }
+}
+
+function nextButtonHTML(){
+  var last = session.index === session.items.length - 1;
+  return '<div class="nextrow"><button class="primary" id="nextBtn">'
+       + (last ? "結果を見る" : "次の問題へ →") + "</button></div>";
+}
+function bindNext(){
+  $("nextBtn").addEventListener("click", function(){
+    session.index++;
+    if(session.index >= session.items.length){ renderResult(); }
+    else{ renderCurrent(); }
+  });
+  $("nextBtn").focus();
+}
+
+function renderMC(q){
+  var order = shuffle(q.choices.map(function(text, i){
+    return {text:text, correct: i === 0};
+  }));
+  var letters = ["ア","イ","ウ","エ","オ"];
+  var html = '<span class="cat">' + esc(q.cat) + "</span>"
+    + '<p class="qtext">' + esc(q.q) + "</p>"
+    + '<div class="choices">';
+  order.forEach(function(c, i){
+    html += '<button class="choice" data-i="' + i + '">'
+      + '<span class="letter">' + letters[i] + "</span>"
+      + "<span>" + esc(c.text) + "</span></button>";
+  });
+  html += '</div><div id="feedback"></div>';
+  $("card").innerHTML = html;
+
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".choice"));
+  btns.forEach(function(btn, i){
+    btn.addEventListener("click", function(){
+      var picked = order[i];
+      session.answered++;
+      btns.forEach(function(b, j){
+        b.disabled = true;
+        if(order[j].correct){ b.classList.add("correct"); }
+      });
+      var fb;
+      if(picked.correct){
+        session.score++;
+        if(session.mode === "review"){ removeWrong(q.id); }
+        fb = '<div class="feedback good"><div class="verdict">○ 正解！</div>'
+           + '<p class="exp">' + highlightExp(q.exp) + "</p></div>";
+      }else{
+        btn.classList.add("wrong");
+        addWrong(q.id);
+        session.wrongThisRun.push({data:q, your:picked.text});
+        fb = '<div class="feedback bad"><div class="verdict">× 不正解</div>'
+           + '<div class="ans">正解: ' + esc(q.choices[0]) + "</div>"
+           + '<p class="exp">' + highlightExp(q.exp) + "</p></div>";
+      }
+      $("scoreLabel").textContent = "得点 " + session.score + " / " + session.answered;
+      $("progressBar").style.width = ((session.index + 1) / session.items.length * 100) + "%";
+      $("feedback").innerHTML = fb + nextButtonHTML();
+      bindNext();
+    });
+  });
+}
+
+function renderDesc(d){
+  $("card").innerHTML =
+      '<span class="cat">記述問題</span>'
+    + '<p class="qtext">' + esc(d.q) + "</p>"
+    + '<span class="keyword">指定語句: 「' + esc(d.keyword) + "」</span>"
+    + '<textarea id="descInput" placeholder="ここに答えを書いてみよう" aria-label="記述の答え"></textarea>'
+    + '<div class="kwcheck ng" id="kwCheck">「' + esc(d.keyword) + "」はまだ含まれていません</div>"
+    + '<div class="nextrow" style="justify-content:flex-start">'
+    +   '<button class="ghost" id="showModelBtn">模範解答を見る</button></div>'
+    + '<div id="modelArea"></div>';
+
+  var input = $("descInput"), check = $("kwCheck");
+  input.addEventListener("input", function(){
+    if(input.value.indexOf(d.keyword) !== -1){
+      check.textContent = "✓ 「" + d.keyword + "」が含まれています";
+      check.className = "kwcheck ok";
+    }else{
+      check.textContent = "「" + d.keyword + "」はまだ含まれていません";
+      check.className = "kwcheck ng";
+    }
+  });
+
+  $("showModelBtn").addEventListener("click", function(){
+    this.disabled = true;
+    $("progressBar").style.width = ((session.index + 1) / session.items.length * 100) + "%";
+    $("modelArea").innerHTML =
+        '<div class="model"><h3>模範解答</h3><p>' + esc(d.model) + "</p>"
+      + '<p class="point"><b>ポイント:</b> ' + esc(d.point) + "</p></div>"
+      + nextButtonHTML();
+    bindNext();
+  });
+}
+
+function renderResult(){
+  show("result");
+  var isDesc = session.mode === "desc";
+  var retryBtn = $("retryWrongBtn");
+  if(isDesc){
+    $("resultBig").innerHTML = "記述 全" + session.items.length + "問<small> 終了</small>";
+    $("resultMsg").textContent = "模範解答と自分の答えを見比べて、指定語句の使い方と流れを確認しよう。";
+    var html = '<div class="wronglist"><h2>模範解答の一覧</h2>';
+    DESCRIPTIVE.forEach(function(d){
+      html += '<div class="witem"><p class="wq">' + esc(d.q) + "</p>"
+        + '<p class="right">' + esc(d.model) + "</p>"
+        + '<p class="wexp">ポイント: ' + esc(d.point) + "</p></div>";
+    });
+    html += "</div>";
+    $("resultBody").innerHTML = html;
+    retryBtn.classList.add("hidden");
+    return;
+  }
+
+  var total = session.items.length;
+  $("resultBig").innerHTML = session.score + "<small> / " + total + "問 正解</small>";
+  var rate = total ? session.score / total : 0;
+  $("resultMsg").textContent =
+    rate === 1 ? "全問正解！この調子で本番もいこう。" :
+    rate >= 0.8 ? "よくできています。間違えた問題を復習して仕上げよう。" :
+    rate >= 0.5 ? "半分以上クリア。間違えた問題の解説を読み直そう。" :
+                  "まずは解説を読みながら、間違えた問題だけもう一度解いてみよう。";
+
+  if(session.wrongThisRun.length === 0){
+    $("resultBody").innerHTML = '<div class="perfect">間違えた問題はありません 🎉</div>';
+    retryBtn.classList.add("hidden");
+  }else{
+    var html2 = '<div class="wronglist"><h2>間違えた問題（' + session.wrongThisRun.length + "問）</h2>";
+    session.wrongThisRun.forEach(function(w){
+      html2 += '<div class="witem"><span class="cat">' + esc(w.data.cat) + "</span>"
+        + '<p class="wq">' + esc(w.data.q) + "</p>"
+        + '<p class="yours">あなたの答え: ' + esc(w.your) + "</p>"
+        + '<p class="right">正解: ' + esc(w.data.choices[0]) + "</p>"
+        + '<p class="wexp">' + highlightExp(w.data.exp) + "</p></div>";
+    });
+    html2 += "</div>";
+    $("resultBody").innerHTML = html2;
+    retryBtn.classList.remove("hidden");
+  }
+}
+
+/* ---- ① 図解まとめ ---- */
+var slideIndex = 0;
+function renderSlide(){
+  var s = SLIDES[slideIndex];
+  $("slideCount").textContent = (slideIndex + 1) + " / " + SLIDES.length + "枚";
+  $("slideProgress").style.width = ((slideIndex + 1) / SLIDES.length * 100) + "%";
+  $("slideCat").textContent = s.cat;
+  $("slideTitle").textContent = s.title;
+  $("slideDiagram").innerHTML = s.diagram;
+  $("slidePoints").innerHTML = s.points.map(function(p){
+    return "<li>" + esc(p) + "</li>";
+  }).join("");
+  $("slidePrev").disabled = (slideIndex === 0);
+  $("slideNext").textContent = (slideIndex === SLIDES.length - 1)
+    ? "②赤シートへ →" : "次へ →";
+  $("slideDots").innerHTML = SLIDES.map(function(_, i){
+    return '<button type="button" data-slide="' + i + '" aria-label="'
+      + (i + 1) + '枚目へ"' + (i === slideIndex ? ' class="on" aria-current="true"' : "")
+      + "></button>";
+  }).join("");
+  Array.prototype.forEach.call($("slideDots").querySelectorAll("[data-slide]"), function(b){
+    b.addEventListener("click", function(){
+      slideIndex = Number(b.getAttribute("data-slide"));
+      renderSlide();
+    });
+  });
+}
+function openSlides(){ slideIndex = 0; show("slides"); renderSlide(); }
+$("openSlidesBtn").addEventListener("click", openSlides);
+$("slidePrev").addEventListener("click", function(){
+  if(slideIndex > 0){ slideIndex--; renderSlide(); }
+});
+$("slideNext").addEventListener("click", function(){
+  if(slideIndex < SLIDES.length - 1){ slideIndex++; renderSlide(); }
+  else{ openRedSheet(); }
+});
+
+/* ---- ② 赤シート ---- */
+var RS_FILTERS = ["全部","光","音","力"];
+var rsFilter = "全部";
+var rsShown = {}; /* "項目index-空欄index" -> true */
+function rsVisible(){
+  var out = [];
+  REDSHEET.forEach(function(item, idx){
+    if(rsFilter === "全部" || item.cat === rsFilter){ out.push({item:item, idx:idx}); }
+  });
+  return out;
+}
+function rsBlankCount(item){
+  return (item.text.match(/【/g) || []).length;
+}
+function updateRsCount(){
+  var vis = rsVisible(), total = 0, shown = 0;
+  vis.forEach(function(v){
+    var n = rsBlankCount(v.item);
+    total += n;
+    for(var b = 0; b < n; b++){ if(rsShown[v.idx + "-" + b]){ shown++; } }
+  });
+  $("rsCount").textContent = "全" + REDSHEET.length + "項目中 " + vis.length
+    + "項目を表示・答えは " + shown + " / " + total + " 個表示中";
+}
+function renderRsFilters(){
+  $("rsFilters").innerHTML = RS_FILTERS.map(function(f){
+    return '<button type="button" class="chip' + (f === rsFilter ? " on" : "")
+      + '" data-filter="' + esc(f) + '" aria-pressed="' + (f === rsFilter) + '">'
+      + esc(f) + "</button>";
+  }).join("");
+  Array.prototype.forEach.call($("rsFilters").querySelectorAll("[data-filter]"), function(b){
+    b.addEventListener("click", function(){
+      rsFilter = b.getAttribute("data-filter");
+      renderRsFilters(); renderRsList();
+    });
+  });
+}
+function renderRsList(){
+  var html = "";
+  rsVisible().forEach(function(v){
+    var parts = v.item.text.split(/【([^】]*)】/);
+    var sentence = "", blankIdx = 0;
+    parts.forEach(function(part, i){
+      if(i % 2 === 0){ sentence += esc(part); }
+      else{
+        var key = v.idx + "-" + blankIdx;
+        var shown = !!rsShown[key];
+        sentence += '<button type="button" class="blank' + (shown ? " shown" : "")
+          + '" data-key="' + key + '" aria-pressed="' + shown
+          + '" aria-label="' + (shown ? "答えを隠す" : "答えを表示") + '">'
+          + esc(part) + "</button>";
+        blankIdx++;
+      }
+    });
+    html += '<div class="rs-item"><div class="rs-meta">'
+      + '<span class="cat">' + esc(v.item.cat) + "</span>"
+      + '<span class="rs-num">#' + (v.idx + 1) + "</span></div>"
+      + '<p class="rs-sentence">' + sentence + "</p></div>";
+  });
+  $("rsList").innerHTML = html;
+  Array.prototype.forEach.call($("rsList").querySelectorAll(".blank"), function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-key");
+      if(rsShown[key]){ delete rsShown[key]; } else { rsShown[key] = true; }
+      var shown = !!rsShown[key];
+      b.classList.toggle("shown", shown);
+      b.setAttribute("aria-pressed", shown);
+      b.setAttribute("aria-label", shown ? "答えを隠す" : "答えを表示");
+      updateRsCount();
+    });
+  });
+  updateRsCount();
+}
+function openRedSheet(){
+  show("redsheet"); renderRsFilters(); renderRsList();
+}
+$("openRedBtn").addEventListener("click", openRedSheet);
+$("rsShowAll").addEventListener("click", function(){
+  rsVisible().forEach(function(v){
+    for(var b = 0; b < rsBlankCount(v.item); b++){ rsShown[v.idx + "-" + b] = true; }
+  });
+  renderRsList();
+});
+$("rsHideAll").addEventListener("click", function(){
+  rsVisible().forEach(function(v){
+    for(var b = 0; b < rsBlankCount(v.item); b++){ delete rsShown[v.idx + "-" + b]; }
+  });
+  renderRsList();
+});
+function goStep3(){
+  refreshReviewBtn(); show("home");
+  $("step3").scrollIntoView({behavior:"auto", block:"start"});
+}
+$("rsToQuiz").addEventListener("click", goStep3);
+Array.prototype.forEach.call(document.querySelectorAll("[data-home]"), function(b){
+  b.addEventListener("click", function(){ refreshReviewBtn(); show("home"); });
+});
+
+/* ホームのモードボタン */
+Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function(btn){
+  btn.addEventListener("click", function(){ startMode(btn.getAttribute("data-mode")); });
+});
+$("quitBtn").addEventListener("click", function(){
+  session = null; refreshReviewBtn(); show("home");
+});
+$("backHomeBtn").addEventListener("click", function(){
+  session = null; refreshReviewBtn(); show("home");
+});
+$("retryWrongBtn").addEventListener("click", function(){ startMode("review"); });
+
+/* このHTMLファイルのダウンロード（読み込み直後の状態を保存しておく） */
+var initialHTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+$("dlBtn").addEventListener("click", function(){
+  var blob = new Blob([initialHTML], {type:"text/html;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "理科_テスト対策クイズ_光・音・力.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+});
+
+refreshReviewBtn();
+</script>
+</body>
+</html>
