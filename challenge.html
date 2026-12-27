@@ -100,6 +100,10 @@ h1{margin:6px 0 8px;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.3}
 .rec-foot .note{color:var(--sub);font-size:.87rem;margin:0;flex:1;min-width:220px}
 .reset{background:transparent;color:var(--sub);border:1.5px solid var(--line);
   border-radius:10px;padding:8px 14px;font-weight:700;min-height:44px}
+.copy-btn{background:var(--sugaku);color:#fff;border:none;border-radius:10px;
+  padding:8px 16px;font-weight:800;min-height:44px}
+@media(prefers-color-scheme:dark){.copy-btn{color:#0d161d}}
+.copy-status{color:var(--sub);font-size:.87rem;font-weight:700}
 footer{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 footer .note{color:var(--sub);font-size:.88rem;margin:0;flex:1;min-width:240px}
 .save{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;
@@ -168,7 +172,9 @@ body.subject-open #topView{display:none}
       <p class="rec-lead">クイズを解くと、科目ごとの進み具合と正解率がここにたまります。間違えた問題は科目ごとにまとめて解き直せます。</p>
       <div id="recordBody"></div>
       <div class="rec-foot">
-        <p class="note">記録はこの画面を開いている間だけ残ります。「記録入りのHTMLで保存」したファイルを開けば、記録と間違いを引き継いで続きができます。進み具合を見せるときは、そのファイルを渡してください。</p>
+        <p class="note">記録と間違いは、この端末・このブラウザに自動で残ります。画面を閉じて開き直しても続きができます（別の端末や別のブラウザでは別々にたまります）。進み具合を見せるときは「進み具合をコピー」してLINEなどに貼るか、下の「記録入りのHTMLで保存」したファイルを渡してください。</p>
+        <button class="copy-btn" id="copyBtn" onclick="copyProgress()">進み具合をコピー</button>
+        <span class="copy-status" id="copyStatus" aria-live="polite"></span>
         <button class="reset" id="resetBtn" onclick="resetRecord()">記録を消す</button>
       </div>
     </section>
@@ -206,21 +212,72 @@ var META = {
 };
 function emptySubject(){return {answered:0,correct:0,seen:{},wrong:{},sessions:0,lastAt:0};}
 var record = {subjects:{kokugo:emptySubject(),sugaku:emptySubject(),eigo:emptySubject()},history:[]};
-(function(){
+/* 記録はこの端末・このブラウザに自動保存する（localStorage）。
+   「記録入りのHTML」に埋め込まれた記録と両方ある場合は、新しい方を使う。 */
+var STORAGE_KEY = "challenge-chu1-record-v1";
+var recordDirty = false;
+function normalizeRecord(sv){
+  if(!sv || typeof sv !== "object" || !sv.subjects) return null;
+  var rec = {subjects:{kokugo:emptySubject(),sugaku:emptySubject(),eigo:emptySubject()},history:[]};
+  ["kokugo","sugaku","eigo"].forEach(function(k){
+    var a = sv.subjects[k];
+    if(!a) return;
+    var t = rec.subjects[k];
+    t.answered = a.answered|0; t.correct = a.correct|0;
+    t.sessions = a.sessions|0; t.lastAt = Number(a.lastAt)||0;
+    t.seen = (a.seen && typeof a.seen === "object") ? a.seen : {};
+    t.wrong = (a.wrong && typeof a.wrong === "object") ? a.wrong : {};
+  });
+  if(Array.isArray(sv.history)) rec.history = sv.history.slice(0,200);
+  return rec;
+}
+function unwrapRecord(v){
+  if(!v || typeof v !== "object") return null;
+  if(v.record) return {savedAt:Number(v.savedAt)||0, rec:normalizeRecord(v.record)};
+  return {savedAt:0, rec:normalizeRecord(v)};
+}
+function recordActivity(rec){
+  var n = rec.history.length, last = rec.history.length ? (Number(rec.history[0].t)||0) : 0;
+  ["kokugo","sugaku","eigo"].forEach(function(k){
+    n += rec.subjects[k].answered;
+    if(rec.subjects[k].lastAt > last) last = rec.subjects[k].lastAt;
+  });
+  return {n:n, last:last};
+}
+function persistRecord(){
+  recordDirty = true;
   try{
-    var sv = (typeof SAVED_RECORD !== "undefined") ? SAVED_RECORD : null;
-    if(!sv) return;
-    ["kokugo","sugaku","eigo"].forEach(function(k){
-      var a = sv.subjects && sv.subjects[k];
-      if(!a) return;
-      var t = record.subjects[k];
-      t.answered = a.answered|0; t.correct = a.correct|0;
-      t.sessions = a.sessions|0; t.lastAt = a.lastAt|0;
-      t.seen = a.seen || {}; t.wrong = a.wrong || {};
-    });
-    if(Array.isArray(sv.history)) record.history = sv.history.slice(0,200);
+    localStorage.setItem(STORAGE_KEY,
+      JSON.stringify({savedAt:Date.now(), record:record}));
   }catch(e){}
+}
+(function(){
+  var embedded = null, stored = null;
+  try{ embedded = unwrapRecord((typeof SAVED_RECORD !== "undefined") ? SAVED_RECORD : null); }catch(e){}
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) stored = unwrapRecord(JSON.parse(raw));
+  }catch(e){}
+  if(embedded && !embedded.rec) embedded = null;
+  if(stored && !stored.rec) stored = null;
+  var pick = null, fromEmbedded = false;
+  if(embedded && stored){
+    var ea = recordActivity(embedded.rec), sa = recordActivity(stored.rec);
+    if(embedded.savedAt > stored.savedAt ||
+       (embedded.savedAt === stored.savedAt && ea.last > sa.last) ||
+       (embedded.savedAt === stored.savedAt && ea.last === sa.last && ea.n > sa.n)){
+      pick = embedded; fromEmbedded = true;
+    }else pick = stored;
+  }else if(embedded){ pick = embedded; fromEmbedded = true; }
+  else if(stored){ pick = stored; }
+  if(pick){
+    record = pick.rec;
+    /* 埋め込み記録を引き継いだ場合は、この端末にも保存して次回から残るようにする */
+    if(fromEmbedded && recordActivity(record).n > 0) persistRecord();
+    else if(stored) recordDirty = true;
+  }
 })();
+window.addEventListener("pagehide", function(){ if(recordDirty) persistRecord(); });
 function getWrongIds(key){
   return record.subjects[key] ? Object.keys(record.subjects[key].wrong) : [];
 }
@@ -231,6 +288,7 @@ function recordAnswer(key,qid,ok){
   else s.wrong[qid] = 1;
   s.seen[qid] = 1;
   s.lastAt = Date.now();
+  persistRecord();
   renderRecord();
 }
 function recordSession(key,label,score,total){
@@ -239,6 +297,7 @@ function recordSession(key,label,score,total){
   s.lastAt = Date.now();
   record.history.unshift({t:Date.now(),k:key,label:label,score:score,total:total});
   record.history = record.history.slice(0,200);
+  persistRecord();
   renderRecord();
 }
 function pct(a,b){ return b ? Math.round(a/b*100) : 0; }
@@ -352,6 +411,7 @@ function resetRecord(){
   resetArmed = false;
   b.textContent = "記録を消す";
   record = {subjects:{kokugo:emptySubject(),sugaku:emptySubject(),eigo:emptySubject()},history:[]};
+  persistRecord();
   ["kokugo","sugaku","eigo"].forEach(function(k){
     var f = document.getElementById("frame-"+k);
     try{ if(f && f.contentWindow && f.contentWindow.clearWrongPool) f.contentWindow.clearWrongPool(); }catch(e){}
@@ -404,14 +464,71 @@ window.addEventListener("hashchange", applyHash);
 applyHash();
 renderRecord();
 
+function progressText(){
+  var d = new Date();
+  function z(n){ return (n<10?"0":"")+n; }
+  var lines = ["チャレンジテスト対策（中1 国・数・英）進み具合",
+    (d.getMonth()+1)+"/"+d.getDate()+" "+z(d.getHours())+":"+z(d.getMinutes())+" 時点"];
+  var totAns = 0, totOk = 0;
+  ["kokugo","sugaku","eigo"].forEach(function(k){
+    var s = record.subjects[k];
+    var seen = Object.keys(s.seen).length;
+    var wrong = Object.keys(s.wrong).length;
+    totAns += s.answered; totOk += s.correct;
+    lines.push(META[k].name+"："+seen+" / "+META[k].total+"問やった（"+
+      pct(seen,META[k].total)+"%）・"+s.sessions+"回・正解率 "+
+      (s.answered ? pct(s.correct,s.answered)+"%（"+s.correct+" / "+s.answered+"問）" : "—")+
+      "・間違い残り "+wrong+"問"+
+      (s.lastAt ? "・最後は "+fmtWhen(s.lastAt) : ""));
+  });
+  lines.push("ぜんぶで "+record.history.length+"回・平均の正答率 "+
+    (totAns ? pct(totOk,totAns)+"%（"+totOk+" / "+totAns+"問）" : "—"));
+  if(record.history.length){
+    lines.push("最近の記録：");
+    record.history.slice(0,5).forEach(function(h){
+      lines.push("・"+fmtWhen(h.t)+" "+META[h.k].name+"｜"+h.label+" "+
+        h.score+" / "+h.total+"（"+pct(h.score,h.total)+"%）");
+    });
+  }
+  return lines.join("\n");
+}
+function copyProgress(){
+  var text = progressText();
+  var status = document.getElementById("copyStatus");
+  function done(ok){
+    if(status) status.textContent = ok
+      ? "コピーしました。LINEなどに貼って送れます。"
+      : "コピーできませんでした。下の「記録入りのHTMLで保存」を使ってください。";
+  }
+  function fallback(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      ta.remove();
+      done(!!ok);
+    }catch(e){ done(false); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  }else fallback();
+}
+
 function saveHtml(){
   var clone = document.documentElement.cloneNode(true);
   clone.querySelectorAll("iframe").forEach(function(f){ f.remove(); });
   var body = clone.querySelector("body");
   body.classList.remove("subject-open");
+  var cs = clone.querySelector("#copyStatus");
+  if(cs) cs.textContent = "";
+  var rb = clone.querySelector("#resetBtn");
+  if(rb) rb.textContent = "記録を消す";
   var sr = clone.querySelector("#savedRecord");
   if(sr) sr.textContent = "var SAVED_RECORD = " +
-    JSON.stringify(record).replace(/</g, "\\u003c") + ";";
+    JSON.stringify({savedAt:Date.now(), record:record}).replace(/</g, "\\u003c") + ";";
   var html = "<!doctype html>\n" + clone.outerHTML;
   var blob = new Blob([html], {type:"text/html"});
   var a = document.createElement("a");
