@@ -1100,5 +1100,33 @@ document.getElementById("clearBtn").addEventListener("click", function(){
 preloadVoices();
 setMode("grammar");
 </script>
+<script>
+/* お試し版トップ(index01.html)へ戻る「← メニュー」ボタン（中間テスト用と見た目・位置を統一） */
+(function(){
+  if(document.getElementById("riku-menu-btn"))return;
+  var style=document.createElement("style");
+  style.textContent=
+    "#riku-menu-btn{position:fixed;z-index:2147483000;"+
+    "bottom:calc(10px + env(safe-area-inset-bottom,0px));"+
+    "left:calc(10px + env(safe-area-inset-left,0px));"+
+    "display:inline-block;padding:7px 14px;border-radius:99px;"+
+    "font:700 13px/1.2 'Hiragino Sans','Yu Gothic UI','Meiryo',sans-serif;"+
+    "text-decoration:none;color:#1d2b53;background:rgba(255,255,255,.92);"+
+    "border:1.5px solid #c9d6e2;box-shadow:0 2px 6px rgba(29,43,83,.18);"+
+    "-webkit-tap-highlight-color:transparent}"+
+    "#riku-menu-btn:hover{border-color:#1d2b53}"+
+    "#riku-menu-btn:focus-visible{outline:3px solid #d6303a;outline-offset:2px}"+
+    "@media (prefers-color-scheme:dark){#riku-menu-btn{color:#eaf0ff;"+
+    "background:rgba(29,37,64,.92);border-color:#33406a}}"+
+    "@media print{#riku-menu-btn{display:none}}";
+  document.head.appendChild(style);
+  var a=document.createElement("a");
+  a.id="riku-menu-btn";
+  a.href="index01.html";
+  a.textContent="\u2190 \u30e1\u30cb\u30e5\u30fc";
+  a.setAttribute("aria-label","\u30c8\u30c3\u30d7\u30e1\u30cb\u30e5\u30fc\u306b\u623b\u308b");
+  document.body.appendChild(a);
+})();
+</script>
 </body>
 </html>
